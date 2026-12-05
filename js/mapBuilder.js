@@ -1,4 +1,5 @@
 import { FLOORPLAN_PRESETS } from './presets.js';
+import { SCENE_ASSETS, preloadAssets, getAssetImage } from './assets.js';
 
 const ROWS = 6;
 const COLS = 12;
@@ -69,15 +70,22 @@ export function initMapBuilder() {
   const toggleGridEl = document.getElementById('toggle-grid-lines');
   const rotateAngleEl = document.getElementById('rotate-angle');
   const cellLabelInput = document.getElementById('cell-label-input');
+  const snapModeEl = document.getElementById('snap-mode');
 
   let grid = createEmptyGrid();
-  let activeCat = 'terrain';
-  let activeTool = BLOCK_PALETTE.terrain[0];
+  let sceneObjects = [];
+  let activeCat = 'select';
+  let activeTool = SCENE_ASSETS[0];
   let rotation = 0;
   let doorFlipped = false;
   let selectedCell = { r: 0, c: 0 };
+  let selectedObjId = null;
   let hoverCell = null;
   let isDrawing = false;
+  let isDraggingObj = false;
+  let dragOffset = { x: 0, y: 0 };
+
+  preloadAssets(() => draw());
 
   // Populate presets
   FLOORPLAN_PRESETS.forEach((p) => {
@@ -89,6 +97,23 @@ export function initMapBuilder() {
 
   function renderPalette() {
     paletteEl.innerHTML = '';
+    if (activeCat === 'select') {
+      paletteEl.innerHTML = '<p class="hint" style="grid-column:1/-1;margin:0;">Click any illustrated object on the board to select, drag, rotate, or layer it.</p>';
+      return;
+    }
+    if (activeCat === 'objects') {
+      SCENE_ASSETS.forEach((asset) => {
+        const btn = document.createElement('button');
+        btn.className = `palette-item ${activeTool.id === asset.id ? 'active' : ''}`;
+        btn.innerHTML = `<img src="${asset.src}" width="22" height="22" style="object-fit:contain;flex-shrink:0;" alt="" /><span>${asset.name}</span>`;
+        btn.addEventListener('click', () => {
+          activeTool = asset;
+          renderPalette();
+        });
+        paletteEl.appendChild(btn);
+      });
+      return;
+    }
     BLOCK_PALETTE[activeCat].forEach((item) => {
       const btn = document.createElement('button');
       btn.className = `palette-item ${activeTool.id === item.id ? 'active' : ''}`;
@@ -106,24 +131,73 @@ export function initMapBuilder() {
       document.querySelectorAll('.tool-cat-btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       activeCat = btn.dataset.cat;
-      activeTool = BLOCK_PALETTE[activeCat][0];
+      if (activeCat === 'objects') activeTool = SCENE_ASSETS[0];
+      else if (activeCat !== 'select') activeTool = BLOCK_PALETTE[activeCat][0];
       renderPalette();
+      draw();
     });
   });
 
-  function rotateBlock() {
-    rotation = (rotation + 90) % 360;
+  function rotateSelectedOrTool(delta) {
+    if (activeCat === 'select' && selectedObjId) {
+      const obj = sceneObjects.find((o) => o.id === selectedObjId);
+      if (obj) {
+        obj.rotation = (obj.rotation + delta + 360) % 360;
+        rotateAngleEl.textContent = `${Math.round(obj.rotation)}°`;
+        draw();
+        return;
+      }
+    }
+    rotation = (rotation + delta + 360) % 360;
     rotateAngleEl.textContent = `${rotation}°`;
     draw();
   }
 
-  document.getElementById('btn-rotate-block').addEventListener('click', rotateBlock);
+  document.getElementById('btn-rotate-block').addEventListener('click', () => rotateSelectedOrTool(90));
+  document.getElementById('btn-rotate-fine').addEventListener('click', () => rotateSelectedOrTool(15));
+  document.getElementById('btn-rotate-45').addEventListener('click', () => rotateSelectedOrTool(45));
+
+  document.getElementById('btn-obj-forward').addEventListener('click', () => {
+    const idx = sceneObjects.findIndex((o) => o.id === selectedObjId);
+    if (idx >= 0 && idx < sceneObjects.length - 1) {
+      const [item] = sceneObjects.splice(idx, 1);
+      sceneObjects.splice(idx + 1, 0, item);
+      draw();
+    }
+  });
+  document.getElementById('btn-obj-backward').addEventListener('click', () => {
+    const idx = sceneObjects.findIndex((o) => o.id === selectedObjId);
+    if (idx > 0) {
+      const [item] = sceneObjects.splice(idx, 1);
+      sceneObjects.splice(idx - 1, 0, item);
+      draw();
+    }
+  });
+  document.getElementById('btn-obj-dup').addEventListener('click', () => {
+    const obj = sceneObjects.find((o) => o.id === selectedObjId);
+    if (!obj) return;
+    const copy = { ...obj, id: `obj-${Date.now()}`, x: obj.x + 0.25, y: obj.y + 0.25 };
+    sceneObjects.push(copy);
+    selectedObjId = copy.id;
+    draw();
+  });
+  document.getElementById('btn-obj-del').addEventListener('click', () => {
+    if (!selectedObjId) return;
+    sceneObjects = sceneObjects.filter((o) => o.id !== selectedObjId);
+    selectedObjId = null;
+    draw();
+  });
+
   window.addEventListener('keydown', (e) => {
     if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') return;
     if (e.key.toLowerCase() === 'r') {
-      rotateBlock();
+      rotateSelectedOrTool(e.shiftKey ? 15 : 90);
     } else if (e.key.toLowerCase() === 'f') {
       doorFlipped = !doorFlipped;
+      draw();
+    } else if ((e.key === 'Delete' || e.key === 'Backspace') && selectedObjId && activeCat === 'select') {
+      sceneObjects = sceneObjects.filter((o) => o.id !== selectedObjId);
+      selectedObjId = null;
       draw();
     }
   });
@@ -138,6 +212,8 @@ export function initMapBuilder() {
     const preset = FLOORPLAN_PRESETS.find((p) => p.id === presetId);
     if (!preset) return;
     grid = createEmptyGrid();
+    sceneObjects = preset.sceneObjects ? preset.sceneObjects.map((o) => ({ ...o })) : [];
+    selectedObjId = null;
     titleInput.value = preset.name;
     // Default exterior columns
     for (let r = 0; r < ROWS; r++) {
@@ -189,6 +265,8 @@ export function initMapBuilder() {
 
   document.getElementById('btn-map-clear').addEventListener('click', () => {
     grid = createEmptyGrid();
+    sceneObjects = [];
+    selectedObjId = null;
     draw();
   });
 
@@ -200,7 +278,7 @@ export function initMapBuilder() {
 
   // Save & Load JSON
   document.getElementById('btn-map-save-json').addEventListener('click', () => {
-    const data = { title: titleInput.value, rows: ROWS, cols: COLS, grid };
+    const data = { title: titleInput.value, rows: ROWS, cols: COLS, grid, sceneObjects };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -217,6 +295,8 @@ export function initMapBuilder() {
         const data = JSON.parse(reader.result);
         if (data.grid && Array.isArray(data.grid)) {
           grid = data.grid;
+          sceneObjects = Array.isArray(data.sceneObjects) ? data.sceneObjects : [];
+          selectedObjId = null;
           if (data.title) titleInput.value = data.title;
           draw();
         }
@@ -302,8 +382,63 @@ export function initMapBuilder() {
     draw();
   }
 
+  function getTileCoordsFromEvent(e) {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const gx = (e.clientX - rect.left) * scaleX - PAD_X;
+    const gy = (e.clientY - rect.top) * scaleY - PAD_Y;
+    return { tx: gx / CELL_W, ty: gy / CELL_H };
+  }
+
+  function snapValue(val, altBypass) {
+    if (altBypass) return val;
+    const step = parseFloat(snapModeEl?.value || '0.5');
+    if (!step) return val;
+    return Math.round(val / step) * step;
+  }
+
+  function hitTestObject(tx, ty) {
+    for (let i = sceneObjects.length - 1; i >= 0; i--) {
+      const o = sceneObjects[i];
+      if (tx >= o.x - o.w / 2 && tx <= o.x + o.w / 2 && ty >= o.y - o.h / 2 && ty <= o.y + o.h / 2) {
+        return o;
+      }
+    }
+    return null;
+  }
+
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   canvas.addEventListener('mousedown', (e) => {
+    const { tx, ty } = getTileCoordsFromEvent(e);
+    if (activeCat === 'select') {
+      const hit = hitTestObject(tx, ty);
+      selectedObjId = hit ? hit.id : null;
+      if (hit) {
+        isDraggingObj = true;
+        dragOffset = { x: tx - hit.x, y: ty - hit.y };
+        rotateAngleEl.textContent = `${Math.round(hit.rotation)}°`;
+      }
+      draw();
+      return;
+    }
+    if (activeCat === 'objects') {
+      const sx = snapValue(tx, e.altKey);
+      const sy = snapValue(ty, e.altKey);
+      const newObj = {
+        id: `obj-${Date.now()}`,
+        assetId: activeTool.id,
+        x: sx,
+        y: sy,
+        w: activeTool.w,
+        h: activeTool.h,
+        rotation,
+      };
+      sceneObjects.push(newObj);
+      selectedObjId = newObj.id;
+      draw();
+      return;
+    }
     const pos = getCellFromEvent(e);
     if (!pos) return;
     isDrawing = true;
@@ -312,6 +447,16 @@ export function initMapBuilder() {
 const ROW_LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
   canvas.addEventListener('mousemove', (e) => {
+    const { tx, ty } = getTileCoordsFromEvent(e);
+    if (isDraggingObj && selectedObjId) {
+      const obj = sceneObjects.find((o) => o.id === selectedObjId);
+      if (obj) {
+        obj.x = snapValue(tx - dragOffset.x, e.altKey);
+        obj.y = snapValue(ty - dragOffset.y, e.altKey);
+        draw();
+      }
+      return;
+    }
     const pos = getCellFromEvent(e);
     hoverCell = pos;
     hoverCoordEl.textContent = pos ? `Hover: ${ROW_LABELS[pos.r]}${pos.c + 1}` : 'Hover: --';
@@ -328,13 +473,14 @@ const ROW_LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
   });
   window.addEventListener('mouseup', () => {
     isDrawing = false;
+    isDraggingObj = false;
   });
 
   toggleHazardEl.addEventListener('change', draw);
   toggleGridEl.addEventListener('change', draw);
   titleInput.addEventListener('input', draw);
 
-  function draw() {
+  function draw(isExport = false) {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     // Outer Art Deco Frame
@@ -682,10 +828,50 @@ const ROW_LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
           ctx.restore();
         }
 
-        // Room Label
+        // Room Label (rendered after scene objects below)
+      }
+    }
+
+    // Pass 6: Global Illustrated Scene Objects (independent of cell boundaries)
+    sceneObjects.forEach((obj) => {
+      const asset = SCENE_ASSETS.find((a) => a.id === obj.assetId);
+      if (!asset) return;
+      const img = getAssetImage(asset.src);
+      const cx = PAD_X + obj.x * CELL_W;
+      const cy = PAD_Y + obj.y * CELL_H;
+      const pw = obj.w * CELL_W;
+      const ph = obj.h * CELL_H;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate((obj.rotation * Math.PI) / 180);
+      if (img && img.complete && img.naturalWidth > 0) {
+        ctx.drawImage(img, -pw / 2, -ph / 2, pw, ph);
+      } else {
+        ctx.fillStyle = 'rgba(139, 90, 43, 0.5)';
+        ctx.fillRect(-pw / 2, -ph / 2, pw, ph);
+      }
+      if (!isExport && obj.id === selectedObjId && activeCat === 'select') {
+        ctx.strokeStyle = '#f0d77a';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([5, 3]);
+        ctx.strokeRect(-pw / 2 - 3, -ph / 2 - 3, pw + 6, ph + 6);
+      }
+      ctx.restore();
+    });
+
+    // Pass 7: Room Labels
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const cell = grid[r][c];
         if (cell.label) {
-          ctx.fillStyle = '#0d1f30';
+          const x = PAD_X + c * CELL_W;
+          const y = PAD_Y + r * CELL_H;
+          ctx.fillStyle = 'rgba(245, 240, 225, 0.85)';
           ctx.font = '700 11px Inter, sans-serif';
+          const tw = ctx.measureText(cell.label).width + 10;
+          ctx.fillRect(x + CELL_W / 2 - tw / 2, y + CELL_H / 2 - 8, tw, 16);
+          ctx.fillStyle = '#0d1f30';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText(cell.label, x + CELL_W / 2, y + CELL_H / 2);
@@ -693,8 +879,8 @@ const ROW_LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
       }
     }
 
-    // Hover Ghost Preview
-    if (hoverCell) {
+    // Pass 10: Editor-only Hover Ghost Preview (excluded from export)
+    if (!isExport && hoverCell && activeCat !== 'select') {
       const hx = PAD_X + hoverCell.c * CELL_W;
       const hy = PAD_Y + hoverCell.r * CELL_H;
       ctx.save();
@@ -748,10 +934,12 @@ const ROW_LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
   return {
     exportPNG: () => {
+      draw(true);
       const a = document.createElement('a');
       a.href = canvas.toDataURL('image/png');
       a.download = `${titleInput.value.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'retrofit-map'}.png`;
       a.click();
+      draw(false);
     },
   };
 }

@@ -123,10 +123,26 @@ export function initCardStudio() {
   const fieldCost = document.getElementById('field-card-cost');
   const sheetToggle = document.getElementById('toggle-sheet-mode');
   const sheetListEl = document.getElementById('sheet-list');
+  const builtinArtEl = document.getElementById('card-builtin-art');
 
   let artImg = null;
   let artDataUrl = null;
   let sheetCards = [];
+
+  function loadBuiltinArt() {
+    if (!builtinArtEl || !builtinArtEl.value) return;
+    const img = new Image();
+    img.onload = () => {
+      artImg = img;
+      artDataUrl = builtinArtEl.value;
+      loadBuiltinArt();
+  render();
+    };
+    img.src = builtinArtEl.value;
+  }
+  if (builtinArtEl) {
+    builtinArtEl.addEventListener('change', loadBuiltinArt);
+  }
 
   function syncFieldVisibility() {
     const tpl = templateEl.value;
@@ -321,7 +337,8 @@ export function initCardStudio() {
       div.querySelector('button').addEventListener('click', () => {
         sheetCards.splice(idx, 1);
         renderSheetList();
-        render();
+        loadBuiltinArt();
+  render();
       });
       sheetListEl.appendChild(div);
     });
@@ -341,7 +358,8 @@ export function initCardStudio() {
       const img = new Image();
       img.onload = () => {
         artImg = img;
-        render();
+        loadBuiltinArt();
+  render();
       };
       img.src = artDataUrl;
     };
@@ -351,7 +369,8 @@ export function initCardStudio() {
   document.getElementById('btn-clear-art').addEventListener('click', () => {
     artImg = null;
     artDataUrl = null;
-    render();
+    loadBuiltinArt();
+  render();
   });
 
   document.getElementById('btn-add-to-sheet').addEventListener('click', () => {
@@ -395,7 +414,8 @@ export function initCardStudio() {
             return c;
           });
           renderSheetList();
-          render();
+          loadBuiltinArt();
+  render();
         }
       } catch {
         alert('Invalid deck JSON file.');
@@ -404,6 +424,7 @@ export function initCardStudio() {
     reader.readAsText(file);
   });
 
+  loadBuiltinArt();
   render();
 
   return {

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <circle cx="53" cy="54" r="38" fill="rgba(13,31,48,0.2)"/>
+  <!-- Outer foliage clusters -->
+  <circle cx="34" cy="40" r="22" fill="#2f6b3c" stroke="#1b4324" stroke-width="1.5"/>
+  <circle cx="64" cy="38" r="20" fill="#367a45" stroke="#1b4324" stroke-width="1.5"/>
+  <circle cx="66" cy="64" r="21" fill="#2c6338" stroke="#1b4324" stroke-width="1.5"/>
+  <circle cx="36" cy="66" r="20" fill="#32703f" stroke="#1b4324" stroke-width="1.5"/>
+  <!-- Inner sunlit canopy -->
+  <circle cx="48" cy="48" r="22" fill="#489157" stroke="#24542e" stroke-width="1.2"/>
+  <circle cx="43" cy="43" r="10" fill="#68b076" opacity="0.65"/>
+</svg>

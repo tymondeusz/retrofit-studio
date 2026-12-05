@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150">
+  <rect x="4" y="4" width="212" height="142" rx="3" fill="#6b2323" stroke="#d4af37" stroke-width="2"/>
+  <rect x="14" y="14" width="192" height="122" fill="#1b3650" stroke="#d4af37" stroke-width="1.5"/>
+  <rect x="24" y="24" width="172" height="102" fill="#7d2b2b" stroke="#e6c674" stroke-width="1"/>
+  <!-- Art Deco / Victorian central medallion -->
+  <polygon points="110,36 156,75 110,114 64,75" fill="#1b3650" stroke="#d4af37" stroke-width="1.5"/>
+  <polygon points="110,50 138,75 110,100 82,75" fill="#d4af37" opacity="0.85"/>
+  <!-- Corner diamonds -->
+  <polygon points="32,32 40,32 32,40" fill="#d4af37"/>
+  <polygon points="188,32 180,32 188,40" fill="#d4af37"/>
+  <polygon points="32,118 40,118 32,110" fill="#d4af37"/>
+  <polygon points="188,118 180,118 188,110" fill="#d4af37"/>
+</svg>

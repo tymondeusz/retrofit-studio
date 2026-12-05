@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+  <rect width="400" height="240" fill="#0b1e30"/>
+  <!-- Concentric Art Deco heat-wave arcs -->
+  <g fill="none" stroke="#d4af37" stroke-width="1.5" opacity="0.55">
+    <circle cx="115" cy="135" r="75"/>
+    <circle cx="115" cy="135" r="100"/>
+    <circle cx="115" cy="135" r="125"/>
+    <circle cx="115" cy="135" r="150"/>
+  </g>
+  <!-- 4-Pane Sash Window on right -->
+  <rect x="240" y="34" width="120" height="145" fill="#1a365d" stroke="#d4af37" stroke-width="3"/>
+  <rect x="250" y="44" width="46" height="58" fill="#63b3ed" opacity="0.75" stroke="#d4af37" stroke-width="1.5"/>
+  <rect x="304" y="44" width="46" height="58" fill="#63b3ed" opacity="0.75" stroke="#d4af37" stroke-width="1.5"/>
+  <rect x="250" y="110" width="46" height="58" fill="#4299e1" opacity="0.75" stroke="#d4af37" stroke-width="1.5"/>
+  <rect x="304" y="110" width="46" height="58" fill="#4299e1" opacity="0.75" stroke="#d4af37" stroke-width="1.5"/>
+  <!-- Brass Column Radiator on left -->
+  <rect x="42" y="185" width="146" height="6" fill="#b7791f"/>
+  <g fill="#d4af37" stroke="#744210" stroke-width="1.5">
+    <rect x="48" y="96" width="14" height="86" rx="6"/>
+    <rect x="65" y="96" width="14" height="86" rx="6"/>
+    <rect x="82" y="96" width="14" height="86" rx="6"/>
+    <rect x="99" y="96" width="14" height="86" rx="6"/>
+    <rect x="116" y="96" width="14" height="86" rx="6"/>
+    <rect x="133" y="96" width="14" height="86" rx="6"/>
+    <rect x="150" y="96" width="14" height="86" rx="6"/>
+    <rect x="167" y="96" width="14" height="86" rx="6"/>
+  </g>
+  <rect x="44" y="106" width="142" height="5" fill="#f6e05e" opacity="0.6"/>
+</svg>
