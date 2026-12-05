@@ -166,7 +166,11 @@ export function initCardStudio() {
     effectEl.value = card.effect || '';
     cardStyles = card.styles
       ? JSON.parse(JSON.stringify(card.styles))
-      : JSON.parse(JSON.stringify(DEFAULT_CARD_STYLES));
+      : {};
+    slotReplacements = card.slotReplacements
+      ? { ...card.slotReplacements }
+      : {};
+    syncOrnamentSlots();
     syncTypoUI();
     if (builtinArtEl) builtinArtEl.value = card.artDataUrl || '';
     loadArtFromSrc(card.artDataUrl || null);
@@ -364,6 +368,12 @@ export function initCardStudio() {
 
   renderCatalogue();
   renderExplorer();
+
+  const urlCardId = new URLSearchParams(window.location.search).get('card');
+  if (urlCardId) {
+    const targetCard = catalogueCards.find((c) => c.id === urlCardId);
+    if (targetCard) openCardInEditor(targetCard);
+  }
 
   let artImg = null;
   let artDataUrl = null;

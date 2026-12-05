@@ -1,0 +1,13 @@
+Font Licences (Bundled Local WOFF2 Binaries via @fontsource):
+
+1. Libre Baskerville (Regular 400, Bold 700, Italic 400)
+   - Copyright (c) 2012, Impallari Type (www.impallari.com)
+   - Licensed under the SIL Open Font License, Version 1.1.
+
+2. Josefin Sans (Bold 700)
+   - Copyright (c) 2010-2020, Santiago Orozco
+   - Licensed under the SIL Open Font License, Version 1.1.
+
+3. Barlow Condensed (SemiBold 600, Bold 700)
+   - Copyright (c) 2017, Jeremy Tribby
+   - Licensed under the SIL Open Font License, Version 1.1.

@@ -21,6 +21,11 @@ document.querySelectorAll('.tab-btn').forEach((btn) => {
   });
 });
 
+const urlTab = new URLSearchParams(window.location.search).get('tab');
+if (urlTab) {
+  document.querySelector(`.tab-btn[data-tab="${urlTab}"]`)?.click();
+}
+
 document.getElementById('btn-export-png').addEventListener('click', () => {
   if (activeTab === 'map-builder') {
     mapApi.exportPNG();
