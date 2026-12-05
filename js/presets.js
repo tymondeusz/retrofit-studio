@@ -74,6 +74,25 @@ export const FLOORPLAN_PRESETS = [
     teal: ['R1C2','R2C2','R5C1','R6C1','R6C2'],
     orange: ['R5C8','R5C9','R5C10','R5C11','R6C8','R6C9','R6C10','R6C11'],
     purple: ['R1C1','R2C10','R3C1','R3C10'],
+    layout: {
+      terrain: {
+        'R1C1':'street','R2C1':'street','R3C1':'street','R4C1':'street','R5C1':'hedge','R6C1':'hedge',
+        'R1C2':'floor_hall','R2C2':'floor_hall','R5C2':'floor_hall','R6C2':'floor_hall',
+        'R1C12':'garden','R2C12':'garden','R3C12':'garden','R4C12':'garden','R5C12':'garden','R6C12':'garden',
+      },
+      walls: {
+        'R1C2':{top:'wall_party',left:'wall'},'R2C2':{left:'wall'},'R3C2':{left:'wall'},'R4C2':{left:'wall'},'R5C2':{left:'wall'},'R6C2':{bottom:'wall_party',left:'wall'},
+        'R1C4':{top:'wall_party',left:'wall'},'R2C4':{left:'wall'},'R5C4':{left:'wall'},'R6C4':{bottom:'wall_party',left:'wall'},
+        'R1C9':{top:'wall_party',left:'wall'},'R2C9':{left:'wall'},'R5C9':{left:'wall'},'R6C9':{bottom:'wall_party',left:'wall'},
+        'R1C11':{top:'wall_party',right:'wall'},'R2C11':{right:'wall'},'R3C11':{right:'wall'},'R4C11':{right:'wall'},'R5C11':{right:'wall'},'R6C11':{bottom:'wall_party',right:'wall'},
+      },
+      openings: {
+        'R3C2':{left:{type:'door',flipped:false}},'R3C4':{left:{type:'door',flipped:false}},'R4C9':{left:{type:'door',flipped:false}},
+        'R1C6':{top:{type:'window',flipped:false}},'R6C6':{bottom:{type:'window',flipped:false}},'R5C11':{right:{type:'window',flipped:false}},
+      },
+      fixtures: { 'R2C10':'boiler', 'R3C6':'table', 'R5C6':'table' },
+      labels: { 'R1C2':'Cloakroom', 'R3C6':'Assembly Hall', 'R2C10':'Boiler Rm', 'R5C10':'South Class' },
+    },
   },
   {
     id: 'FP03',
@@ -83,6 +102,24 @@ export const FLOORPLAN_PRESETS = [
     teal: ['R1C3','R1C4','R1C5','R5C3','R5C4'],
     orange: ['R2C11','R3C11','R3C12','R4C11'],
     purple: ['R1C1','R1C9','R1C10','R2C1'],
+    layout: {
+      terrain: {
+        'R1C1':'street','R2C1':'street','R3C1':'street','R4C1':'street','R5C1':'street','R6C1':'street',
+        'R1C3':'floor_kitchen','R1C4':'floor_kitchen','R1C5':'floor_kitchen','R3C3':'floor_hall','R3C6':'floor_hall','R3C9':'floor_hall',
+        'R2C11':'roof','R3C11':'roof','R4C11':'roof','R1C12':'garden','R6C12':'garden',
+      },
+      walls: {
+        'R1C2':{top:'wall_party',left:'wall'},'R2C2':{left:'wall'},'R3C2':{left:'wall'},'R4C2':{left:'wall'},'R5C2':{left:'wall'},'R6C2':{bottom:'wall_party',left:'wall'},
+        'R1C6':{top:'wall_party',left:'wall'},'R6C6':{bottom:'wall_party',left:'wall'},
+        'R1C10':{top:'wall_party',right:'wall'},'R2C10':{right:'wall'},'R3C10':{right:'wall'},'R4C10':{right:'wall'},'R5C10':{right:'wall'},'R6C10':{bottom:'wall_party',right:'wall'},
+      },
+      openings: {
+        'R1C2':{left:{type:'door',flipped:false}},'R1C6':{top:{type:'window',flipped:false}},'R1C8':{top:{type:'window',flipped:false}},
+        'R6C6':{bottom:{type:'window',flipped:false}},'R3C10':{right:{type:'door',flipped:false}},
+      },
+      fixtures: { 'R1C4':'sink', 'R3C6':'table', 'R5C4':'sofa' },
+      labels: { 'R1C4':'Sluice Rm', 'R3C6':'Nightingale Ward', 'R3C11':'Glass Veranda', 'R1C1':'Ambulance Bay' },
+    },
   },
   {
     id: 'FP04',
@@ -92,6 +129,22 @@ export const FLOORPLAN_PRESETS = [
     teal: ['R2C8','R2C9','R5C11','R6C11'],
     orange: ['R4C10','R4C11','R5C10'],
     purple: ['R1C10','R3C3','R4C3'],
+    layout: {
+      terrain: {
+        'R1C1':'hedge','R2C1':'hedge','R3C1':'street','R4C1':'street','R5C1':'street','R6C1':'hedge',
+        'R2C8':'floor_kitchen','R2C9':'floor_kitchen','R3C6':'floor_hall','R4C6':'floor_hall',
+        'R4C10':'roof','R5C10':'roof','R1C12':'garden','R2C12':'garden','R3C12':'garden','R4C12':'garden_path','R5C12':'garden','R6C12':'garden',
+      },
+      walls: {
+        'R1C2':{top:'wall_party',left:'wall'},'R2C2':{left:'wall'},'R3C2':{left:'wall'},'R4C2':{left:'wall'},'R5C2':{left:'wall'},'R6C2':{bottom:'wall',left:'wall'},
+        'R1C9':{top:'wall_party',right:'wall'},'R2C9':{right:'wall'},'R3C9':{right:'wall'},'R4C9':{right:'wall'},'R5C9':{right:'wall'},'R6C9':{bottom:'wall',right:'wall'},
+      },
+      openings: {
+        'R5C2':{left:{type:'door',flipped:false}},'R2C2':{left:{type:'bay_window',flipped:false}},'R4C9':{right:{type:'door',flipped:false}},
+      },
+      fixtures: { 'R3C3':'fireplace', 'R4C6':'stairs', 'R2C8':'sink', 'R1C9':'stove', 'R5C10':'armchair' },
+      labels: { 'R3C4':'Living Rm', 'R4C6':'Hall/Stairs', 'R2C8':'Pantry', 'R4C10':'Sunroom' },
+    },
   },
   {
     id: 'FP05',
@@ -101,6 +154,22 @@ export const FLOORPLAN_PRESETS = [
     teal: ['R1C9','R1C10','R2C6','R5C9'],
     orange: ['R3C11','R4C11','R4C12','R5C11'],
     purple: ['R1C1','R1C2','R3C1','R4C1'],
+    layout: {
+      terrain: {
+        'R1C1':'street','R2C1':'street','R3C1':'street','R4C1':'street','R5C1':'street','R6C1':'street',
+        'R3C4':'floor_hall','R3C5':'floor_hall','R3C6':'floor_hall','R1C9':'floor_kitchen','R1C10':'floor_kitchen',
+        'R3C11':'roof','R4C11':'roof','R5C11':'roof',
+      },
+      walls: {
+        'R1C3':{top:'wall_party',left:'wall'},'R2C3':{left:'wall'},'R3C3':{left:'wall'},'R4C3':{left:'wall'},'R5C3':{left:'wall'},'R6C3':{bottom:'wall_party',left:'wall'},
+        'R1C10':{top:'wall_party',right:'wall'},'R2C10':{right:'wall'},'R3C10':{right:'wall'},'R4C10':{right:'wall'},'R5C10':{right:'wall'},'R6C10':{bottom:'wall_party',right:'wall'},
+      },
+      openings: {
+        'R3C3':{left:{type:'door',flipped:false}},'R1C5':{top:{type:'window',flipped:false}},'R6C5':{bottom:{type:'window',flipped:false}},'R4C10':{right:{type:'door',flipped:false}},
+      },
+      fixtures: { 'R2C4':'sofa', 'R3C5':'table', 'R1C9':'sink', 'R4C11':'armchair' },
+      labels: { 'R2C4':'Reception', 'R3C6':'Gallery', 'R1C9':'Wet Riser', 'R4C11':'Sun Balcony' },
+    },
   },
   {
     id: 'FP06',
@@ -110,6 +179,21 @@ export const FLOORPLAN_PRESETS = [
     teal: ['R3C5','R3C6','R5C11','R6C11'],
     orange: ['R2C4','R2C5','R2C6','R2C7','R2C8','R3C4','R3C7','R3C8','R4C4','R4C5','R4C6','R4C7','R4C8'],
     purple: ['R1C6','R2C9','R4C9'],
+    layout: {
+      terrain: {
+        'R1C1':'hedge','R2C1':'hedge','R3C1':'street','R4C1':'street','R5C1':'hedge','R6C1':'hedge',
+        'R3C5':'floor_kitchen','R3C6':'floor_kitchen','R5C11':'garden','R6C11':'garden','R1C12':'garden','R6C12':'garden',
+      },
+      walls: {
+        'R1C2':{top:'wall',left:'wall'},'R2C2':{left:'wall'},'R3C2':{left:'wall'},'R4C2':{left:'wall'},'R5C2':{left:'wall'},'R6C2':{bottom:'wall',left:'wall'},
+        'R1C10':{top:'wall',right:'wall'},'R2C10':{right:'wall'},'R3C10':{right:'wall'},'R4C10':{right:'wall'},'R5C10':{right:'wall'},'R6C10':{bottom:'wall',right:'wall'},
+      },
+      openings: {
+        'R4C2':{left:{type:'door',flipped:false}},'R2C2':{left:{type:'window',flipped:false}},'R5C10':{right:{type:'door',flipped:false}},
+      },
+      fixtures: { 'R2C6':'sofa', 'R3C6':'sink', 'R2C9':'stove' },
+      labels: { 'R2C6':'Living Rm', 'R3C6':'Utility', 'R5C8':'Bedroom' },
+    },
   },
   {
     id: 'FP07',
@@ -119,6 +203,21 @@ export const FLOORPLAN_PRESETS = [
     teal: ['R1C4','R1C5','R5C1','R6C5'],
     orange: ['R1C11','R2C10','R2C11','R3C10','R4C10','R5C10'],
     purple: ['R1C1','R1C6','R3C12','R5C5'],
+    layout: {
+      terrain: {
+        'R1C1':'street','R1C2':'floor_hall','R1C3':'floor_hall','R1C4':'floor_kitchen','R1C5':'floor_kitchen',
+        'R2C11':'roof','R3C11':'roof','R4C11':'roof',
+      },
+      walls: {
+        'R1C2':{top:'wall_party',left:'wall'},'R2C2':{left:'wall'},'R3C2':{left:'wall'},'R4C2':{left:'wall'},'R5C2':{left:'wall'},'R6C2':{bottom:'wall_party',left:'wall'},
+        'R1C10':{top:'wall_party',right:'wall'},'R2C10':{right:'wall'},'R3C10':{right:'wall'},'R4C10':{right:'wall'},'R5C10':{right:'wall'},'R6C10':{bottom:'wall_party',right:'wall'},
+      },
+      openings: {
+        'R1C2':{left:{type:'door',flipped:false}},'R3C10':{right:{type:'window',flipped:false}},'R4C10':{right:{type:'window',flipped:false}},
+      },
+      fixtures: { 'R1C4':'sink', 'R1C6':'boiler', 'R3C6':'sofa', 'R5C5':'table' },
+      labels: { 'R3C6':'Lounge', 'R5C5':'Bedroom', 'R1C4':'Kitchen', 'R3C11':'Curtain Wall' },
+    },
   },
   {
     id: 'FP08',
@@ -128,6 +227,21 @@ export const FLOORPLAN_PRESETS = [
     teal: ['R5C2','R5C3','R5C4','R6C2','R6C3','R6C4'],
     orange: ['R2C9','R2C10','R2C11','R3C9','R3C10','R3C11','R4C9','R4C10','R4C11'],
     purple: ['R1C9','R3C1','R4C1','R6C10'],
+    layout: {
+      terrain: {
+        'R1C1':'street','R2C1':'street','R3C1':'street','R4C1':'street','R5C1':'street','R6C1':'street',
+        'R3C6':'floor_hall','R3C7':'floor_hall','R5C2':'floor_kitchen','R5C3':'floor_kitchen',
+      },
+      walls: {
+        'R1C2':{top:'wall_party',left:'wall'},'R2C2':{left:'wall'},'R3C2':{left:'wall'},'R4C2':{left:'wall'},'R5C2':{left:'wall'},'R6C2':{bottom:'wall_party',left:'wall'},
+        'R1C11':{top:'wall_party',right:'wall'},'R2C11':{right:'wall'},'R3C11':{right:'wall'},'R4C11':{right:'wall'},'R5C11':{right:'wall'},'R6C11':{bottom:'wall_party',right:'wall'},
+      },
+      openings: {
+        'R3C2':{left:{type:'door',flipped:false}},'R4C2':{left:{type:'door',flipped:true}},'R3C11':{right:{type:'window',flipped:false}},
+      },
+      fixtures: { 'R3C6':'table', 'R3C8':'table', 'R5C3':'stairs' },
+      labels: { 'R3C6':'Reading Rm', 'R5C3':'Archive', 'R3C10':'Atrium' },
+    },
   },
   {
     id: 'FP09',
@@ -137,6 +251,22 @@ export const FLOORPLAN_PRESETS = [
     teal: ['R1C7','R1C8','R5C1','R5C2','R5C3','R6C1','R6C2','R6C3'],
     orange: ['R3C11','R3C12','R4C11','R4C12','R5C11','R5C12'],
     purple: ['R1C2','R1C3','R1C4','R2C2','R2C3','R2C4'],
+    layout: {
+      terrain: {
+        'R1C1':'street','R2C1':'street','R3C1':'street','R4C1':'street','R5C1':'hedge','R6C1':'hedge',
+        'R1C2':'street','R1C3':'street','R1C4':'street','R2C2':'street','R2C3':'street','R2C4':'street',
+        'R3C11':'roof','R4C11':'roof','R5C11':'roof','R1C12':'garden','R2C12':'garden','R6C12':'garden',
+      },
+      walls: {
+        'R1C2':{top:'wall',left:'wall'},'R2C2':{left:'wall'},'R3C2':{left:'wall'},'R4C2':{left:'wall'},'R5C2':{left:'wall'},'R6C2':{bottom:'wall',left:'wall'},
+        'R1C10':{top:'wall',right:'wall'},'R2C10':{right:'wall'},'R3C10':{right:'wall'},'R4C10':{right:'wall'},'R5C10':{right:'wall'},'R6C10':{bottom:'wall',right:'wall'},
+      },
+      openings: {
+        'R4C2':{left:{type:'door',flipped:false}},'R4C10':{right:{type:'door',flipped:false}},
+      },
+      fixtures: { 'R2C3':'boiler', 'R4C6':'stairs', 'R3C7':'table', 'R4C11':'armchair' },
+      labels: { 'R2C3':'Garage', 'R3C7':'Dining', 'R4C11':'Conservatory' },
+    },
   },
   {
     id: 'FP10',
@@ -146,5 +276,21 @@ export const FLOORPLAN_PRESETS = [
     teal: ['R1C6','R1C7','R3C11','R4C11','R5C11'],
     orange: ['R2C2','R3C2','R4C2','R5C2'],
     purple: ['R1C5','R1C9','R2C9','R3C9'],
+    layout: {
+      terrain: {
+        'R1C1':'street','R2C1':'street','R3C1':'street','R4C1':'street','R5C1':'street','R6C1':'street',
+        'R2C2':'floor_hall','R3C2':'floor_hall','R4C2':'floor_hall','R5C2':'floor_hall',
+        'R1C6':'floor_kitchen','R1C7':'floor_kitchen',
+      },
+      walls: {
+        'R1C2':{top:'wall_party',left:'wall'},'R2C2':{left:'wall'},'R3C2':{left:'wall'},'R4C2':{left:'wall'},'R5C2':{left:'wall'},'R6C2':{bottom:'wall_party',left:'wall'},
+        'R1C10':{top:'wall_party',right:'wall'},'R2C10':{right:'wall'},'R3C10':{right:'wall'},'R4C10':{right:'wall'},'R5C10':{right:'wall'},'R6C10':{bottom:'wall_party',right:'wall'},
+      },
+      openings: {
+        'R4C2':{left:{type:'door',flipped:false}},'R2C2':{left:{type:'window',flipped:false}},'R3C2':{left:{type:'window',flipped:false}},
+      },
+      fixtures: { 'R3C5':'table', 'R1C6':'sink', 'R1C9':'stove', 'R5C8':'sofa' },
+      labels: { 'R3C5':'Shopfloor', 'R5C8':'Upper Flat', 'R1C6':'Kitchenette' },
+    },
   },
 ];

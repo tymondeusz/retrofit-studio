@@ -9,11 +9,16 @@ export const BLOCK_PALETTE = {
     { id: 'floor_hall', name: 'Hallway Tile', color: '#e6d8b5' },
     { id: 'floor_kitchen', name: 'Kitchen Tile', color: '#ddeae4' },
     { id: 'street', name: 'Front Path', color: '#d8dce0' },
+    { id: 'hedge', name: 'Street Greenery', color: '#b7d7a8' },
     { id: 'garden', name: 'Garden / Lawn', color: '#cfe3c4' },
+    { id: 'garden_path', name: 'Garden Path', color: '#dfd9c8' },
     { id: 'roof', name: 'Extension Roof', color: '#c8c2b4' },
   ],
   structure: [
     { id: 'wall', name: 'Wall', color: '#1b3650' },
+    { id: 'wall_party', name: 'Party Wall', color: '#0f2336' },
+    { id: 'wall_yard', name: 'Yard Wall', color: '#4a5568' },
+    { id: 'wall_dashed', name: 'Extension Line', color: '#2d3748' },
     { id: 'door', name: 'Doorway', color: '#8c6239' },
     { id: 'window', name: 'Window', color: '#6baed6' },
     { id: 'bay_window', name: 'Bay Window', color: '#4292c6' },
@@ -22,8 +27,12 @@ export const BLOCK_PALETTE = {
     { id: 'stairs', name: 'Stairs', color: '#b59a6a' },
     { id: 'boiler', name: 'Gas Boiler', color: '#4a6b82' },
     { id: 'stove', name: 'Cooking Stove', color: '#525252' },
+    { id: 'sink', name: 'Kitchen Sink', color: '#718096' },
     { id: 'sofa', name: 'Sofa / Lounge', color: '#7a4949' },
+    { id: 'armchair', name: 'Armchair', color: '#8c5a5a' },
+    { id: 'fireplace', name: 'Fireplace', color: '#5a3825' },
     { id: 'table', name: 'Dining Table', color: '#8f6b47' },
+    { id: 'porch_steps', name: 'Porch Steps', color: '#a0aec0' },
     { id: 'start', name: 'Start Pawn', color: '#d4af37' },
   ],
   hazards: [
@@ -275,9 +284,9 @@ export function initMapBuilder() {
     } else if (activeCat === 'terrain') {
       cell.terrain = activeTool.id;
     } else if (activeCat === 'structure') {
-      if (activeTool.id === 'wall') {
+      if (activeTool.id.startsWith('wall')) {
         if (!cell.walls) cell.walls = { top: false, right: false, bottom: false, left: false };
-        cell.walls[getWallSideFromRotation(rotation)] = true;
+        cell.walls[getWallSideFromRotation(rotation)] = activeTool.id;
       } else {
         if (!cell.openings) cell.openings = { top: null, right: null, bottom: null, left: null };
         const snappedRot = getSnappedOpeningRotation(cell, pos, rotation);
@@ -444,6 +453,23 @@ const ROW_LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
           ctx.lineWidth = 1;
           ctx.strokeRect(x + 4, y + 4, CELL_W - 8, CELL_H / 2 - 6);
           ctx.strokeRect(x + 4, y + CELL_H / 2 + 2, CELL_W - 8, CELL_H / 2 - 6);
+        } else if (cell.terrain === 'hedge') {
+          ctx.fillStyle = '#38761d';
+          ctx.globalAlpha = 0.35;
+          for (let i = 0; i < 3; i++) {
+            ctx.beginPath();
+            ctx.arc(x + CELL_W * (0.25 + i * 0.25), y + CELL_H * 0.35, 8, 0, Math.PI * 2);
+            ctx.arc(x + CELL_W * (0.25 + i * 0.25), y + CELL_H * 0.7, 7, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        } else if (cell.terrain === 'garden_path') {
+          ctx.strokeStyle = 'rgba(113, 128, 150, 0.35)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(x + CELL_W * 0.2, y);
+          ctx.quadraticCurveTo(x + CELL_W * 0.8, y + CELL_H * 0.5, x + CELL_W * 0.3, y + CELL_H);
+          ctx.stroke();
         } else if (cell.terrain === 'garden') {
           ctx.fillStyle = 'rgba(47, 133, 90, 0.25)';
           ctx.beginPath();
@@ -471,13 +497,43 @@ const ROW_LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
           ctx.strokeRect(x, y, CELL_W, CELL_H);
         }
 
-        // Walls (supports multiple edges per cell for corners & alcoves)
+        // Walls (supports multiple edges & variants per cell)
         if (cell.walls) {
-          ctx.fillStyle = '#1b3650';
-          if (cell.walls.top) ctx.fillRect(x, y, CELL_W, 8);
-          if (cell.walls.bottom) ctx.fillRect(x, y + CELL_H - 8, CELL_W, 8);
-          if (cell.walls.left) ctx.fillRect(x, y, 8, CELL_H);
-          if (cell.walls.right) ctx.fillRect(x + CELL_W - 8, y, 8, CELL_H);
+          const drawWallEdge = (type, wx, wy, ww, wh) => {
+            if (!type) return;
+            if (type === 'wall_dashed') {
+              ctx.save();
+              ctx.strokeStyle = '#2d3748';
+              ctx.lineWidth = 2.5;
+              ctx.setLineDash([6, 4]);
+              ctx.beginPath();
+              if (ww > wh) {
+                ctx.moveTo(wx, wy + wh / 2);
+                ctx.lineTo(wx + ww, wy + wh / 2);
+              } else {
+                ctx.moveTo(wx + ww / 2, wy);
+                ctx.lineTo(wx + ww / 2, wy + wh);
+              }
+              ctx.stroke();
+              ctx.restore();
+            } else if (type === 'wall_party') {
+              ctx.fillStyle = '#0f2336';
+              ctx.fillRect(wx, wy, ww, wh);
+              ctx.fillStyle = '#d4af37';
+              if (ww > wh) ctx.fillRect(wx, wy + wh / 2 - 1, ww, 2);
+              else ctx.fillRect(wx + ww / 2 - 1, wy, 2, wh);
+            } else if (type === 'wall_yard') {
+              ctx.fillStyle = '#4a5568';
+              ctx.fillRect(wx, wy, ww, wh);
+            } else {
+              ctx.fillStyle = '#1b3650';
+              ctx.fillRect(wx, wy, ww, wh);
+            }
+          };
+          drawWallEdge(cell.walls.top, x, y, CELL_W, cell.walls.top === 'wall_party' ? 11 : 8);
+          drawWallEdge(cell.walls.bottom, x, y + CELL_H - (cell.walls.bottom === 'wall_party' ? 11 : 8), CELL_W, cell.walls.bottom === 'wall_party' ? 11 : 8);
+          drawWallEdge(cell.walls.left, x, y, cell.walls.left === 'wall_party' ? 11 : 8, CELL_H);
+          drawWallEdge(cell.walls.right, x + CELL_W - (cell.walls.right === 'wall_party' ? 11 : 8), y, cell.walls.right === 'wall_party' ? 11 : 8, CELL_H);
         }
 
         // Doors & Windows overlaid per wall edge
@@ -579,6 +635,39 @@ const ROW_LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
             ctx.fillRect(-22, -12, 44, 24);
             ctx.strokeRect(-22, -12, 44, 24);
             ctx.fillRect(-22, -14, 44, 7);
+          } else if (cell.fixture === 'sink') {
+            ctx.fillStyle = '#edf2f7';
+            ctx.strokeStyle = '#4a5568';
+            ctx.lineWidth = 1.5;
+            ctx.fillRect(-16, -12, 32, 24);
+            ctx.strokeRect(-16, -12, 32, 24);
+            ctx.fillStyle = '#a0aec0';
+            ctx.fillRect(-10, -7, 20, 14);
+          } else if (cell.fixture === 'armchair') {
+            ctx.fillStyle = '#8c5a5a';
+            ctx.strokeStyle = '#3b1d1d';
+            ctx.lineWidth = 1.5;
+            ctx.fillRect(-12, -12, 24, 24);
+            ctx.strokeRect(-12, -12, 24, 24);
+            ctx.fillRect(-12, -14, 24, 6);
+          } else if (cell.fixture === 'fireplace') {
+            ctx.fillStyle = '#5a3825';
+            ctx.strokeStyle = '#2d1a10';
+            ctx.lineWidth = 1.5;
+            ctx.fillRect(-18, -10, 36, 20);
+            ctx.strokeRect(-18, -10, 36, 20);
+            ctx.fillStyle = '#dd6b20';
+            ctx.beginPath();
+            ctx.arc(0, 2, 5, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (cell.fixture === 'porch_steps') {
+            ctx.fillStyle = '#cbd5e0';
+            ctx.strokeStyle = '#4a5568';
+            ctx.lineWidth = 1.2;
+            for (let i = -1; i <= 1; i++) {
+              ctx.fillRect(-18, i * 8 - 3, 36, 6);
+              ctx.strokeRect(-18, i * 8 - 3, 36, 6);
+            }
           } else if (cell.fixture === 'table') {
             ctx.fillStyle = '#8f6b47';
             ctx.strokeStyle = '#4a3520';
@@ -614,14 +703,14 @@ const ROW_LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
         ctx.fillStyle = activeTool.color;
         ctx.fillRect(hx, hy, CELL_W, CELL_H);
       } else if (activeCat === 'structure') {
-        const previewRot = activeTool.id === 'wall'
+        const previewRot = activeTool.id.startsWith('wall')
           ? rotation
           : getSnappedOpeningRotation(grid[hoverCell.r][hoverCell.c], hoverCell, rotation);
         ctx.translate(hx + CELL_W / 2, hy + CELL_H / 2);
         ctx.rotate((previewRot * Math.PI) / 180);
         ctx.translate(-CELL_W / 2, -CELL_H / 2);
-        if (activeTool.id === 'wall') {
-          ctx.fillStyle = '#1b3650';
+        if (activeTool.id.startsWith('wall')) {
+          ctx.fillStyle = activeTool.color;
           ctx.fillRect(0, 0, CELL_W, 8);
         } else if (activeTool.id === 'door') {
           ctx.fillStyle = '#8c6239';
