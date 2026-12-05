@@ -46,20 +46,28 @@ export const FLOORPLAN_PRESETS = [
         'R2C9': { left: { type: 'door', flipped: true } },
         'R3C10': { right: { type: 'door', flipped: false } },
       },
-      fixtures: {
-        'R1C9': 'boiler',
-        'R3C9': 'stove',
-        'R4C7': 'stairs',
-        'R4C8': 'stairs',
-      },
+      fixtures: {},
       sceneObjects: [
+        // Upper Living Room
         { id: 'obj-rug-1', assetId: 'rug', x: 3.45, y: 1.5, w: 2.2, h: 1.55, rotation: 0 },
         { id: 'obj-sofa-1', assetId: 'sofa', x: 3.45, y: 0.65, w: 1.85, h: 0.85, rotation: 0 },
         { id: 'obj-arm-1', assetId: 'armchair', x: 2.65, y: 1.85, w: 0.85, h: 0.85, rotation: 35 },
         { id: 'obj-arm-2', assetId: 'armchair', x: 4.15, y: 2.15, w: 0.85, h: 0.85, rotation: -35 },
         { id: 'obj-coffee-1', assetId: 'coffee_table', x: 3.45, y: 1.5, w: 1.0, h: 0.62, rotation: 0 },
         { id: 'obj-fire-1', assetId: 'fireplace', x: 4.68, y: 1.5, w: 1.1, h: 0.58, rotation: 90 },
+        // Lower Parlour
+        { id: 'obj-rug-2', assetId: 'rug', x: 3.45, y: 4.5, w: 2.2, h: 1.55, rotation: 0 },
+        { id: 'obj-sofa-2', assetId: 'sofa', x: 3.45, y: 3.65, w: 1.85, h: 0.85, rotation: 0 },
+        { id: 'obj-arm-3', assetId: 'armchair', x: 2.65, y: 4.85, w: 0.85, h: 0.85, rotation: 40 },
+        { id: 'obj-fire-2', assetId: 'fireplace', x: 4.68, y: 4.5, w: 1.1, h: 0.58, rotation: 90 },
+        // Dining Room & Central Hallway
         { id: 'obj-dine-1', assetId: 'dining_set', x: 6.5, y: 1.45, w: 1.5, h: 1.15, rotation: 0 },
+        { id: 'obj-stairs-1', assetId: 'stairs', x: 6.95, y: 3.45, w: 1.5, h: 0.8, rotation: 0 },
+        // Kitchen
+        { id: 'obj-boiler-1', assetId: 'boiler', x: 8.5, y: 0.45, w: 0.6, h: 0.6, rotation: 0 },
+        { id: 'obj-counter-1', assetId: 'kitchen_counter', x: 8.8, y: 1.45, w: 1.3, h: 0.55, rotation: 90 },
+        { id: 'obj-stove-1', assetId: 'stove', x: 8.5, y: 2.55, w: 0.7, h: 0.6, rotation: 0 },
+        // Exterior Trees & Hedges
         { id: 'obj-tree-1', assetId: 'tree', x: 11.4, y: 1.2, w: 1.05, h: 1.05, rotation: 0 },
         { id: 'obj-tree-2', assetId: 'tree', x: 11.3, y: 5.2, w: 1.15, h: 1.15, rotation: 25 },
         { id: 'obj-hedge-1', assetId: 'hedge', x: 1.5, y: 0.55, w: 1.2, h: 0.5, rotation: 90 },

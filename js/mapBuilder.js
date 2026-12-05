@@ -192,16 +192,35 @@ export function initMapBuilder() {
   window.addEventListener('keydown', (e) => {
     if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') return;
     if (e.key.toLowerCase() === 'r') {
-      rotateSelectedOrTool(e.shiftKey ? 15 : 90);
+      const step = e.shiftKey ? 15 : (activeCat === 'objects' ? (activeTool.rotStep || 45) : 90);
+      rotateSelectedOrTool(step);
     } else if (e.key.toLowerCase() === 'f') {
       doorFlipped = !doorFlipped;
       draw();
+    } else if (e.key === 'Escape') {
+      selectedObjId = null;
+      isDraggingObj = false;
+      isResizingObj = false;
+      if (activeCat === 'objects') {
+        document.querySelector('.tool-cat-btn[data-cat="select"]')?.click();
+      } else {
+        draw();
+      }
     } else if ((e.key === 'Delete' || e.key === 'Backspace') && selectedObjId && activeCat === 'select') {
       sceneObjects = sceneObjects.filter((o) => o.id !== selectedObjId);
       selectedObjId = null;
       draw();
     }
   });
+
+  canvas.addEventListener('wheel', (e) => {
+    if (activeCat === 'objects' || (activeCat === 'select' && selectedObjId)) {
+      e.preventDefault();
+      const dir = e.deltaY > 0 ? 1 : -1;
+      const baseStep = e.shiftKey ? 15 : (activeCat === 'objects' ? (activeTool.rotStep || 45) : 45);
+      rotateSelectedOrTool(dir * baseStep);
+    }
+  }, { passive: false });
 
   function parseCoord(coord) {
     const m = /^R(\d+)C(\d+)$/.exec(coord);
@@ -475,8 +494,11 @@ export function initMapBuilder() {
   });
 const ROW_LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
+  let hoverTilePos = null;
+
   canvas.addEventListener('mousemove', (e) => {
     const { tx, ty } = getTileCoordsFromEvent(e);
+    hoverTilePos = { tx, ty, altKey: e.altKey };
     if (isResizingObj && selectedObjId) {
       const obj = sceneObjects.find((o) => o.id === selectedObjId);
       if (obj) {
@@ -509,6 +531,7 @@ const ROW_LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
   });
   canvas.addEventListener('mouseleave', () => {
     hoverCell = null;
+    hoverTilePos = null;
     hoverCoordEl.textContent = 'Hover: --';
     draw();
   });
@@ -925,7 +948,29 @@ const ROW_LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
     }
 
     // Pass 10: Editor-only Hover Ghost Preview (excluded from export)
-    if (!isExport && hoverCell && activeCat !== 'select') {
+    if (!isExport && activeCat === 'objects' && hoverTilePos) {
+      const rawX = snapValue(hoverTilePos.tx, hoverTilePos.altKey);
+      const rawY = snapValue(hoverTilePos.ty, hoverTilePos.altKey);
+      const pos = (!hoverTilePos.altKey && activeTool.snap === 'wall')
+        ? applyContextualWallSnap(activeTool, rawX, rawY)
+        : { x: rawX, y: rawY };
+      const img = getAssetImage(activeTool.src);
+      const cx = PAD_X + pos.x * CELL_W;
+      const cy = PAD_Y + pos.y * CELL_H;
+      const pw = activeTool.w * CELL_W;
+      const ph = activeTool.h * CELL_H;
+      ctx.save();
+      ctx.globalAlpha = 0.65;
+      ctx.translate(cx, cy);
+      ctx.rotate((rotation * Math.PI) / 180);
+      if (img && img.complete && img.naturalWidth > 0) {
+        ctx.drawImage(img, -pw / 2, -ph / 2, pw, ph);
+      }
+      ctx.strokeStyle = '#f0d77a';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(-pw / 2, -ph / 2, pw, ph);
+      ctx.restore();
+    } else if (!isExport && hoverCell && activeCat !== 'select' && activeCat !== 'objects') {
       const hx = PAD_X + hoverCell.c * CELL_W;
       const hy = PAD_Y + hoverCell.r * CELL_H;
       ctx.save();
