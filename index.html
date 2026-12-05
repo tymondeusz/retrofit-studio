@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Retrofit Game — Map &amp; Card Studio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Josefin+Sans:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -197,6 +194,40 @@ Effect: Cuts radiative heat loss; reduces Fuel Price Hike penalties by £100.</t
               <button id="btn-clear-art" class="btn btn-secondary btn-sm">Clear Art</button>
             </div>
           </label>
+        </div>
+
+        <div class="panel-section">
+          <h2>Typography Toolbox</h2>
+          <label class="field">
+            <span>Text Element</span>
+            <select id="typo-target">
+              <option value="title">Card Title</option>
+              <option value="cost">Cost / Sliders Band</option>
+              <option value="effect">Gameplay Effect</option>
+              <option value="number">Number Badge</option>
+            </select>
+          </label>
+          <div class="btn-row" style="margin-bottom:6px;">
+            <select id="typo-font" style="flex:1;"></select>
+            <input type="number" id="typo-size" min="8" max="64" value="22" style="width:60px;" title="Font Size (px)" />
+          </div>
+          <div class="btn-row" style="margin-bottom:6px;">
+            <button id="typo-bold" class="btn btn-secondary btn-sm"><b>B</b></button>
+            <button id="typo-italic" class="btn btn-secondary btn-sm"><i>I</i></button>
+            <button id="typo-underline" class="btn btn-secondary btn-sm"><u>U</u></button>
+            <input type="color" id="typo-color" value="#f3dc83" style="width:32px;height:26px;padding:0;border:none;" title="Text Color" />
+            <select id="typo-align" style="flex:1;">
+              <option value="left">Left</option>
+              <option value="center" selected>Center</option>
+              <option value="right">Right</option>
+            </select>
+          </div>
+          <div class="btn-row">
+            <label class="field" style="flex:1;margin:0;"><span>Line Sp.</span><input type="number" id="typo-lh" step="0.05" min="0.8" max="2.5" value="1.2" /></label>
+            <label class="field" style="flex:1;margin:0;"><span>Letter Sp.</span><input type="number" id="typo-ls" step="0.5" min="-2" max="10" value="0" /></label>
+            <button id="typo-reset" class="btn btn-secondary btn-sm" style="align-self:flex-end;">Reset</button>
+          </div>
+          <p id="typo-overflow-warn" class="hint" style="color:#feb2b2;display:none;margin-top:6px;">⚠ Text overflows box!</p>
         </div>
 
         <div class="panel-section">
