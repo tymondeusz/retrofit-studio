@@ -135,7 +135,46 @@ export function initCardStudio() {
     img.onload = () => {
       artImg = img;
       artDataUrl = builtinArtEl.value;
-      loadBuiltinArt();
+      document.getElementById('input-card-load-csv')?.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const lines = reader.result.split(/\r?\n/);
+      const imported = [];
+      lines.forEach((line) => {
+        const m = line.match(/^"([^"]+)","([^"]+)","([^"]+)","([^"]+)","([^"]*)","([^"]*)","([^"]*)","([^"]*)"/);
+        if (!m || m[1] === 'Card_ID') return;
+        const [, id, , title, colour, nuance, esc, , reward] = m;
+        const colLow = colour.toLowerCase();
+        const theme = colLow.includes('teal') ? 'teal'
+          : colLow.includes('orange') ? 'orange'
+          : colLow.includes('purple') ? 'purple'
+          : colLow.includes('blue') ? 'blue'
+          : 'gold';
+        imported.push({
+          template: 'opportunity',
+          theme,
+          number: id,
+          title,
+          cost: '',
+          effect: `${nuance ? nuance + ' | ' : ''}${esc}\nReward: ${reward}`,
+          artDataUrl: null,
+        });
+      });
+      if (imported.length > 0) {
+        sheetCards = imported;
+        renderSheetList();
+        sheetToggle.checked = true;
+        render();
+      } else {
+        alert('No valid card rows found in CSV.');
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  loadBuiltinArt();
   render();
     };
     img.src = builtinArtEl.value;
@@ -337,7 +376,46 @@ export function initCardStudio() {
       div.querySelector('button').addEventListener('click', () => {
         sheetCards.splice(idx, 1);
         renderSheetList();
-        loadBuiltinArt();
+        document.getElementById('input-card-load-csv')?.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const lines = reader.result.split(/\r?\n/);
+      const imported = [];
+      lines.forEach((line) => {
+        const m = line.match(/^"([^"]+)","([^"]+)","([^"]+)","([^"]+)","([^"]*)","([^"]*)","([^"]*)","([^"]*)"/);
+        if (!m || m[1] === 'Card_ID') return;
+        const [, id, , title, colour, nuance, esc, , reward] = m;
+        const colLow = colour.toLowerCase();
+        const theme = colLow.includes('teal') ? 'teal'
+          : colLow.includes('orange') ? 'orange'
+          : colLow.includes('purple') ? 'purple'
+          : colLow.includes('blue') ? 'blue'
+          : 'gold';
+        imported.push({
+          template: 'opportunity',
+          theme,
+          number: id,
+          title,
+          cost: '',
+          effect: `${nuance ? nuance + ' | ' : ''}${esc}\nReward: ${reward}`,
+          artDataUrl: null,
+        });
+      });
+      if (imported.length > 0) {
+        sheetCards = imported;
+        renderSheetList();
+        sheetToggle.checked = true;
+        render();
+      } else {
+        alert('No valid card rows found in CSV.');
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  loadBuiltinArt();
   render();
       });
       sheetListEl.appendChild(div);
@@ -358,7 +436,46 @@ export function initCardStudio() {
       const img = new Image();
       img.onload = () => {
         artImg = img;
-        loadBuiltinArt();
+        document.getElementById('input-card-load-csv')?.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const lines = reader.result.split(/\r?\n/);
+      const imported = [];
+      lines.forEach((line) => {
+        const m = line.match(/^"([^"]+)","([^"]+)","([^"]+)","([^"]+)","([^"]*)","([^"]*)","([^"]*)","([^"]*)"/);
+        if (!m || m[1] === 'Card_ID') return;
+        const [, id, , title, colour, nuance, esc, , reward] = m;
+        const colLow = colour.toLowerCase();
+        const theme = colLow.includes('teal') ? 'teal'
+          : colLow.includes('orange') ? 'orange'
+          : colLow.includes('purple') ? 'purple'
+          : colLow.includes('blue') ? 'blue'
+          : 'gold';
+        imported.push({
+          template: 'opportunity',
+          theme,
+          number: id,
+          title,
+          cost: '',
+          effect: `${nuance ? nuance + ' | ' : ''}${esc}\nReward: ${reward}`,
+          artDataUrl: null,
+        });
+      });
+      if (imported.length > 0) {
+        sheetCards = imported;
+        renderSheetList();
+        sheetToggle.checked = true;
+        render();
+      } else {
+        alert('No valid card rows found in CSV.');
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  loadBuiltinArt();
   render();
       };
       img.src = artDataUrl;
@@ -369,7 +486,46 @@ export function initCardStudio() {
   document.getElementById('btn-clear-art').addEventListener('click', () => {
     artImg = null;
     artDataUrl = null;
-    loadBuiltinArt();
+    document.getElementById('input-card-load-csv')?.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const lines = reader.result.split(/\r?\n/);
+      const imported = [];
+      lines.forEach((line) => {
+        const m = line.match(/^"([^"]+)","([^"]+)","([^"]+)","([^"]+)","([^"]*)","([^"]*)","([^"]*)","([^"]*)"/);
+        if (!m || m[1] === 'Card_ID') return;
+        const [, id, , title, colour, nuance, esc, , reward] = m;
+        const colLow = colour.toLowerCase();
+        const theme = colLow.includes('teal') ? 'teal'
+          : colLow.includes('orange') ? 'orange'
+          : colLow.includes('purple') ? 'purple'
+          : colLow.includes('blue') ? 'blue'
+          : 'gold';
+        imported.push({
+          template: 'opportunity',
+          theme,
+          number: id,
+          title,
+          cost: '',
+          effect: `${nuance ? nuance + ' | ' : ''}${esc}\nReward: ${reward}`,
+          artDataUrl: null,
+        });
+      });
+      if (imported.length > 0) {
+        sheetCards = imported;
+        renderSheetList();
+        sheetToggle.checked = true;
+        render();
+      } else {
+        alert('No valid card rows found in CSV.');
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  loadBuiltinArt();
   render();
   });
 
@@ -414,11 +570,89 @@ export function initCardStudio() {
             return c;
           });
           renderSheetList();
-          loadBuiltinArt();
+          document.getElementById('input-card-load-csv')?.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const lines = reader.result.split(/\r?\n/);
+      const imported = [];
+      lines.forEach((line) => {
+        const m = line.match(/^"([^"]+)","([^"]+)","([^"]+)","([^"]+)","([^"]*)","([^"]*)","([^"]*)","([^"]*)"/);
+        if (!m || m[1] === 'Card_ID') return;
+        const [, id, , title, colour, nuance, esc, , reward] = m;
+        const colLow = colour.toLowerCase();
+        const theme = colLow.includes('teal') ? 'teal'
+          : colLow.includes('orange') ? 'orange'
+          : colLow.includes('purple') ? 'purple'
+          : colLow.includes('blue') ? 'blue'
+          : 'gold';
+        imported.push({
+          template: 'opportunity',
+          theme,
+          number: id,
+          title,
+          cost: '',
+          effect: `${nuance ? nuance + ' | ' : ''}${esc}\nReward: ${reward}`,
+          artDataUrl: null,
+        });
+      });
+      if (imported.length > 0) {
+        sheetCards = imported;
+        renderSheetList();
+        sheetToggle.checked = true;
+        render();
+      } else {
+        alert('No valid card rows found in CSV.');
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  loadBuiltinArt();
   render();
         }
       } catch {
         alert('Invalid deck JSON file.');
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  document.getElementById('input-card-load-csv')?.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const lines = reader.result.split(/\r?\n/);
+      const imported = [];
+      lines.forEach((line) => {
+        const m = line.match(/^"([^"]+)","([^"]+)","([^"]+)","([^"]+)","([^"]*)","([^"]*)","([^"]*)","([^"]*)"/);
+        if (!m || m[1] === 'Card_ID') return;
+        const [, id, , title, colour, nuance, esc, , reward] = m;
+        const colLow = colour.toLowerCase();
+        const theme = colLow.includes('teal') ? 'teal'
+          : colLow.includes('orange') ? 'orange'
+          : colLow.includes('purple') ? 'purple'
+          : colLow.includes('blue') ? 'blue'
+          : 'gold';
+        imported.push({
+          template: 'opportunity',
+          theme,
+          number: id,
+          title,
+          cost: '',
+          effect: `${nuance ? nuance + ' | ' : ''}${esc}\nReward: ${reward}`,
+          artDataUrl: null,
+        });
+      });
+      if (imported.length > 0) {
+        sheetCards = imported;
+        renderSheetList();
+        sheetToggle.checked = true;
+        render();
+      } else {
+        alert('No valid card rows found in CSV.');
       }
     };
     reader.readAsText(file);

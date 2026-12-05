@@ -173,6 +173,11 @@ Effect: Cuts radiative heat loss; reduces Fuel Price Hike penalties by £100.</t
             <select id="card-builtin-art">
               <option value="">-- None / Custom Upload --</option>
               <option value="assets/card-art/radiator_window.svg" selected>Radiator &amp; Window (WA0018)</option>
+              <option value="assets/card-art/heat_pump.svg">Air Source Heat Pump</option>
+              <option value="assets/card-art/solar_panels.svg">Solar PV Panels</option>
+              <option value="assets/card-art/thermal_curtains.svg">Thermal Curtains</option>
+              <option value="assets/card-art/storm_rain.svg">Driving Atlantic Rain</option>
+              <option value="assets/card-art/grant_building.svg">Warm Homes Grant</option>
             </select>
           </label>
           <label class="field">
@@ -198,6 +203,10 @@ Effect: Cuts radiative heat loss; reduces Fuel Price Hike penalties by £100.</t
             <label class="btn btn-secondary btn-sm file-btn">
               Load JSON
               <input type="file" id="input-card-load-json" accept=".json" hidden />
+            </label>
+            <label class="btn btn-secondary btn-sm file-btn">
+              Import CSV
+              <input type="file" id="input-card-load-csv" accept=".csv,.txt" hidden />
             </label>
           </div>
           <div id="sheet-list" class="sheet-list"></div>

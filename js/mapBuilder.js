@@ -83,6 +83,7 @@ export function initMapBuilder() {
   let hoverCell = null;
   let isDrawing = false;
   let isDraggingObj = false;
+  let isResizingObj = false;
   let dragOffset = { x: 0, y: 0 };
 
   preloadAssets(() => draw());
@@ -408,10 +409,38 @@ export function initMapBuilder() {
     return null;
   }
 
+  function hitTestResizeHandle(tx, ty) {
+    if (!selectedObjId) return false;
+    const o = sceneObjects.find((obj) => obj.id === selectedObjId);
+    if (!o) return false;
+    const rad = (o.rotation * Math.PI) / 180;
+    const hx = o.x + (o.w / 2) * Math.cos(rad) - (o.h / 2) * Math.sin(rad);
+    const hy = o.y + (o.w / 2) * Math.sin(rad) + (o.h / 2) * Math.cos(rad);
+    return Math.hypot(tx - hx, ty - hy) < 0.22;
+  }
+
+  function applyContextualWallSnap(obj, x, y) {
+    const r = Math.floor(y);
+    const c = Math.floor(x);
+    const cell = grid[r]?.[c];
+    if (!cell?.walls) return { x, y };
+    let sx = x, sy = y;
+    const margin = 0.08;
+    if (cell.walls.top && Math.abs((y - obj.h / 2) - r) < 0.18) sy = r + obj.h / 2 + margin;
+    if (cell.walls.bottom && Math.abs((y + obj.h / 2) - (r + 1)) < 0.18) sy = r + 1 - obj.h / 2 - margin;
+    if (cell.walls.left && Math.abs((x - obj.w / 2) - c) < 0.18) sx = c + obj.w / 2 + margin;
+    if (cell.walls.right && Math.abs((x + obj.w / 2) - (c + 1)) < 0.18) sx = c + 1 - obj.w / 2 - margin;
+    return { x: sx, y: sy };
+  }
+
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   canvas.addEventListener('mousedown', (e) => {
     const { tx, ty } = getTileCoordsFromEvent(e);
     if (activeCat === 'select') {
+      if (hitTestResizeHandle(tx, ty)) {
+        isResizingObj = true;
+        return;
+      }
       const hit = hitTestObject(tx, ty);
       selectedObjId = hit ? hit.id : null;
       if (hit) {
@@ -448,11 +477,23 @@ const ROW_LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
   canvas.addEventListener('mousemove', (e) => {
     const { tx, ty } = getTileCoordsFromEvent(e);
+    if (isResizingObj && selectedObjId) {
+      const obj = sceneObjects.find((o) => o.id === selectedObjId);
+      if (obj) {
+        obj.w = Math.max(0.3, Math.abs(tx - obj.x) * 2);
+        obj.h = Math.max(0.3, Math.abs(ty - obj.y) * 2);
+        draw();
+      }
+      return;
+    }
     if (isDraggingObj && selectedObjId) {
       const obj = sceneObjects.find((o) => o.id === selectedObjId);
       if (obj) {
-        obj.x = snapValue(tx - dragOffset.x, e.altKey);
-        obj.y = snapValue(ty - dragOffset.y, e.altKey);
+        const rawX = snapValue(tx - dragOffset.x, e.altKey);
+        const rawY = snapValue(ty - dragOffset.y, e.altKey);
+        const snapped = e.altKey ? { x: rawX, y: rawY } : applyContextualWallSnap(obj, rawX, rawY);
+        obj.x = snapped.x;
+        obj.y = snapped.y;
         draw();
       }
       return;
@@ -474,6 +515,7 @@ const ROW_LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
   window.addEventListener('mouseup', () => {
     isDrawing = false;
     isDraggingObj = false;
+    isResizingObj = false;
   });
 
   toggleHazardEl.addEventListener('change', draw);
@@ -856,6 +898,9 @@ const ROW_LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
         ctx.lineWidth = 2.5;
         ctx.setLineDash([5, 3]);
         ctx.strokeRect(-pw / 2 - 3, -ph / 2 - 3, pw + 6, ph + 6);
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#f0d77a';
+        ctx.fillRect(pw / 2 - 4, ph / 2 - 4, 10, 10);
       }
       ctx.restore();
     });

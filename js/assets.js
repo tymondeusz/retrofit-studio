@@ -5,12 +5,22 @@ export const SCENE_ASSETS = [
   { id: 'coffee_table', name: 'Coffee Table', category: 'furniture', src: 'assets/furniture/coffee_table.svg', w: 1.05, h: 0.65 },
   { id: 'rug', name: 'Art Deco Rug', category: 'furniture', src: 'assets/furniture/rug.svg', w: 2.3, h: 1.6 },
   { id: 'fireplace', name: 'Fireplace', category: 'furniture', src: 'assets/furniture/fireplace.svg', w: 1.15, h: 0.62 },
+  { id: 'bed', name: 'Double Bed', category: 'furniture', src: 'assets/furniture/bed.svg', w: 1.25, h: 0.95 },
+  { id: 'kitchen_counter', name: 'Kitchen Counter', category: 'appliances', src: 'assets/appliances/kitchen_counter.svg', w: 1.4, h: 0.6 },
+  { id: 'boiler', name: 'Gas Boiler', category: 'appliances', src: 'assets/appliances/boiler.svg', w: 0.6, h: 0.6 },
+  { id: 'stove', name: 'Cooking Stove', category: 'appliances', src: 'assets/appliances/stove.svg', w: 0.7, h: 0.6 },
+  { id: 'stairs', name: 'Staircase', category: 'architecture', src: 'assets/architecture/stairs.svg', w: 1.25, h: 0.75 },
   { id: 'tree', name: 'Garden Tree', category: 'vegetation', src: 'assets/vegetation/tree.svg', w: 1.05, h: 1.05 },
   { id: 'hedge', name: 'Leafy Hedge', category: 'vegetation', src: 'assets/vegetation/hedge.svg', w: 1.25, h: 0.52 },
 ];
 
 export const CARD_ART_ASSETS = [
   { id: 'radiator_window', name: 'Radiator & Window (WA0018)', src: 'assets/card-art/radiator_window.svg' },
+  { id: 'heat_pump', name: 'Air Source Heat Pump', src: 'assets/card-art/heat_pump.svg' },
+  { id: 'solar_panels', name: 'Solar PV Panels', src: 'assets/card-art/solar_panels.svg' },
+  { id: 'thermal_curtains', name: 'Thermal Curtains', src: 'assets/card-art/thermal_curtains.svg' },
+  { id: 'storm_rain', name: 'Driving Atlantic Rain', src: 'assets/card-art/storm_rain.svg' },
+  { id: 'grant_building', name: 'Warm Homes Grant', src: 'assets/card-art/grant_building.svg' },
 ];
 
 const imageCache = new Map();
