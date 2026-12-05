@@ -180,14 +180,37 @@ export function initMapBuilder() {
     draw();
   });
 
+  let wheelAccum = 0;
+  let lastWheelDir = 0;
+  let lastWheelTime = 0;
+  let ctrlTapCandidate = false;
+
+  const isMapBuilderActive = () => document.getElementById('tab-map-builder')?.classList.contains('active');
+
+  window.addEventListener('blur', () => {
+    ctrlTapCandidate = false;
+    wheelAccum = 0;
+  });
+
   window.addEventListener('keydown', (e) => {
-    if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') return;
+    if (!isMapBuilderActive()) return;
+    if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA' || document.activeElement.tagName === 'SELECT') return;
+    if (e.repeat) return;
+
+    if (e.key === 'Control') {
+      ctrlTapCandidate = true;
+      return;
+    }
+    ctrlTapCandidate = false;
+
+    if (e.ctrlKey || e.metaKey) return; // Never intercept Ctrl+R, Ctrl+C, Ctrl+V, Ctrl+Z, etc.
+
     if (e.key.toLowerCase() === 'r') {
       const step = e.shiftKey ? 15 : (activeCat === 'objects' ? (activeTool.rotStep || 45) : 90);
       rotateSelectedOrTool(step);
     } else if (e.key.toLowerCase() === 'f') {
       doorFlipped = !doorFlipped;
-      draw();
+      draw(false);
     } else if (e.key === 'Escape') {
       selectedObjId = null;
       isDraggingObj = false;
@@ -195,21 +218,47 @@ export function initMapBuilder() {
       if (activeCat === 'objects') {
         document.querySelector('.tool-cat-btn[data-cat="select"]')?.click();
       } else {
-        draw();
+        draw(false);
       }
     } else if ((e.key === 'Delete' || e.key === 'Backspace') && selectedObjId && activeCat === 'select') {
       sceneObjects = sceneObjects.filter((o) => o.id !== selectedObjId);
       selectedObjId = null;
-      draw();
+      draw(false);
+    }
+  });
+
+  window.addEventListener('keyup', (e) => {
+    if (e.key === 'Control' && ctrlTapCandidate && isMapBuilderActive()) {
+      ctrlTapCandidate = false;
+      const order = ['1', '0.5', '0.25', '0.125', '0'];
+      const curIdx = order.indexOf(snapModeEl.value);
+      snapModeEl.value = order[(curIdx + 1) % order.length];
+      draw(false);
     }
   });
 
   canvas.addEventListener('wheel', (e) => {
+    ctrlTapCandidate = false;
     if (activeCat === 'objects' || (activeCat === 'select' && selectedObjId)) {
       e.preventDefault();
-      const dir = e.deltaY > 0 ? 1 : -1;
-      const baseStep = e.shiftKey ? 15 : (activeCat === 'objects' ? (activeTool.rotStep || 45) : 45);
-      rotateSelectedOrTool(dir * baseStep);
+      const now = performance.now();
+      if (now - lastWheelTime > 250) wheelAccum = 0;
+      lastWheelTime = now;
+
+      const mult = e.deltaMode === 1 ? 16 : (e.deltaMode === 2 ? 400 : 1);
+      const dy = e.deltaY * mult;
+      const dir = dy > 0 ? 1 : -1;
+      if (dir !== lastWheelDir) {
+        wheelAccum = 0;
+        lastWheelDir = dir;
+      }
+      wheelAccum += Math.abs(dy);
+      const threshold = 60;
+      if (wheelAccum >= threshold) {
+        wheelAccum = 0;
+        const step = e.shiftKey ? 5 : 15;
+        rotateSelectedOrTool(dir * step);
+      }
     }
   }, { passive: false });
 
@@ -564,7 +613,10 @@ const ROW_LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
     }
     const pos = getCellFromEvent(e);
     hoverCell = pos;
-    hoverCoordEl.textContent = pos ? `Hover: ${ROW_LABELS[pos.r]}${pos.c + 1}` : 'Hover: --';
+    const snapLabel = snapModeEl?.options[snapModeEl.selectedIndex]?.text.split(' ')[0] || 'Half';
+    hoverCoordEl.textContent = pos
+      ? `Hover: ${ROW_LABELS[pos.r]}${pos.c + 1} | Snap: ${snapLabel} | Rot: ${Math.round(rotation)}°`
+      : `Snap: ${snapLabel} | Rot: ${Math.round(rotation)}°`;
     if (isDrawing && pos) {
       applyTool(pos, e.buttons === 2);
     } else {

@@ -6,7 +6,7 @@
   <title>The Retrofit Game — Map &amp; Card Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Josefin+Sans:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -128,13 +128,20 @@
     <section id="tab-card-studio" class="tab-panel">
       <aside class="sidebar">
         <div class="panel-section">
-          <h2>Card Template</h2>
+          <h2>Card Library &amp; Template</h2>
+          <label class="field">
+            <span>Load Built-in Card</span>
+            <select id="card-library-select">
+              <option value="">-- Custom / Manual --</option>
+            </select>
+          </label>
           <label class="field">
             <span>Template Type</span>
             <select id="card-template">
-              <option value="opportunity">Landscape: Opportunity / Event</option>
-              <option value="weather">Landscape: Numbered Weather / Surge</option>
               <option value="remedy" selected>Portrait: Tier Remedy / Retrofit</option>
+              <option value="opportunity">Landscape: Green Opportunity</option>
+              <option value="challenge">Landscape: Red Challenge</option>
+              <option value="weather">Landscape: Numbered Weather / Event</option>
             </select>
           </label>
           <label class="field">

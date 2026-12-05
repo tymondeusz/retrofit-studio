@@ -1,9 +1,12 @@
+import { BUILTIN_CARDS } from './cardPresets.js';
+
 const THEMES = {
   gold: { bg: '#0b221a', border: '#d4af37', accent: '#f3dc83', badge: '#b8860b', ray: 'rgba(212, 175, 55, 0.14)' },
   blue: { bg: '#0c1f36', border: '#4a90e2', accent: '#a8cdf8', badge: '#2b6cb0', ray: 'rgba(74, 144, 226, 0.14)' },
   teal: { bg: '#0a2929', border: '#38b2ac', accent: '#9ae6e2', badge: '#2c7a7b', ray: 'rgba(56, 178, 172, 0.14)' },
   orange: { bg: '#2c1709', border: '#ed8936', accent: '#fbd38d', badge: '#c05621', ray: 'rgba(237, 137, 54, 0.14)' },
   purple: { bg: '#1f1033', border: '#9f7aea', accent: '#d6bcfa', badge: '#6b46c1', ray: 'rgba(159, 122, 234, 0.14)' },
+  crimson: { bg: '#2d0b12', border: '#e53e3e', accent: '#feb2b2', badge: '#9b2c2c', ray: 'rgba(229, 62, 62, 0.14)' },
 };
 
 function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
@@ -142,6 +145,28 @@ export function initCardStudio() {
   const sheetToggle = document.getElementById('toggle-sheet-mode');
   const sheetListEl = document.getElementById('sheet-list');
   const builtinArtEl = document.getElementById('card-builtin-art');
+  const librarySelectEl = document.getElementById('card-library-select');
+
+  if (librarySelectEl) {
+    BUILTIN_CARDS.forEach((c) => {
+      const opt = document.createElement('option');
+      opt.value = c.id;
+      opt.textContent = c.label;
+      librarySelectEl.appendChild(opt);
+    });
+    librarySelectEl.addEventListener('change', () => {
+      const card = BUILTIN_CARDS.find((c) => c.id === librarySelectEl.value);
+      if (!card) return;
+      templateEl.value = card.template;
+      themeEl.value = card.theme;
+      numberEl.value = card.number;
+      titleEl.value = card.title;
+      costEl.value = card.cost;
+      effectEl.value = card.effect;
+      if (builtinArtEl) builtinArtEl.value = card.artDataUrl || '';
+      loadArtFromSrc(card.artDataUrl || null);
+    });
+  }
 
   let artImg = null;
   let artDataUrl = null;
@@ -216,96 +241,100 @@ export function initCardStudio() {
 
     if (card.template === 'remedy') {
       targetCtx.fillStyle = t.accent;
-      targetCtx.font = '700 17px Cinzel, Georgia, serif';
+      targetCtx.font = '700 22px "Josefin Sans", Cinzel, sans-serif';
       targetCtx.textAlign = 'center';
-      wrapText(targetCtx, card.title.toUpperCase(), w / 2, 38, w - 48, 20);
+      wrapText(targetCtx, card.title.toUpperCase(), w / 2, 38, w - 48, 24);
 
-      const artX = 24, artY = 76, artW = w - 48, artH = h * 0.42;
+      const artX = 24, artY = 82, artW = w - 48, artH = h * 0.40;
       targetCtx.fillStyle = '#091520';
       targetCtx.fillRect(artX, artY, artW, artH);
       if (imgObj) {
         drawCoverImage(targetCtx, imgObj, artX, artY, artW, artH);
       } else {
         targetCtx.fillStyle = 'rgba(255,255,255,0.25)';
-        targetCtx.font = '500 13px Inter, sans-serif';
+        targetCtx.font = '600 16px "Barlow Condensed", sans-serif';
         targetCtx.fillText('Upload Artwork', w / 2, artY + artH / 2);
       }
       targetCtx.strokeStyle = t.border;
       targetCtx.lineWidth = 2;
       targetCtx.strokeRect(artX, artY, artW, artH);
 
-      const costY = artY + artH + 10;
-      targetCtx.fillStyle = '#f5f0e1';
-      targetCtx.fillRect(24, costY, w - 48, 46);
-      targetCtx.strokeStyle = t.border;
-      targetCtx.lineWidth = 1.25;
-      targetCtx.strokeRect(24, costY, w - 48, 46);
-      targetCtx.fillStyle = '#111827';
-      targetCtx.font = '700 12px Inter, sans-serif';
-      wrapText(targetCtx, card.cost, w / 2, costY + 18, w - 60, 16);
+      // Dark integrated Cost & Sliders band (WA0018 style)
+      const costY = artY + artH + 8;
+      targetCtx.fillStyle = '#08121c';
+      targetCtx.fillRect(24, costY, w - 48, 48);
+      targetCtx.strokeStyle = '#d4af37';
+      targetCtx.lineWidth = 1.5;
+      targetCtx.strokeRect(24, costY, w - 48, 48);
+      targetCtx.fillStyle = '#f3dc83';
+      targetCtx.font = '700 16px "Barlow Condensed", sans-serif';
+      wrapText(targetCtx, card.cost, w / 2, costY + 20, w - 60, 19);
 
+      // Ivory Effect panel
       const effY = costY + 54;
       targetCtx.fillStyle = '#f5f0e1';
-      targetCtx.fillRect(24, effY, w - 48, h - effY - 24);
-      targetCtx.strokeRect(24, effY, w - 48, h - effY - 24);
+      targetCtx.fillRect(24, effY, w - 48, h - effY - 22);
+      targetCtx.strokeStyle = t.border;
+      targetCtx.strokeRect(24, effY, w - 48, h - effY - 22);
       targetCtx.fillStyle = '#111827';
-      targetCtx.font = '500 12px Inter, sans-serif';
-      wrapText(targetCtx, card.effect, w / 2, effY + 20, w - 60, 16);
+      targetCtx.font = '600 17px "Barlow Condensed", sans-serif';
+      wrapText(targetCtx, card.effect, w / 2, effY + 22, w - 60, 20);
     } else {
+      const isChallenge = card.template === 'challenge';
       if (card.template === 'weather') {
         targetCtx.strokeStyle = t.border;
         targetCtx.lineWidth = 1.5;
         targetCtx.beginPath();
-        targetCtx.moveTo(w / 2 - 70, 24);
-        targetCtx.lineTo(w / 2 + 70, 24);
+        targetCtx.moveTo(w / 2 - 80, 26);
+        targetCtx.lineTo(w / 2 + 80, 26);
         targetCtx.stroke();
 
         targetCtx.fillStyle = t.badge;
         targetCtx.beginPath();
-        targetCtx.arc(w / 2, 24, 14, 0, Math.PI * 2);
+        targetCtx.arc(w / 2, 26, 17, 0, Math.PI * 2);
         targetCtx.fill();
         targetCtx.strokeStyle = t.border;
         targetCtx.lineWidth = 2;
         targetCtx.stroke();
         targetCtx.fillStyle = '#fff';
-        targetCtx.font = '700 13px Inter, sans-serif';
+        targetCtx.font = '700 20px "Josefin Sans", sans-serif';
         targetCtx.textAlign = 'center';
-        targetCtx.fillText(card.number || '16', w / 2, 29);
+        targetCtx.fillText(card.number || '16', w / 2, 33);
       } else {
-        drawFacetedGem(targetCtx, 38, 36, 17, t.badge, t.border);
+        drawFacetedGem(targetCtx, 40, 38, 18, isChallenge ? '#9b2c2c' : t.badge, t.border);
       }
 
-      targetCtx.fillStyle = t.accent;
-      targetCtx.font = '700 18px Cinzel, Georgia, serif';
+      targetCtx.fillStyle = isChallenge ? '#feb2b2' : t.accent;
+      targetCtx.font = '700 24px "Josefin Sans", Cinzel, sans-serif';
       targetCtx.textAlign = 'center';
-      targetCtx.fillText(card.title.toUpperCase(), w / 2, card.template === 'weather' ? 56 : 42, w - 96);
+      targetCtx.fillText(card.title.toUpperCase(), w / 2, card.template === 'weather' ? 62 : 46, w - 104);
 
-      const artX = 24, artY = 66, artW = w - 48, artH = h - 170;
+      const artX = 24, artY = 72, artW = w - 48, artH = h - 182;
       targetCtx.fillStyle = '#091520';
       targetCtx.fillRect(artX, artY, artW, artH);
       if (imgObj) {
         drawCoverImage(targetCtx, imgObj, artX, artY, artW, artH);
       } else {
         targetCtx.fillStyle = 'rgba(255,255,255,0.25)';
-        targetCtx.font = '500 14px Inter, sans-serif';
+        targetCtx.font = '600 18px "Barlow Condensed", sans-serif';
         targetCtx.fillText('Upload Artwork Image', w / 2, artY + artH / 2);
       }
-      targetCtx.strokeStyle = t.border;
+      targetCtx.strokeStyle = isChallenge ? '#e53e3e' : t.border;
       targetCtx.lineWidth = 2;
       targetCtx.strokeRect(artX, artY, artW, artH);
 
       const effY = artY + artH + 10;
-      const effH = h - effY - 22;
+      const effH = h - effY - 20;
       targetCtx.fillStyle = '#f5f0e1';
       targetCtx.fillRect(24, effY, w - 48, effH);
-      targetCtx.strokeStyle = t.border;
+      targetCtx.strokeStyle = isChallenge ? '#e53e3e' : t.border;
       targetCtx.lineWidth = 1.5;
       targetCtx.strokeRect(24, effY, w - 48, effH);
 
       targetCtx.fillStyle = '#111827';
-      targetCtx.font = '600 13px Inter, sans-serif';
+      targetCtx.font = '600 18px "Barlow Condensed", sans-serif';
       targetCtx.textAlign = 'center';
-      wrapText(targetCtx, card.effect, w / 2, effY + 24, w - 72, 18);
+      wrapText(targetCtx, card.effect, w / 2, effY + 24, w - 68, 21);
     }
 
     targetCtx.restore();
