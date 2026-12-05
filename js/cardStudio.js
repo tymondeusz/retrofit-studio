@@ -214,7 +214,149 @@ export function initCardStudio() {
       loadCardIntoEditor(card);
     });
   }
+  const explorerViewEl = document.getElementById('card-explorer-view');
+  const editorViewEl = document.getElementById('card-editor-view');
+  const expGridEl = document.getElementById('explorer-grid');
+  const expCountEl = document.getElementById('exp-count');
+  const expSearchEl = document.getElementById('exp-search');
+  const expFilterTplEl = document.getElementById('exp-filter-tpl');
+  const expFilterThemeEl = document.getElementById('exp-filter-theme');
+  const expSortEl = document.getElementById('exp-sort');
+  const expThumbSizeEl = document.getElementById('exp-thumb-size');
+
+  let activeCardId = null;
+  let explorerScrollTop = 0;
+  const thumbImageCache = new Map();
+
+  function getFilteredCollection() {
+    const q = (expSearchEl?.value || '').toLowerCase().trim();
+    const tpl = expFilterTplEl?.value || 'all';
+    const thm = expFilterThemeEl?.value || 'all';
+    const sortBy = expSortEl?.value || 'id';
+    const list = catalogueCards.filter((c) => {
+      if (tpl !== 'all' && c.template !== tpl) return false;
+      if (thm !== 'all' && c.theme !== thm) return false;
+      if (q && !(c.title || '').toLowerCase().includes(q) && !(c.id || '').toLowerCase().includes(q) && !(c.effect || '').toLowerCase().includes(q)) return false;
+      return true;
+    });
+    if (sortBy === 'title') list.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+    return list;
+  }
+
+  function showExplorer() {
+    if (explorerViewEl) explorerViewEl.style.display = 'flex';
+    if (editorViewEl) editorViewEl.style.display = 'none';
+    renderExplorer();
+    if (expGridEl) expGridEl.scrollTop = explorerScrollTop;
+  }
+
+  function openCardInEditor(card) {
+    if (!card) return;
+    if (expGridEl) explorerScrollTop = expGridEl.scrollTop;
+    activeCardId = card.id;
+    if (explorerViewEl) explorerViewEl.style.display = 'none';
+    if (editorViewEl) editorViewEl.style.display = 'flex';
+    if (librarySelectEl) librarySelectEl.value = card.id;
+    loadCardIntoEditor(card);
+  }
+
+  const thumbObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const cvs = entry.target;
+      thumbObserver.unobserve(cvs);
+      const card = catalogueCards.find((c) => c.id === cvs.dataset.cardId);
+      if (!card) return;
+      const tctx = cvs.getContext('2d');
+      const renderThumb = (imgObj) => {
+        drawSingleCard(tctx, card, 0, 0, cvs.width, cvs.height, imgObj);
+      };
+      if (card.artDataUrl) {
+        if (thumbImageCache.has(card.artDataUrl)) {
+          renderThumb(thumbImageCache.get(card.artDataUrl));
+        } else {
+          const img = new Image();
+          img.onload = () => {
+            thumbImageCache.set(card.artDataUrl, img);
+            renderThumb(img);
+          };
+          img.onerror = () => renderThumb(null);
+          img.src = card.artDataUrl;
+        }
+      } else {
+        renderThumb(null);
+      }
+    });
+  }, { root: expGridEl, rootMargin: '200px' });
+
+  function renderExplorer() {
+    if (!expGridEl) return;
+    const filtered = getFilteredCollection();
+    if (expCountEl) expCountEl.textContent = `${filtered.length} / ${catalogueCards.length} Cards`;
+    expGridEl.innerHTML = '';
+    filtered.forEach((c) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'explorer-card';
+      const isPortrait = c.template === 'remedy';
+      const cvs = document.createElement('canvas');
+      cvs.width = isPortrait ? 280 : 400;
+      cvs.height = isPortrait ? 406 : 280;
+      cvs.dataset.cardId = c.id;
+      const meta = document.createElement('div');
+      meta.className = 'explorer-card-meta';
+      meta.innerHTML = `<b>${c.id}</b><span>${c.title}</span>`;
+      wrap.appendChild(cvs);
+      wrap.appendChild(meta);
+      wrap.addEventListener('click', () => openCardInEditor(c));
+      expGridEl.appendChild(wrap);
+      thumbObserver.observe(cvs);
+    });
+  }
+
+  [expSearchEl, expFilterTplEl, expFilterThemeEl, expSortEl].forEach((el) => {
+    el?.addEventListener('input', renderExplorer);
+    el?.addEventListener('change', renderExplorer);
+  });
+  expThumbSizeEl?.addEventListener('input', () => {
+    if (expGridEl) expGridEl.style.setProperty('--thumb-w', `${expThumbSizeEl.value}px`);
+  });
+
+  document.getElementById('btn-back-collection')?.addEventListener('click', showExplorer);
+  document.getElementById('btn-new-card')?.addEventListener('click', () => {
+    const newCard = {
+      id: `USR-${Date.now().toString().slice(-4)}`,
+      label: 'New Custom Card',
+      template: 'opportunity',
+      theme: 'gold',
+      number: '',
+      title: 'NEW RETROFIT CARD',
+      cost: '',
+      effect: 'Enter card effect description...',
+      artDataUrl: null,
+    };
+    catalogueCards.unshift(newCard);
+    openCardInEditor(newCard);
+  });
+  document.getElementById('btn-save-card')?.addEventListener('click', () => {
+    const idx = catalogueCards.findIndex((c) => c.id === activeCardId);
+    if (idx >= 0) {
+      catalogueCards[idx] = { ...catalogueCards[idx], ...getCurrentCardState() };
+      renderCatalogue();
+    }
+  });
+  document.getElementById('btn-prev-card')?.addEventListener('click', () => {
+    const list = getFilteredCollection();
+    const idx = list.findIndex((c) => c.id === activeCardId);
+    if (idx > 0) openCardInEditor(list[idx - 1]);
+  });
+  document.getElementById('btn-next-card')?.addEventListener('click', () => {
+    const list = getFilteredCollection();
+    const idx = list.findIndex((c) => c.id === activeCardId);
+    if (idx >= 0 && idx < list.length - 1) openCardInEditor(list[idx + 1]);
+  });
+
   renderCatalogue();
+  renderExplorer();
 
   let artImg = null;
   let artDataUrl = null;
