@@ -1,0 +1,756 @@
+[
+  {
+    "assetId": "raster.remedy.fan-flared",
+    "sourceBox": [
+      838,
+      75,
+      1394,
+      248
+    ],
+    "outputPixels": [
+      560,
+      177
+    ]
+  },
+  {
+    "assetId": "raster.remedy.sunburst-semicircle",
+    "sourceBox": [
+      110,
+      282,
+      457,
+      468
+    ],
+    "outputPixels": [
+      349,
+      190
+    ]
+  },
+  {
+    "assetId": "raster.remedy.star-four-point",
+    "sourceBox": [
+      540,
+      296,
+      680,
+      469
+    ],
+    "outputPixels": [
+      143,
+      176
+    ]
+  },
+  {
+    "assetId": "raster.remedy.gem-diamond-large",
+    "sourceBox": [
+      724,
+      323,
+      821,
+      440
+    ],
+    "outputPixels": [
+      101,
+      121
+    ]
+  },
+  {
+    "assetId": "raster.remedy.gem-diamond-small",
+    "sourceBox": [
+      865,
+      337,
+      945,
+      429
+    ],
+    "outputPixels": [
+      84,
+      95
+    ]
+  },
+  {
+    "assetId": "raster.remedy.gem-winged",
+    "sourceBox": [
+      1006,
+      284,
+      1382,
+      470
+    ],
+    "outputPixels": [
+      379,
+      190
+    ]
+  },
+  {
+    "assetId": "raster.remedy.corner-stepped",
+    "sourceBox": [
+      121,
+      505,
+      336,
+      685
+    ],
+    "outputPixels": [
+      219,
+      184
+    ]
+  },
+  {
+    "assetId": "raster.remedy.corner-bevel-open",
+    "sourceBox": [
+      460,
+      505,
+      662,
+      680
+    ],
+    "outputPixels": [
+      206,
+      179
+    ]
+  },
+  {
+    "assetId": "raster.remedy.corner-fan-curve",
+    "sourceBox": [
+      793,
+      505,
+      995,
+      685
+    ],
+    "outputPixels": [
+      205,
+      184
+    ]
+  },
+  {
+    "assetId": "raster.remedy.corner-curve-open",
+    "sourceBox": [
+      1121,
+      505,
+      1331,
+      684
+    ],
+    "outputPixels": [
+      214,
+      182
+    ]
+  },
+  {
+    "assetId": "raster.remedy.corner-bevel-solid",
+    "sourceBox": [
+      91,
+      709,
+      353,
+      900
+    ],
+    "outputPixels": [
+      266,
+      194
+    ]
+  },
+  {
+    "assetId": "raster.remedy.corner-curve-solid",
+    "sourceBox": [
+      773,
+      710,
+      1013,
+      900
+    ],
+    "outputPixels": [
+      244,
+      193
+    ]
+  },
+  {
+    "assetId": "raster.remedy.divider-star",
+    "sourceBox": [
+      93,
+      924,
+      1355,
+      1053
+    ],
+    "outputPixels": [
+      1265,
+      133
+    ]
+  },
+  {
+    "assetId": "raster.opportunity.medallion-blank",
+    "sourceBox": [
+      32,
+      57,
+      290,
+      319
+    ],
+    "outputPixels": [
+      261,
+      265
+    ]
+  },
+  {
+    "assetId": "raster.opportunity.fan-emblem",
+    "sourceBox": [
+      300,
+      76,
+      502,
+      308
+    ],
+    "outputPixels": [
+      205,
+      236
+    ]
+  },
+  {
+    "assetId": "raster.opportunity.medallion-grant",
+    "sourceBox": [
+      508,
+      74,
+      732,
+      300
+    ],
+    "outputPixels": [
+      228,
+      230
+    ]
+  },
+  {
+    "assetId": "raster.opportunity.medallion-leaves",
+    "sourceBox": [
+      735,
+      74,
+      959,
+      300
+    ],
+    "outputPixels": [
+      227,
+      230
+    ]
+  },
+  {
+    "assetId": "raster.opportunity.medallion-house",
+    "sourceBox": [
+      963,
+      74,
+      1190,
+      302
+    ],
+    "outputPixels": [
+      231,
+      232
+    ]
+  },
+  {
+    "assetId": "raster.opportunity.medallion-coins",
+    "sourceBox": [
+      1192,
+      74,
+      1414,
+      299
+    ],
+    "outputPixels": [
+      225,
+      229
+    ]
+  },
+  {
+    "assetId": "raster.opportunity.corner-stepped",
+    "sourceBox": [
+      68,
+      348,
+      367,
+      579
+    ],
+    "outputPixels": [
+      303,
+      235
+    ]
+  },
+  {
+    "assetId": "raster.opportunity.corner-rounded",
+    "sourceBox": [
+      418,
+      348,
+      706,
+      579
+    ],
+    "outputPixels": [
+      292,
+      234
+    ]
+  },
+  {
+    "assetId": "raster.opportunity.corner-key",
+    "sourceBox": [
+      750,
+      350,
+      1052,
+      573
+    ],
+    "outputPixels": [
+      305,
+      226
+    ]
+  },
+  {
+    "assetId": "raster.opportunity.corner-double-step",
+    "sourceBox": [
+      1097,
+      350,
+      1382,
+      576
+    ],
+    "outputPixels": [
+      289,
+      230
+    ]
+  },
+  {
+    "assetId": "raster.opportunity.corner-leaf-stepped",
+    "sourceBox": [
+      107,
+      614,
+      336,
+      817
+    ],
+    "outputPixels": [
+      233,
+      206
+    ]
+  },
+  {
+    "assetId": "raster.opportunity.corner-leaf-curved",
+    "sourceBox": [
+      455,
+      613,
+      694,
+      812
+    ],
+    "outputPixels": [
+      243,
+      202
+    ]
+  },
+  {
+    "assetId": "raster.opportunity.corner-fan",
+    "sourceBox": [
+      792,
+      614,
+      1017,
+      805
+    ],
+    "outputPixels": [
+      228,
+      194
+    ]
+  },
+  {
+    "assetId": "raster.opportunity.corner-leaf-scallop",
+    "sourceBox": [
+      1130,
+      614,
+      1369,
+      813
+    ],
+    "outputPixels": [
+      242,
+      202
+    ]
+  },
+  {
+    "assetId": "raster.opportunity.sunburst-wide",
+    "sourceBox": [
+      520,
+      831,
+      930,
+      1025
+    ],
+    "outputPixels": [
+      413,
+      196
+    ]
+  },
+  {
+    "assetId": "raster.opportunity.divider-fan-left",
+    "sourceBox": [
+      48,
+      874,
+      475,
+      976
+    ],
+    "outputPixels": [
+      429,
+      105
+    ]
+  },
+  {
+    "assetId": "raster.challenge.medallion-cold",
+    "sourceBox": [
+      25,
+      92,
+      292,
+      365
+    ],
+    "outputPixels": [
+      270,
+      277
+    ]
+  },
+  {
+    "assetId": "raster.challenge.medallion-wind",
+    "sourceBox": [
+      305,
+      92,
+      572,
+      365
+    ],
+    "outputPixels": [
+      271,
+      277
+    ]
+  },
+  {
+    "assetId": "raster.challenge.medallion-moisture",
+    "sourceBox": [
+      585,
+      92,
+      854,
+      365
+    ],
+    "outputPixels": [
+      273,
+      277
+    ]
+  },
+  {
+    "assetId": "raster.challenge.medallion-heat",
+    "sourceBox": [
+      868,
+      92,
+      1136,
+      366
+    ],
+    "outputPixels": [
+      272,
+      278
+    ]
+  },
+  {
+    "assetId": "raster.challenge.medallion-cracked-wall",
+    "sourceBox": [
+      1150,
+      92,
+      1419,
+      366
+    ],
+    "outputPixels": [
+      272,
+      278
+    ]
+  },
+  {
+    "assetId": "raster.challenge.medallion-warning-rim",
+    "sourceBox": [
+      33,
+      404,
+      376,
+      753
+    ],
+    "outputPixels": [
+      347,
+      352
+    ]
+  },
+  {
+    "assetId": "raster.challenge.divider-diamond",
+    "sourceBox": [
+      930,
+      465,
+      1403,
+      550
+    ],
+    "outputPixels": [
+      476,
+      89
+    ]
+  },
+  {
+    "assetId": "raster.challenge.divider-fan",
+    "sourceBox": [
+      921,
+      579,
+      1413,
+      700
+    ],
+    "outputPixels": [
+      496,
+      124
+    ]
+  },
+  {
+    "assetId": "raster.challenge.corner-stepped",
+    "sourceBox": [
+      34,
+      791,
+      241,
+      997
+    ],
+    "outputPixels": [
+      211,
+      210
+    ]
+  },
+  {
+    "assetId": "raster.challenge.corner-stepped-variant",
+    "sourceBox": [
+      957,
+      791,
+      1166,
+      997
+    ],
+    "outputPixels": [
+      212,
+      210
+    ]
+  },
+  {
+    "assetId": "raster.challenge.sunburst-semicircle",
+    "sourceBox": [
+      553,
+      819,
+      892,
+      996
+    ],
+    "outputPixels": [
+      343,
+      180
+    ]
+  },
+  {
+    "assetId": "raster.weather.medallion-blank",
+    "sourceBox": [
+      45,
+      74,
+      271,
+      303
+    ],
+    "outputPixels": [
+      230,
+      233
+    ]
+  },
+  {
+    "assetId": "raster.weather.chevron-left",
+    "sourceBox": [
+      492,
+      330,
+      624,
+      548
+    ],
+    "outputPixels": [
+      135,
+      222
+    ]
+  },
+  {
+    "assetId": "raster.weather.wing-left",
+    "sourceBox": [
+      43,
+      573,
+      692,
+      746
+    ],
+    "outputPixels": [
+      653,
+      176
+    ]
+  },
+  {
+    "assetId": "raster.weather.sunburst-wide",
+    "sourceBox": [
+      239,
+      768,
+      1207,
+      933
+    ],
+    "outputPixels": [
+      971,
+      169
+    ]
+  },
+  {
+    "assetId": "raster.weather.divider-diamond-left",
+    "sourceBox": [
+      61,
+      966,
+      413,
+      1058
+    ],
+    "outputPixels": [
+      354,
+      95
+    ]
+  },
+  {
+    "assetId": "raster.surge.lightning-diamond",
+    "sourceBox": [
+      52,
+      34,
+      365,
+      348
+    ],
+    "outputPixels": [
+      317,
+      318
+    ]
+  },
+  {
+    "assetId": "raster.surge.medallion-blank",
+    "sourceBox": [
+      407,
+      48,
+      693,
+      339
+    ],
+    "outputPixels": [
+      290,
+      294
+    ]
+  },
+  {
+    "assetId": "raster.surge.medallion-cold",
+    "sourceBox": [
+      741,
+      47,
+      1028,
+      339
+    ],
+    "outputPixels": [
+      291,
+      295
+    ]
+  },
+  {
+    "assetId": "raster.surge.medallion-flood",
+    "sourceBox": [
+      1077,
+      47,
+      1363,
+      338
+    ],
+    "outputPixels": [
+      289,
+      294
+    ]
+  },
+  {
+    "assetId": "raster.surge.medallion-air-pollution",
+    "sourceBox": [
+      53,
+      351,
+      319,
+      623
+    ],
+    "outputPixels": [
+      270,
+      275
+    ]
+  },
+  {
+    "assetId": "raster.surge.medallion-fire",
+    "sourceBox": [
+      366,
+      351,
+      634,
+      623
+    ],
+    "outputPixels": [
+      271,
+      275
+    ]
+  },
+  {
+    "assetId": "raster.surge.warning-stripe-long",
+    "sourceBox": [
+      670,
+      442,
+      1181,
+      530
+    ],
+    "outputPixels": [
+      514,
+      92
+    ]
+  },
+  {
+    "assetId": "raster.surge.warning-stripe-short",
+    "sourceBox": [
+      1209,
+      442,
+      1402,
+      530
+    ],
+    "outputPixels": [
+      197,
+      92
+    ]
+  },
+  {
+    "assetId": "raster.surge.corner-warning-large",
+    "sourceBox": [
+      81,
+      636,
+      380,
+      865
+    ],
+    "outputPixels": [
+      303,
+      233
+    ]
+  },
+  {
+    "assetId": "raster.surge.corner-warning-small",
+    "sourceBox": [
+      450,
+      636,
+      625,
+      827
+    ],
+    "outputPixels": [
+      179,
+      195
+    ]
+  },
+  {
+    "assetId": "raster.surge.corner-fan",
+    "sourceBox": [
+      45,
+      886,
+      220,
+      1054
+    ],
+    "outputPixels": [
+      179,
+      171
+    ]
+  },
+  {
+    "assetId": "raster.surge.sunburst-wide",
+    "sourceBox": [
+      483,
+      887,
+      900,
+      1049
+    ],
+    "outputPixels": [
+      421,
+      165
+    ]
+  },
+  {
+    "assetId": "raster.surge.cartouche-cap-left",
+    "sourceBox": [
+      933,
+      889,
+      1112,
+      1036
+    ],
+    "outputPixels": [
+      182,
+      151
+    ]
+  }
+]

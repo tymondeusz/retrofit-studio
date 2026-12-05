@@ -135,6 +135,7 @@
               <option value="opportunity">Opportunity</option>
               <option value="challenge">Challenge</option>
               <option value="weather">Weather</option>
+              <option value="surge">Surge</option>
             </select>
             <select id="exp-filter-theme">
               <option value="all">All Colours</option>
@@ -170,6 +171,7 @@
               <option value="opportunity">Opportunity</option>
               <option value="challenge">Challenge</option>
               <option value="weather">Weather</option>
+              <option value="surge">Surge</option>
             </select>
             <select id="cat-filter-theme" style="flex:1;">
               <option value="all">All Colours</option>
@@ -198,6 +200,7 @@
               <option value="opportunity">Landscape: Green Opportunity</option>
               <option value="challenge">Landscape: Red Challenge</option>
               <option value="weather">Landscape: Numbered Weather / Event</option>
+              <option value="surge">Landscape: Surge</option>
             </select>
           </label>
           <label class="field">
@@ -251,6 +254,14 @@ Effect: Cuts radiative heat loss; reduces Fuel Price Hike penalties by £100.</t
                 <input type="file" id="input-card-art" accept="image/*" hidden />
               </label>
               <button id="btn-clear-art" class="btn btn-secondary btn-sm">Clear Art</button>
+              <button id="btn-copy-preprompt" class="btn btn-secondary btn-sm">Copy artwork pre-prompt</button>
+            </div>
+          </label>
+          <label class="field" id="field-ornament-slot" style="display:none;">
+            <span>Ornament Slot Replacement</span>
+            <div class="btn-row">
+              <select id="v1-ornament-slot" style="flex:1;"></select>
+              <select id="v1-ornament-option" style="flex:1;"></select>
             </div>
           </label>
         </div>

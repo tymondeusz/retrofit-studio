@@ -1,0 +1,11 @@
+# Remedy — illustration-only pre-prompt
+
+Create a single standalone illustration for the Retrofit board game, following the approved visual language of British interwar Art Deco architectural commercial illustration and decorative copperplate/engraved poster art. Match the supplied approved master and standalone illustration as closely as possible in visual language, not necessarily in subject or composition.
+
+Use a deep midnight-navy foundation, antique brass, warm ochre gold, muted ivory highlights, and restrained subject-specific accents (cool slate/steel blue for glass or cold, warm amber for heat). Employ coherent perspective, recognisable architectural or technical details, engraved contours, fine cross-hatching and graduated metallic highlights. Aim for richness and craftsmanship, with a clear dominant subject that reads at small printed card size. Avoid generic icons, flat clip art, simplistic geometric substitutes, modern UI aesthetics, glossy 3D render aesthetics, photorealism, cartoon outlines and gratuitous visual clutter.
+
+Treat the illustration as one layer of an existing card design. Do not generate titles, letters, digits, rules, cost panels, frames, gold border lines, category badges, ornamental fan or sun medallions, logos or watermarks. The renderer adds these independently. Keep any lettering on depicted objects absent unless specifically required by the subject.
+
+Category: Remedy / Retrofit, Tier 1 master v1. Landscape illustration aperture: approximately 6:5 (1.19:1), NOT the portrait card itself. Target at least 1200 × 1000 pixels; generate at the closest supported aspect ratio, without stretching. Supply a full-bleed rectangular RGB illustration, not a card or cut-out. The foreground fan overlaps the top centre, and a rising-sun medallion overlaps the bottom centre. Keep critical subject features clear of the centre top ~10% and bottom ~13%; keep small expendable margins at all edges for cover cropping. Use cohesive environmental scenery instead of plain white or transparent backgrounds. Emphasise the physical intervention and its effect through material contrast and an illustrative visual metaphor; no invented gameplay claims. Match the density, contrast and legibility of the approved radiator/window illustration.
+
+Illustration subject:

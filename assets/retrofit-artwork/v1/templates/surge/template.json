@@ -1,0 +1,366 @@
+{
+  "schemaVersion": 1,
+  "templateId": "surge-deco-v1",
+  "family": "surge",
+  "version": "1.0.0",
+  "status": "prototype",
+  "designUnits": {
+    "width": 1440,
+    "height": 1080,
+    "aspectRatio": "4:3",
+    "physicalPrintSizeMm": null
+  },
+  "reference": {
+    "master": "reference/approved-master.png",
+    "sourceSheet": "reference/IMG-20261202-WA0020.jpg",
+    "notes": "Approved generated visual master. Reconstructed vectors and regenerated illustration, not exact traces."
+  },
+  "palette": {
+    "charcoal": "#101b24",
+    "navy": "#07121b",
+    "antiqueGold": "#f5c35d",
+    "goldHighlight": "#ffe39b",
+    "warningRed": "#7d1817",
+    "ivory": "#fce8b7",
+    "rulesInk": "#172027"
+  },
+  "illustration": {
+    "defaultAsset": "illustrations/polar-vortex.png",
+    "aperture": {
+      "x": 66,
+      "y": 209,
+      "width": 1308,
+      "height": 541
+    },
+    "aspectRatio": 2.4177449168207024,
+    "recommendedOutputAspectRatio": "5:2",
+    "targetPixels": {
+      "width": 2000,
+      "height": 800
+    },
+    "actualAssetPixels": {
+      "width": 1983,
+      "height": 793
+    },
+    "fit": "cover",
+    "criticalSubjectSafeMargins": {
+      "top": 0.11,
+      "bottom": 0.05,
+      "left": 0.07,
+      "right": 0.07
+    },
+    "artDirectionRef": "art-direction.md",
+    "generation": {
+      "prePrompt": "Create a standalone illustration for the Retrofit board game in its established Surge visual style.\n\nUse sophisticated British interwar Art Deco commercial illustration, architectural poster art and detailed copperplate engraving. Employ dramatic directional lighting, deep shadows, precise architectural detail, expressive environmental effects, fine cross-hatching and strong tonal contrast. Keep the principal subject clear at small printed sizes.\n\nUse charcoal black, midnight navy, antique gold and restrained hazard-specific accents: icy blue and silver for extreme cold; smoky purple and grey for air pollution; fiery amber and copper for extreme heat; deep teal and storm blue for flooding and moisture. Let the requested subject determine the scene; do not introduce snow, buildings or a thermometer unless appropriate to the subject.\n\nConvey an exceptional event with urgency, severity and scale, while maintaining coherent perspective. Wide landscape, approximately 5:2 aspect ratio. Target 2000 × 800 pixels or higher (or the closest supported ratio). Full-bleed rectangular RGB artwork with crop-safe margins, particularly near both upper corners where emblems may overlap. Do not stretch the artwork.\n\nGenerate only the illustration. Exclude card frames, decorative borders, warning stripes, lightning badges, hazard medallions, titles, typography, gameplay information, logos and watermarks. Avoid generic clip art, flat vector icons, cartoon styling and excessive photorealism.\n\nIllustration subject:\n",
+      "appendFreeformSubject": true,
+      "referenceImages": [
+        "illustrations/polar-vortex.png"
+      ]
+    },
+    "defaultAssetId": "illustration.surge.sample"
+  },
+  "layers": [
+    {
+      "id": "background",
+      "kind": "svg",
+      "src": "layers/background.svg",
+      "assetId": "template.surge.background",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "illustration",
+      "kind": "artwork",
+      "placement": "illustration.aperture"
+    },
+    {
+      "id": "illustration-frame",
+      "kind": "svg",
+      "src": "layers/illustration-frame.svg",
+      "assetId": "template.surge.illustration-frame",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "outer-frame",
+      "kind": "svg",
+      "src": "layers/outer-frame.svg",
+      "assetId": "template.surge.outer-frame",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "warning-stripes-top",
+      "kind": "svg",
+      "src": "layers/warning-stripes-top.svg",
+      "assetId": "template.surge.warning-stripes-top",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "warning-stripes-left",
+      "kind": "svg",
+      "src": "layers/warning-stripes-left.svg",
+      "assetId": "template.surge.warning-stripes-left",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "warning-stripes-right",
+      "kind": "svg",
+      "src": "layers/warning-stripes-right.svg",
+      "assetId": "template.surge.warning-stripes-right",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "title-cartouche",
+      "kind": "svg",
+      "src": "layers/title-cartouche.svg",
+      "assetId": "template.surge.title-cartouche",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "rules-plaque",
+      "kind": "svg",
+      "src": "layers/rules-plaque.svg",
+      "assetId": "template.surge.rules-plaque",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "lightning-diamond",
+      "kind": "svg",
+      "src": "layers/lightning-diamond.svg",
+      "assetId": "template.surge.lightning-diamond",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "lightning-emblem",
+      "kind": "svg",
+      "src": "layers/lightning-emblem.svg",
+      "assetId": "template.surge.lightning-emblem",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "hazard-medallion",
+      "kind": "svg",
+      "src": "layers/hazard-medallion.svg",
+      "assetId": "template.surge.hazard-medallion",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "hazard-snowflake",
+      "kind": "svg",
+      "src": "layers/hazard-snowflake.svg",
+      "assetId": "template.surge.hazard-snowflake",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "bottom-fan",
+      "kind": "svg",
+      "src": "layers/bottom-fan.svg",
+      "assetId": "template.surge.bottom-fan",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "corner-left",
+      "kind": "svg",
+      "src": "layers/corner-left.svg",
+      "assetId": "template.surge.corner-left",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "corner-right",
+      "kind": "svg",
+      "src": "layers/corner-right.svg",
+      "assetId": "template.surge.corner-right",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "text",
+      "kind": "editableText"
+    }
+  ],
+  "variants": {
+    "hazardEmblem": {
+      "layerId": "hazard-snowflake",
+      "default": "cold",
+      "options": {
+        "cold": "layers/hazard-snowflake.svg",
+        "heat": "layers/hazard-heat.svg",
+        "moisture": "layers/hazard-moisture.svg",
+        "air": "layers/hazard-air.svg"
+      },
+      "notes": "Alternate symbols are proposed reusable variants, not exact reconstructions. Only render one at a time; adjust medallion palette separately if desired."
+    }
+  },
+  "textRegions": {
+    "title": {
+      "x": 297,
+      "y": 99,
+      "width": 875,
+      "height": 96,
+      "fontFamily": "Libre Baskerville",
+      "fallback": "Georgia, serif",
+      "fontSize": 61,
+      "weight": 700,
+      "align": "center",
+      "lineHeight": 1.12,
+      "color": "#fff0c6"
+    },
+    "effect": {
+      "x": 137,
+      "y": 773,
+      "width": 1166,
+      "height": 190,
+      "fontFamily": "Libre Baskerville",
+      "fallback": "Georgia, serif",
+      "fontSize": 30,
+      "weight": 400,
+      "align": "left",
+      "lineHeight": 1.19,
+      "color": "#172027"
+    }
+  },
+  "sampleCard": {
+    "id": "visual-demo-surge-polar-vortex",
+    "title": "POLAR VORTEX SURGE",
+    "effect": "1. Outbreak: Trigger immediate 3rd Escalation Outbreak on highest Blue token (or highest on board; if empty, roll 1d6+1d12).\n2. Escalate: Flip every other 1st Escalation token to 2nd Escalation.\n3. Slider Hit: Energy +1.",
+    "sourceVerification": "Illustrative text transcribed from generated approved visual master; verify against original source data before use. Do not overwrite imported gameplay rules.",
+    "status": "visual-demo-only",
+    "authoritativeGameplay": false
+  },
+  "distributionSchemaVersion": 1,
+  "sharedAssetSlots": [
+    {
+      "id": "hazardBadge",
+      "replacesLayerIds": [
+        "hazard-medallion",
+        "hazard-snowflake"
+      ],
+      "placementRect": {
+        "x": 1176,
+        "y": 19,
+        "width": 236,
+        "height": 236
+      },
+      "fit": "contain",
+      "default": "original-layers",
+      "options": [
+        "raster.surge.medallion-cold",
+        "raster.surge.medallion-flood",
+        "raster.surge.medallion-air-pollution",
+        "raster.surge.medallion-fire",
+        "raster.surge.medallion-blank"
+      ],
+      "allowCustomStack": true,
+      "insertAtLayerId": "hazard-snowflake",
+      "notes": "Replacement suppresses all listed layers; insert at the last replaced layer. Custom stack uses common 256×256 face/rim/symbol assets."
+    },
+    {
+      "id": "surgeBadge",
+      "replacesLayerIds": [
+        "lightning-diamond",
+        "lightning-emblem"
+      ],
+      "placementRect": {
+        "x": 51,
+        "y": 18,
+        "width": 246,
+        "height": 252
+      },
+      "fit": "contain",
+      "default": "original-layers",
+      "options": [
+        "raster.surge.lightning-diamond"
+      ],
+      "allowCustomStack": false,
+      "insertAtLayerId": "lightning-emblem",
+      "notes": "Replacement suppresses all listed layers; insert at the last replaced layer. Custom stack uses common 256×256 face/rim/symbol assets."
+    }
+  ]
+}

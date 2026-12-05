@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "templateId": "opportunity-green-deco-v1",
+  "family": "opportunity",
+  "version": "1.0.0",
+  "status": "prototype",
+  "designUnits": {
+    "width": 1440,
+    "height": 1080,
+    "aspectRatio": "4:3",
+    "physicalPrintSizeMm": null
+  },
+  "reference": {
+    "master": "reference/approved-master.png",
+    "sourceSheet": "reference/IMG-20261202-WA0000.jpg",
+    "notes": "Approved generated visual master; reconstructed vector layers, standalone regenerated illustration."
+  },
+  "palette": {
+    "emerald": "#123f30",
+    "deepGreen": "#082c23",
+    "navy": "#031e1b",
+    "antiqueGold": "#eeb54b",
+    "goldHighlight": "#ffe19a",
+    "ivory": "#f9e1a6",
+    "rulesInk": "#17251b"
+  },
+  "illustration": {
+    "defaultAsset": "illustrations/boiler-upgrade.png",
+    "aperture": {
+      "x": 66,
+      "y": 199,
+      "width": 1308,
+      "height": 542
+    },
+    "aspectRatio": 2.4132841328413286,
+    "recommendedOutputAspectRatio": "5:2",
+    "targetPixels": {
+      "width": 2000,
+      "height": 800
+    },
+    "actualAssetPixels": {
+      "width": 1983,
+      "height": 793
+    },
+    "fit": "cover",
+    "criticalSubjectSafeMargins": {
+      "top": 0.06,
+      "bottom": 0.05,
+      "left": 0.05,
+      "right": 0.05
+    },
+    "occlusion": {
+      "description": "Upper-left circular medallion overlaps the aperture; avoid important details there.",
+      "circle": {
+        "cx": 155,
+        "cy": 132,
+        "radius": 107
+      }
+    },
+    "artDirectionRef": "art-direction.md",
+    "generation": {
+      "prePrompt": "Create a single standalone illustration for the Retrofit board game, in its established Green Opportunity visual style.\n\nArt direction: sophisticated British interwar Art Deco commercial illustration, decorative copperplate engraving and vintage architectural poster art. Use recognisable technical and architectural details, coherent perspective, fine engraved contours, delicate cross-hatching, layered shadows and warm metallic highlights. The composition should feel optimistic and constructive, with a clear main subject legible at small printed sizes.\n\nPalette: deep emerald green, midnight navy, antique brass, muted gold and warm ivory, with restrained subject-specific accents. Use an integrated environment rather than a white or transparent background.\n\nFormat: wide landscape, approximately 5:2 (actual aperture about 2.41:1). Aim for 2000 × 800 pixels or higher, or the closest supported aspect ratio. Full-bleed rectangular RGB artwork. Keep critical subject features away from the edges and upper-left corner (the category medallion overlaps that corner). Allow a little cropping. Do not stretch the image.\n\nGenerate only the illustration. No card frame, border, decorative cartouche, category badge, title, text, numbers, rules, logos or watermark. Avoid simplistic vector iconography, generic clip art, cartoon styling, glossy 3D rendering and excessive photorealism.\n\nIllustration subject:\n",
+      "appendFreeformSubject": true,
+      "referenceImages": [
+        "illustrations/boiler-upgrade.png"
+      ]
+    },
+    "defaultAssetId": "illustration.opportunity.sample"
+  },
+  "layers": [
+    {
+      "id": "background",
+      "kind": "svg",
+      "src": "layers/background.svg",
+      "assetId": "template.opportunity.background",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "illustration",
+      "kind": "artwork",
+      "placement": "illustration.aperture"
+    },
+    {
+      "id": "illustration-frame",
+      "kind": "svg",
+      "src": "layers/illustration-frame.svg",
+      "assetId": "template.opportunity.illustration-frame",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "outer-frame",
+      "kind": "svg",
+      "src": "layers/outer-frame.svg",
+      "assetId": "template.opportunity.outer-frame",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "title-cartouche",
+      "kind": "svg",
+      "src": "layers/title-cartouche.svg",
+      "assetId": "template.opportunity.title-cartouche",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "rules-plaque",
+      "kind": "svg",
+      "src": "layers/rules-plaque.svg",
+      "assetId": "template.opportunity.rules-plaque",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "medallion-ring",
+      "kind": "svg",
+      "src": "layers/medallion-ring.svg",
+      "assetId": "template.opportunity.medallion-ring",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "medallion-fan",
+      "kind": "svg",
+      "src": "layers/medallion-fan.svg",
+      "assetId": "template.opportunity.medallion-fan",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "text",
+      "kind": "editableText"
+    }
+  ],
+  "textRegions": {
+    "title": {
+      "x": 265,
+      "y": 69,
+      "width": 1062,
+      "height": 103,
+      "fontFamily": "Libre Baskerville",
+      "fallback": "Georgia, serif",
+      "fontSize": 63,
+      "weight": 700,
+      "align": "center",
+      "lineHeight": 1.12,
+      "color": "#fff0c6"
+    },
+    "effectHeading": {
+      "x": 125,
+      "y": 791,
+      "width": 1190,
+      "height": 65,
+      "fontFamily": "Libre Baskerville",
+      "fallback": "Georgia, serif",
+      "fontSize": 67,
+      "weight": 700,
+      "align": "center",
+      "lineHeight": 1.1,
+      "color": "#12241c"
+    },
+    "effect": {
+      "x": 125,
+      "y": 863,
+      "width": 1190,
+      "height": 118,
+      "fontFamily": "Libre Baskerville",
+      "fallback": "Georgia, serif",
+      "fontSize": 48,
+      "weight": 700,
+      "align": "center",
+      "lineHeight": 1.13,
+      "color": "#17251b"
+    }
+  },
+  "sampleCard": {
+    "id": "OPP-1",
+    "title": "BOILER UPGRADE SCHEME (BUS)",
+    "effectHeading": "PLAY FOR 0 AP:",
+    "effect": "Budget +£2,000 (+£2,500 if used directly on a\nTier 3 Heat Pump).",
+    "sourceVerification": "Sample text follows approved visual master; verify against authoritative original card data before production.",
+    "status": "visual-demo-only",
+    "authoritativeGameplay": false
+  },
+  "distributionSchemaVersion": 1,
+  "sharedAssetSlots": [
+    {
+      "id": "categoryBadge",
+      "replacesLayerIds": [
+        "medallion-ring",
+        "medallion-fan"
+      ],
+      "placementRect": {
+        "x": 47,
+        "y": 24,
+        "width": 216,
+        "height": 216
+      },
+      "fit": "contain",
+      "default": "original-layers",
+      "options": [
+        "raster.opportunity.medallion-grant",
+        "raster.opportunity.medallion-leaves",
+        "raster.opportunity.medallion-house",
+        "raster.opportunity.medallion-coins",
+        "raster.opportunity.medallion-blank"
+      ],
+      "allowCustomStack": true,
+      "insertAtLayerId": "medallion-fan",
+      "notes": "Replacement suppresses all listed layers; insert at the last replaced layer. Custom stack uses common 256×256 face/rim/symbol assets."
+    }
+  ]
+}

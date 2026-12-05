@@ -1,0 +1,5163 @@
+{
+  "schemaVersion": 1,
+  "basePath": ".",
+  "coordinateSystem": "top-left, x right, y down; template design units; anchor normalized within local asset",
+  "templates": [
+    {
+      "id": "remedy-tier1-deco-v1",
+      "family": "remedy",
+      "path": "templates/remedy/template.json",
+      "preview": "templates/remedy/reconstructed-preview.png",
+      "prePrompt": "templates/remedy/art-direction.md",
+      "status": "prototype",
+      "designUnits": {
+        "width": 1024,
+        "height": 1536,
+        "aspectRatio": "2:3",
+        "physicalPrintSizeMm": null
+      }
+    },
+    {
+      "id": "opportunity-green-deco-v1",
+      "family": "opportunity",
+      "path": "templates/opportunity/template.json",
+      "preview": "templates/opportunity/reconstructed-preview.png",
+      "prePrompt": "templates/opportunity/art-direction.md",
+      "status": "prototype",
+      "designUnits": {
+        "width": 1440,
+        "height": 1080,
+        "aspectRatio": "4:3",
+        "physicalPrintSizeMm": null
+      }
+    },
+    {
+      "id": "challenge-red-deco-v1",
+      "family": "challenge",
+      "path": "templates/challenge/template.json",
+      "preview": "templates/challenge/reconstructed-preview.png",
+      "prePrompt": "templates/challenge/art-direction.md",
+      "status": "prototype",
+      "designUnits": {
+        "width": 1440,
+        "height": 1080,
+        "aspectRatio": "4:3",
+        "physicalPrintSizeMm": null
+      }
+    },
+    {
+      "id": "weather-seasonal-deco-v1",
+      "family": "weather",
+      "path": "templates/weather/template.json",
+      "preview": "templates/weather/reconstructed-preview.png",
+      "prePrompt": "templates/weather/art-direction.md",
+      "status": "prototype",
+      "designUnits": {
+        "width": 1440,
+        "height": 1080,
+        "aspectRatio": "4:3",
+        "physicalPrintSizeMm": null
+      }
+    },
+    {
+      "id": "surge-deco-v1",
+      "family": "surge",
+      "path": "templates/surge/template.json",
+      "preview": "templates/surge/reconstructed-preview.png",
+      "prePrompt": "templates/surge/art-direction.md",
+      "status": "prototype",
+      "designUnits": {
+        "width": 1440,
+        "height": 1080,
+        "aspectRatio": "4:3",
+        "physicalPrintSizeMm": null
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "template.remedy.background",
+      "path": "templates/remedy/layers/background.svg",
+      "format": "svg",
+      "role": "background",
+      "width": 1024,
+      "height": 1536,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "remedy"
+      ],
+      "visibleBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 1536
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "df525aca291b96bc11b17932fd39c134451cd04b254432be6244fa600f5ddd0c"
+    },
+    {
+      "id": "template.remedy.illustration-frame",
+      "path": "templates/remedy/layers/illustration-frame.svg",
+      "format": "svg",
+      "role": "illustration-frame",
+      "width": 1024,
+      "height": 1536,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "remedy"
+      ],
+      "visibleBounds": {
+        "x": 70,
+        "y": 268,
+        "width": 884,
+        "height": 741
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "9a524251d66ea2356d9661a96f15188c79ec905689ee71bd25c15ba04655be09"
+    },
+    {
+      "id": "template.remedy.outer-frame",
+      "path": "templates/remedy/layers/outer-frame.svg",
+      "format": "svg",
+      "role": "outer-frame",
+      "width": 1024,
+      "height": 1536,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "remedy"
+      ],
+      "visibleBounds": {
+        "x": 24,
+        "y": 24,
+        "width": 976,
+        "height": 1488
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "1180b0cbf2e94de9e3bd21d9c11047c59802de5abb000be239af69db89355ffb"
+    },
+    {
+      "id": "template.remedy.title-cartouche",
+      "path": "templates/remedy/layers/title-cartouche.svg",
+      "format": "svg",
+      "role": "title-cartouche",
+      "width": 1024,
+      "height": 1536,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "remedy"
+      ],
+      "visibleBounds": {
+        "x": 60,
+        "y": 63,
+        "width": 904,
+        "height": 190
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "bb9c1499eeaa4c05ca8886366e7a591bcf6dcd6e9bbde3c80cc7e381ec4e4406"
+    },
+    {
+      "id": "template.remedy.cost-cartouche",
+      "path": "templates/remedy/layers/cost-cartouche.svg",
+      "format": "svg",
+      "role": "cost-cartouche",
+      "width": 1024,
+      "height": 1536,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "remedy"
+      ],
+      "visibleBounds": {
+        "x": 63,
+        "y": 1022,
+        "width": 898,
+        "height": 169
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "92dc60379fb77d3126f63218c611e3c21af136e8527c734ccdf79ce719521309"
+    },
+    {
+      "id": "template.remedy.rules-plaque",
+      "path": "templates/remedy/layers/rules-plaque.svg",
+      "format": "svg",
+      "role": "rules-plaque",
+      "width": 1024,
+      "height": 1536,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "remedy"
+      ],
+      "visibleBounds": {
+        "x": 55,
+        "y": 1200,
+        "width": 914,
+        "height": 280
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "d49d982cdfb6591862c8bdae46843406e095e3f235c084d2295218a8548b9fc1"
+    },
+    {
+      "id": "template.remedy.fan-ornament",
+      "path": "templates/remedy/layers/fan-ornament.svg",
+      "format": "svg",
+      "role": "fan-ornament",
+      "width": 1024,
+      "height": 1536,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "remedy"
+      ],
+      "visibleBounds": {
+        "x": 309,
+        "y": 229,
+        "width": 398,
+        "height": 113
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "cac5c31db927b0efc378fbc265b5bda2a0fee750a81a6953cb43d895b28461a7"
+    },
+    {
+      "id": "template.remedy.sun-medallion",
+      "path": "templates/remedy/layers/sun-medallion.svg",
+      "format": "svg",
+      "role": "sun-medallion",
+      "width": 1024,
+      "height": 1536,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "remedy"
+      ],
+      "visibleBounds": {
+        "x": 398,
+        "y": 903,
+        "width": 228,
+        "height": 117
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "3e31cea4f72d7a7b909534c726d44af46920e0515b95995a429fd112ac57a7e7"
+    },
+    {
+      "id": "illustration.remedy.sample",
+      "path": "templates/remedy/illustrations/radiator-window.png",
+      "format": "png",
+      "role": "illustration",
+      "width": 1402,
+      "height": 1122,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy"
+      ],
+      "source": "regenerated standalone sample illustration",
+      "sampleOnly": true,
+      "sha256": "48ff75aa217547f0b91f39c3204a9a4ce9115364a7aeb9604b755df7f0b7a0b6"
+    },
+    {
+      "id": "template.opportunity.background",
+      "path": "templates/opportunity/layers/background.svg",
+      "format": "svg",
+      "role": "background",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "opportunity"
+      ],
+      "visibleBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "3d171085cfc9405250c9d6b3fb7b3146d0604ea19e3725b31950b5daf50dda78"
+    },
+    {
+      "id": "template.opportunity.illustration-frame",
+      "path": "templates/opportunity/layers/illustration-frame.svg",
+      "format": "svg",
+      "role": "illustration-frame",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "opportunity"
+      ],
+      "visibleBounds": {
+        "x": 60,
+        "y": 193,
+        "width": 1320,
+        "height": 554
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "82897f7991130b480ac42d81e5b33d2b3003ed24e77cfe3716b8e2286f6be499"
+    },
+    {
+      "id": "template.opportunity.outer-frame",
+      "path": "templates/opportunity/layers/outer-frame.svg",
+      "format": "svg",
+      "role": "outer-frame",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "opportunity"
+      ],
+      "visibleBounds": {
+        "x": 16,
+        "y": 16,
+        "width": 1408,
+        "height": 1048
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "2612d769f34ee5c93bfcf5315871475ac46c4334912e61bad25b32c4691cfd28"
+    },
+    {
+      "id": "template.opportunity.title-cartouche",
+      "path": "templates/opportunity/layers/title-cartouche.svg",
+      "format": "svg",
+      "role": "title-cartouche",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "opportunity"
+      ],
+      "visibleBounds": {
+        "x": 113,
+        "y": 38,
+        "width": 1275,
+        "height": 162
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "1b038193ce27f2d3e7dfa862497d3f552f5fed30c4a93ec56e8cf74d0f327bf7"
+    },
+    {
+      "id": "template.opportunity.rules-plaque",
+      "path": "templates/opportunity/layers/rules-plaque.svg",
+      "format": "svg",
+      "role": "rules-plaque",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "opportunity"
+      ],
+      "visibleBounds": {
+        "x": 52,
+        "y": 754,
+        "width": 1336,
+        "height": 264
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "e4cd8c9742380969369debd74141861aa25e84dc983fca9a3a0db8c0216e958f"
+    },
+    {
+      "id": "template.opportunity.medallion-ring",
+      "path": "templates/opportunity/layers/medallion-ring.svg",
+      "format": "svg",
+      "role": "medallion-ring",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "opportunity"
+      ],
+      "visibleBounds": {
+        "x": 47,
+        "y": 24,
+        "width": 216,
+        "height": 216
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "064d4555cb7d510e5228b22c5b155f58dce240aec3344e04b0b72ed269aca332"
+    },
+    {
+      "id": "template.opportunity.medallion-fan",
+      "path": "templates/opportunity/layers/medallion-fan.svg",
+      "format": "svg",
+      "role": "medallion-fan",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "opportunity"
+      ],
+      "visibleBounds": {
+        "x": 83,
+        "y": 55,
+        "width": 144,
+        "height": 164
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "125f30c4b680d36cce9fe68efe3a005779a59345e56e5de47386f31a6bcf82e3"
+    },
+    {
+      "id": "illustration.opportunity.sample",
+      "path": "templates/opportunity/illustrations/boiler-upgrade.png",
+      "format": "png",
+      "role": "illustration",
+      "width": 1983,
+      "height": 793,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "opportunity"
+      ],
+      "source": "regenerated standalone sample illustration",
+      "sampleOnly": true,
+      "sha256": "4c998bdc19c5e2f2f48baf662dd85186fcc92fc2ace84e9c0bb42b5d4fd49032"
+    },
+    {
+      "id": "template.challenge.background",
+      "path": "templates/challenge/layers/background.svg",
+      "format": "svg",
+      "role": "background",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "challenge"
+      ],
+      "visibleBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "85657a094de30f97a29e350aa1b73727a14b46ef32c891e6d1513b87e9ea7b83"
+    },
+    {
+      "id": "template.challenge.illustration-frame",
+      "path": "templates/challenge/layers/illustration-frame.svg",
+      "format": "svg",
+      "role": "illustration-frame",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "challenge"
+      ],
+      "visibleBounds": {
+        "x": 54,
+        "y": 175,
+        "width": 1332,
+        "height": 581
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "81acd365d9c9f203d86b0b56d998e01faef018c75dc7af3eaca60171d2146512"
+    },
+    {
+      "id": "template.challenge.outer-frame",
+      "path": "templates/challenge/layers/outer-frame.svg",
+      "format": "svg",
+      "role": "outer-frame",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "challenge"
+      ],
+      "visibleBounds": {
+        "x": 12,
+        "y": 12,
+        "width": 1416,
+        "height": 1056
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "38bd5a8ee2713614b3ad0dbe7b445fc3509a788d1842d80e649a46cd6b62bd47"
+    },
+    {
+      "id": "template.challenge.title-cartouche",
+      "path": "templates/challenge/layers/title-cartouche.svg",
+      "format": "svg",
+      "role": "title-cartouche",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "challenge"
+      ],
+      "visibleBounds": {
+        "x": 121,
+        "y": 32,
+        "width": 1283,
+        "height": 165
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "4d8e320fba76b7912c9fb58e8f43276507ad8f083fae3dfbb3a088c9414d72b7"
+    },
+    {
+      "id": "template.challenge.rules-plaque",
+      "path": "templates/challenge/layers/rules-plaque.svg",
+      "format": "svg",
+      "role": "rules-plaque",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "challenge"
+      ],
+      "visibleBounds": {
+        "x": 51,
+        "y": 712,
+        "width": 1338,
+        "height": 312
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "1189ed7ef07beac2e3b3e254a5aa4852b5451936cb6c13e094b1b3ae53b70f05"
+    },
+    {
+      "id": "template.challenge.medallion-ring",
+      "path": "templates/challenge/layers/medallion-ring.svg",
+      "format": "svg",
+      "role": "medallion-ring",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "challenge"
+      ],
+      "visibleBounds": {
+        "x": 47,
+        "y": 20,
+        "width": 208,
+        "height": 208
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "f6500caa722d71b2ed0ea7fb0fc31a4a2da73aec31bc11a0f51a8ba77a498739"
+    },
+    {
+      "id": "template.challenge.medallion-snowflake",
+      "path": "templates/challenge/layers/medallion-snowflake.svg",
+      "format": "svg",
+      "role": "medallion-snowflake",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "challenge"
+      ],
+      "visibleBounds": {
+        "x": 93,
+        "y": 58,
+        "width": 116,
+        "height": 132
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "0b7ec06a6701e79f5f3c64688c66a3df5b6b4ab7e819a99b4dd5759f24ba3b11"
+    },
+    {
+      "id": "template.challenge.bottom-sunburst",
+      "path": "templates/challenge/layers/bottom-sunburst.svg",
+      "format": "svg",
+      "role": "bottom-sunburst",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "challenge"
+      ],
+      "visibleBounds": {
+        "x": 640,
+        "y": 973,
+        "width": 160,
+        "height": 84
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "a5836710823263447cbc6195e4c265477b5c0f6ad2b3097de5c29636c640774f"
+    },
+    {
+      "id": "template.challenge.rules-heading-ornament",
+      "path": "templates/challenge/layers/rules-heading-ornament.svg",
+      "format": "svg",
+      "role": "rules-heading-ornament",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "challenge"
+      ],
+      "visibleBounds": {
+        "x": 246,
+        "y": 771,
+        "width": 948,
+        "height": 12
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "412148c6753a8e97f8adf2e63adace2cc5cbfed05bf6d44dc68bfecaa6eac2a7"
+    },
+    {
+      "id": "template.challenge.choice-disc-a",
+      "path": "templates/challenge/layers/choice-disc-a.svg",
+      "format": "svg",
+      "role": "choice-disc-a",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "challenge"
+      ],
+      "visibleBounds": {
+        "x": 174,
+        "y": 793,
+        "width": 86,
+        "height": 86
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "08cd1d82ddc97bf313e5fb614a59bd41c195cca6e10dcc94fe5a65f1e3e269a5"
+    },
+    {
+      "id": "template.challenge.choice-disc-b",
+      "path": "templates/challenge/layers/choice-disc-b.svg",
+      "format": "svg",
+      "role": "choice-disc-b",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "challenge"
+      ],
+      "visibleBounds": {
+        "x": 174,
+        "y": 877,
+        "width": 86,
+        "height": 86
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "7e638f401e009551f8db2403830f8c5cdc021ee6a8c4583ec6abd583f7b6503c"
+    },
+    {
+      "id": "illustration.challenge.sample",
+      "path": "templates/challenge/illustrations/bay-window-draught.png",
+      "format": "png",
+      "role": "illustration",
+      "width": 1983,
+      "height": 793,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "challenge"
+      ],
+      "source": "regenerated standalone sample illustration",
+      "sampleOnly": true,
+      "sha256": "b79ce08557cdda355fed2c6e88b4ee44e8194bbb0049557a06459d0308fe9264"
+    },
+    {
+      "id": "template.weather.background",
+      "path": "templates/weather/layers/background.svg",
+      "format": "svg",
+      "role": "background",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "weather"
+      ],
+      "visibleBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "84d5214985ab2ac65eeb6cb8ba4f5e8f171ccd1ad3d713da9bc0d5f36bfb3d40"
+    },
+    {
+      "id": "template.weather.illustration-frame",
+      "path": "templates/weather/layers/illustration-frame.svg",
+      "format": "svg",
+      "role": "illustration-frame",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "weather"
+      ],
+      "visibleBounds": {
+        "x": 56,
+        "y": 174,
+        "width": 1328,
+        "height": 626
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "c35c9b889f04e4f1271c3b8b40095742c0bb9cc90bb62865aa2c870d934da7f5"
+    },
+    {
+      "id": "template.weather.outer-frame",
+      "path": "templates/weather/layers/outer-frame.svg",
+      "format": "svg",
+      "role": "outer-frame",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "weather"
+      ],
+      "visibleBounds": {
+        "x": 19,
+        "y": 37,
+        "width": 1402,
+        "height": 1018
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "c58c876adae2be0fa1537dbe5c70c90930d2c0831d4b7f173b50f8b4c02f28f7"
+    },
+    {
+      "id": "template.weather.title-cartouche",
+      "path": "templates/weather/layers/title-cartouche.svg",
+      "format": "svg",
+      "role": "title-cartouche",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "weather"
+      ],
+      "visibleBounds": {
+        "x": 102,
+        "y": 117,
+        "width": 1236,
+        "height": 132
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "97c588376d40318ed888968b132de36a1c08dd3d4c3a06e8029ed5e13927f80a"
+    },
+    {
+      "id": "template.weather.rules-plaque",
+      "path": "templates/weather/layers/rules-plaque.svg",
+      "format": "svg",
+      "role": "rules-plaque",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "weather"
+      ],
+      "visibleBounds": {
+        "x": 60,
+        "y": 745,
+        "width": 1320,
+        "height": 259
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "d07434a1217c0ea8da8c1187d3d181d613844a7565cba02ff5484ee328358ecf"
+    },
+    {
+      "id": "template.weather.side-left",
+      "path": "templates/weather/layers/side-left.svg",
+      "format": "svg",
+      "role": "side-left",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "weather"
+      ],
+      "visibleBounds": {
+        "x": 22,
+        "y": 395,
+        "width": 93,
+        "height": 186
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "62d78999c3fa48a3c441302fb2cac9fc23cb4432309ccd4d5b7c2853ad9cea02"
+    },
+    {
+      "id": "template.weather.side-right",
+      "path": "templates/weather/layers/side-right.svg",
+      "format": "svg",
+      "role": "side-right",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "weather"
+      ],
+      "visibleBounds": {
+        "x": 1325,
+        "y": 395,
+        "width": 93,
+        "height": 186
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "9c670570b37a3ef2d0fb6a4c00eb943889dfa958b540f1525dfeb4cd726a76b8"
+    },
+    {
+      "id": "template.weather.number-wings",
+      "path": "templates/weather/layers/number-wings.svg",
+      "format": "svg",
+      "role": "number-wings",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "weather"
+      ],
+      "visibleBounds": {
+        "x": 490,
+        "y": 17,
+        "width": 460,
+        "height": 93
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "ef48edc2296aca9d4aa13908525aef1866c90d6862ea8b92ae0aa1df7489ea99"
+    },
+    {
+      "id": "template.weather.number-medallion",
+      "path": "templates/weather/layers/number-medallion.svg",
+      "format": "svg",
+      "role": "number-medallion",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "weather"
+      ],
+      "visibleBounds": {
+        "x": 646,
+        "y": 0,
+        "width": 148,
+        "height": 148
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "9ceedabd9450d8baf3211b980884f352b788a73f4b0e3bc2742beae3aac36fc6"
+    },
+    {
+      "id": "template.weather.bottom-fan",
+      "path": "templates/weather/layers/bottom-fan.svg",
+      "format": "svg",
+      "role": "bottom-fan",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "weather"
+      ],
+      "visibleBounds": {
+        "x": 535,
+        "y": 943,
+        "width": 370,
+        "height": 114
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "689f9df9292f62320eaa6ef6c3ab8b06d51ad43a648e60d45344151cc665cb0a"
+    },
+    {
+      "id": "illustration.weather.sample",
+      "path": "templates/weather/illustrations/driving-atlantic-rain.png",
+      "format": "png",
+      "role": "illustration",
+      "width": 1983,
+      "height": 793,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "weather"
+      ],
+      "source": "regenerated standalone sample illustration",
+      "sampleOnly": true,
+      "sha256": "a94b14a879a72dad5bbe0a7ad0cc28b27ffcaa167f542e09b68312b5b6b6c145"
+    },
+    {
+      "id": "template.surge.background",
+      "path": "templates/surge/layers/background.svg",
+      "format": "svg",
+      "role": "background",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "surge"
+      ],
+      "visibleBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "67c965bfa3e4f01d62884c1be116164eb24b9810f290c9f899167f12bcd24777"
+    },
+    {
+      "id": "template.surge.illustration-frame",
+      "path": "templates/surge/layers/illustration-frame.svg",
+      "format": "svg",
+      "role": "illustration-frame",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "surge"
+      ],
+      "visibleBounds": {
+        "x": 58,
+        "y": 201,
+        "width": 1324,
+        "height": 557
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "b88d775e4518e3ad5f3a3ad892e1750c90a3847083e83d625e12b92fd0c6d378"
+    },
+    {
+      "id": "template.surge.outer-frame",
+      "path": "templates/surge/layers/outer-frame.svg",
+      "format": "svg",
+      "role": "outer-frame",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "surge"
+      ],
+      "visibleBounds": {
+        "x": 12,
+        "y": 8,
+        "width": 1416,
+        "height": 1056
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "06017ed6587381ac393dc611c890ab0d6a95cf8986922b70cddd2f866ceefa56"
+    },
+    {
+      "id": "template.surge.warning-stripes-top",
+      "path": "templates/surge/layers/warning-stripes-top.svg",
+      "format": "svg",
+      "role": "warning-stripes-top",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "surge"
+      ],
+      "visibleBounds": {
+        "x": 239,
+        "y": 17,
+        "width": 962,
+        "height": 67
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "7677f715c2c468f1b9acbbae508ad618975627f2f4a1e12d26f7f5e43d58c22e"
+    },
+    {
+      "id": "template.surge.warning-stripes-left",
+      "path": "templates/surge/layers/warning-stripes-left.svg",
+      "format": "svg",
+      "role": "warning-stripes-left",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "surge"
+      ],
+      "visibleBounds": {
+        "x": 14,
+        "y": 212,
+        "width": 55,
+        "height": 595
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "c55851f15a2447578802d1220881bb6bebf50e3cf0a7c2d4cd3013d8d15278c7"
+    },
+    {
+      "id": "template.surge.warning-stripes-right",
+      "path": "templates/surge/layers/warning-stripes-right.svg",
+      "format": "svg",
+      "role": "warning-stripes-right",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "surge"
+      ],
+      "visibleBounds": {
+        "x": 1371,
+        "y": 212,
+        "width": 55,
+        "height": 595
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "87f23b594616ba04f0c03606ca2d3558303ab000f5027ee77e10117ec1f5f0ac"
+    },
+    {
+      "id": "template.surge.title-cartouche",
+      "path": "templates/surge/layers/title-cartouche.svg",
+      "format": "svg",
+      "role": "title-cartouche",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "surge"
+      ],
+      "visibleBounds": {
+        "x": 46,
+        "y": 84,
+        "width": 1348,
+        "height": 132
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "3cf6e257d129fbfbbc4e0443e9c268557a8c676a83cd284a1e5f96f9e5165bff"
+    },
+    {
+      "id": "template.surge.rules-plaque",
+      "path": "templates/surge/layers/rules-plaque.svg",
+      "format": "svg",
+      "role": "rules-plaque",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "surge"
+      ],
+      "visibleBounds": {
+        "x": 29,
+        "y": 740,
+        "width": 1382,
+        "height": 267
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "7f289a1629ee0426a8b5591d5c045696b4aaf8a6349c2d359ea194c97813b27e"
+    },
+    {
+      "id": "template.surge.lightning-diamond",
+      "path": "templates/surge/layers/lightning-diamond.svg",
+      "format": "svg",
+      "role": "lightning-diamond",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "surge"
+      ],
+      "visibleBounds": {
+        "x": 51,
+        "y": 18,
+        "width": 246,
+        "height": 252
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "3ffa999786c4394d39a461ca43cbecc6453d5a547de0cd925751a167de10f0c5"
+    },
+    {
+      "id": "template.surge.lightning-emblem",
+      "path": "templates/surge/layers/lightning-emblem.svg",
+      "format": "svg",
+      "role": "lightning-emblem",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "surge"
+      ],
+      "visibleBounds": {
+        "x": 131,
+        "y": 64,
+        "width": 93,
+        "height": 161
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "b0c2eab6ebc530bb46a0dccfb2ed3ffb6c6a94b9ebcb2e19afd160a615a80f8a"
+    },
+    {
+      "id": "template.surge.hazard-medallion",
+      "path": "templates/surge/layers/hazard-medallion.svg",
+      "format": "svg",
+      "role": "hazard-medallion",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "surge"
+      ],
+      "visibleBounds": {
+        "x": 1176,
+        "y": 19,
+        "width": 236,
+        "height": 236
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "1c44a49f8547064ea00b1148d2110f6164691bb0e98910d0a62055d3262a4111"
+    },
+    {
+      "id": "template.surge.hazard-snowflake",
+      "path": "templates/surge/layers/hazard-snowflake.svg",
+      "format": "svg",
+      "role": "hazard-snowflake",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "surge"
+      ],
+      "visibleBounds": {
+        "x": 1218,
+        "y": 50,
+        "width": 152,
+        "height": 174
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "72dfacc21d0279817862b490ec2f6a0844bc4cd5d03dd10a6b2266658bbcef64"
+    },
+    {
+      "id": "template.surge.bottom-fan",
+      "path": "templates/surge/layers/bottom-fan.svg",
+      "format": "svg",
+      "role": "bottom-fan",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "surge"
+      ],
+      "visibleBounds": {
+        "x": 561,
+        "y": 951,
+        "width": 318,
+        "height": 112
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "ff56938d7ffd95006769c5637a1ddfca254698e44bf4a3768a178ba5bda4846c"
+    },
+    {
+      "id": "template.surge.corner-left",
+      "path": "templates/surge/layers/corner-left.svg",
+      "format": "svg",
+      "role": "corner-left",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "surge"
+      ],
+      "visibleBounds": {
+        "x": 13,
+        "y": 939,
+        "width": 125,
+        "height": 125
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "05b0c850c7a3beebe114a5d23f9658ebe03330099d026b357b3917849e576c3d"
+    },
+    {
+      "id": "template.surge.corner-right",
+      "path": "templates/surge/layers/corner-right.svg",
+      "format": "svg",
+      "role": "corner-right",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "surge"
+      ],
+      "visibleBounds": {
+        "x": 1302,
+        "y": 939,
+        "width": 125,
+        "height": 125
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "9a941afba79e9b2de8c4146a52fdd6f0bb94d2ac74dd05ecb52963d8707ad3bd"
+    },
+    {
+      "id": "template.surge.hazard-air",
+      "path": "templates/surge/layers/hazard-air.svg",
+      "format": "svg",
+      "role": "hazard-air",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "surge"
+      ],
+      "visibleBounds": {
+        "x": 1219,
+        "y": 65,
+        "width": 147,
+        "height": 123
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "551a528018f69028b6afdbc19961231b5c059b95f6ea3c103277d90d88c181d4"
+    },
+    {
+      "id": "template.surge.hazard-heat",
+      "path": "templates/surge/layers/hazard-heat.svg",
+      "format": "svg",
+      "role": "hazard-heat",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "surge"
+      ],
+      "visibleBounds": {
+        "x": 1214,
+        "y": 57,
+        "width": 160,
+        "height": 160
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "a56441cd5834abf2dba4e3e293d10883ad5ffa5ff3deaf97958ed97f58c0d17b"
+    },
+    {
+      "id": "template.surge.hazard-moisture",
+      "path": "templates/surge/layers/hazard-moisture.svg",
+      "format": "svg",
+      "role": "hazard-moisture",
+      "width": 1440,
+      "height": 1080,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "template",
+      "families": [
+        "surge"
+      ],
+      "visibleBounds": {
+        "x": 1238,
+        "y": 52,
+        "width": 112,
+        "height": 164
+      },
+      "source": "approved template vector reconstruction",
+      "sha256": "7bd0c01f55d6e74d87a6083a3e15d2e93b8cd2d175619b24a6b196af02bda959"
+    },
+    {
+      "id": "illustration.surge.sample",
+      "path": "templates/surge/illustrations/polar-vortex.png",
+      "format": "png",
+      "role": "illustration",
+      "width": 1983,
+      "height": 793,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "surge"
+      ],
+      "source": "regenerated standalone sample illustration",
+      "sampleOnly": true,
+      "sha256": "222b36fc1845994824524694011d32ab673f94dfd1b922a799c0f45860d649e9"
+    },
+    {
+      "id": "raster.remedy.fan-flared",
+      "path": "shared/raster/remedy/fan-flared.png",
+      "format": "png",
+      "role": "fan-flared",
+      "width": 560,
+      "height": 177,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy"
+      ],
+      "source": "reference/decorative-sheets/remedy.png",
+      "sourceCrop": [
+        838,
+        75,
+        1394,
+        248
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "4a3672e14565bae11ce7eeedddbeae64a2d10eabeae8747be13cd4cad56f3979"
+    },
+    {
+      "id": "raster.remedy.sunburst-semicircle",
+      "path": "shared/raster/remedy/sunburst-semicircle.png",
+      "format": "png",
+      "role": "sunburst-semicircle",
+      "width": 349,
+      "height": 190,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy"
+      ],
+      "source": "reference/decorative-sheets/remedy.png",
+      "sourceCrop": [
+        110,
+        282,
+        457,
+        468
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "664efa0ae3f1ea6a7fe9f8f76c6df6489c24db85c817bedd1a0f236974dea804"
+    },
+    {
+      "id": "raster.remedy.star-four-point",
+      "path": "shared/raster/remedy/star-four-point.png",
+      "format": "png",
+      "role": "star-four-point",
+      "width": 143,
+      "height": 176,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy"
+      ],
+      "source": "reference/decorative-sheets/remedy.png",
+      "sourceCrop": [
+        540,
+        296,
+        680,
+        469
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "9bc91c89ebb60208ee4853fadaedf887d9beadc89d5d79da1d085aeb9965d9c3"
+    },
+    {
+      "id": "raster.remedy.gem-diamond-large",
+      "path": "shared/raster/remedy/gem-diamond-large.png",
+      "format": "png",
+      "role": "gem-diamond-large",
+      "width": 101,
+      "height": 121,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy"
+      ],
+      "source": "reference/decorative-sheets/remedy.png",
+      "sourceCrop": [
+        724,
+        323,
+        821,
+        440
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "d74e957c5bb8800ac97e52d0d3a5077d65ff7f6579098fefe7ce8e88cd362ef0"
+    },
+    {
+      "id": "raster.remedy.gem-diamond-small",
+      "path": "shared/raster/remedy/gem-diamond-small.png",
+      "format": "png",
+      "role": "gem-diamond-small",
+      "width": 84,
+      "height": 95,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy"
+      ],
+      "source": "reference/decorative-sheets/remedy.png",
+      "sourceCrop": [
+        865,
+        337,
+        945,
+        429
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "41c0e09f7b86fdfb1d8b15aae338582f18c4ca8c43c221f5d630e10d3d46c5b5"
+    },
+    {
+      "id": "raster.remedy.gem-winged",
+      "path": "shared/raster/remedy/gem-winged.png",
+      "format": "png",
+      "role": "gem-winged",
+      "width": 379,
+      "height": 190,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy"
+      ],
+      "source": "reference/decorative-sheets/remedy.png",
+      "sourceCrop": [
+        1006,
+        284,
+        1382,
+        470
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "6446eea20c28503beba62099a8bd9c051554883a834b9436491cf887956cb116"
+    },
+    {
+      "id": "raster.remedy.corner-stepped",
+      "path": "shared/raster/remedy/corner-stepped.png",
+      "format": "png",
+      "role": "corner-stepped",
+      "width": 219,
+      "height": 184,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy"
+      ],
+      "source": "reference/decorative-sheets/remedy.png",
+      "sourceCrop": [
+        121,
+        505,
+        336,
+        685
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "d0fbd0f77c20756a679531c79da7ac7d9392a63b29ac3cdcfe69e120487470e4"
+    },
+    {
+      "id": "raster.remedy.corner-bevel-open",
+      "path": "shared/raster/remedy/corner-bevel-open.png",
+      "format": "png",
+      "role": "corner-bevel-open",
+      "width": 206,
+      "height": 179,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy"
+      ],
+      "source": "reference/decorative-sheets/remedy.png",
+      "sourceCrop": [
+        460,
+        505,
+        662,
+        680
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "906e79ca362b59f1e412fa7369bdd633864aab6534c08b7d8847e44693d48bb2"
+    },
+    {
+      "id": "raster.remedy.corner-fan-curve",
+      "path": "shared/raster/remedy/corner-fan-curve.png",
+      "format": "png",
+      "role": "corner-fan-curve",
+      "width": 205,
+      "height": 184,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy"
+      ],
+      "source": "reference/decorative-sheets/remedy.png",
+      "sourceCrop": [
+        793,
+        505,
+        995,
+        685
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "59ce33da1cc3d6f62176b12b87a6409cfb06a1d324bc72df551d079ebafc85ff"
+    },
+    {
+      "id": "raster.remedy.corner-curve-open",
+      "path": "shared/raster/remedy/corner-curve-open.png",
+      "format": "png",
+      "role": "corner-curve-open",
+      "width": 214,
+      "height": 182,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy"
+      ],
+      "source": "reference/decorative-sheets/remedy.png",
+      "sourceCrop": [
+        1121,
+        505,
+        1331,
+        684
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "1c5ccf6cea7bc777e0203cf40b13d95a53002ae11aa6ed67faf6bc3a50966e9c"
+    },
+    {
+      "id": "raster.remedy.corner-bevel-solid",
+      "path": "shared/raster/remedy/corner-bevel-solid.png",
+      "format": "png",
+      "role": "corner-bevel-solid",
+      "width": 266,
+      "height": 194,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy"
+      ],
+      "source": "reference/decorative-sheets/remedy.png",
+      "sourceCrop": [
+        91,
+        709,
+        353,
+        900
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "713ed35f275f7fc9ca850da304cf144db9be012bc33c42bf669da5a77354de2a"
+    },
+    {
+      "id": "raster.remedy.corner-curve-solid",
+      "path": "shared/raster/remedy/corner-curve-solid.png",
+      "format": "png",
+      "role": "corner-curve-solid",
+      "width": 244,
+      "height": 193,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy"
+      ],
+      "source": "reference/decorative-sheets/remedy.png",
+      "sourceCrop": [
+        773,
+        710,
+        1013,
+        900
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "776179ac2747bcf63588ade5be14cf4741b0118e3f17c5a4a47b2489edd9cc2a"
+    },
+    {
+      "id": "raster.remedy.divider-star",
+      "path": "shared/raster/remedy/divider-star.png",
+      "format": "png",
+      "role": "divider-star",
+      "width": 1265,
+      "height": 133,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy"
+      ],
+      "source": "reference/decorative-sheets/remedy.png",
+      "sourceCrop": [
+        93,
+        924,
+        1355,
+        1053
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "4b0b06ff07e45a75025680fec9d53a1130ba1b210e7b66a3b665fd40ad01f9ca"
+    },
+    {
+      "id": "raster.opportunity.medallion-blank",
+      "path": "shared/raster/opportunity/medallion-blank.png",
+      "format": "png",
+      "role": "medallion-blank",
+      "width": 261,
+      "height": 265,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "opportunity"
+      ],
+      "source": "reference/decorative-sheets/opportunity.png",
+      "sourceCrop": [
+        32,
+        57,
+        290,
+        319
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "82117a78ac6a38f7720ba440f92eae2d6c318a697664f3c69b8829567d16d0ea"
+    },
+    {
+      "id": "raster.opportunity.fan-emblem",
+      "path": "shared/raster/opportunity/fan-emblem.png",
+      "format": "png",
+      "role": "fan-emblem",
+      "width": 205,
+      "height": 236,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "opportunity"
+      ],
+      "source": "reference/decorative-sheets/opportunity.png",
+      "sourceCrop": [
+        300,
+        76,
+        502,
+        308
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "f2f22f75d0a1423b38a7149252f9bea97e74978e3d0482ed0fc0221c81578b4c"
+    },
+    {
+      "id": "raster.opportunity.medallion-grant",
+      "path": "shared/raster/opportunity/medallion-grant.png",
+      "format": "png",
+      "role": "medallion-grant",
+      "width": 228,
+      "height": 230,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "opportunity"
+      ],
+      "source": "reference/decorative-sheets/opportunity.png",
+      "sourceCrop": [
+        508,
+        74,
+        732,
+        300
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": true,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "40bfaab6f60afa3de410f80d225564552c2c6c1f51cad535ab6bc77d63338d25"
+    },
+    {
+      "id": "raster.opportunity.medallion-leaves",
+      "path": "shared/raster/opportunity/medallion-leaves.png",
+      "format": "png",
+      "role": "medallion-leaves",
+      "width": 227,
+      "height": 230,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "opportunity"
+      ],
+      "source": "reference/decorative-sheets/opportunity.png",
+      "sourceCrop": [
+        735,
+        74,
+        959,
+        300
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": true,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "57f6165c570f473188c414c2f3100d8e9212922f85d31db0946176726368210c"
+    },
+    {
+      "id": "raster.opportunity.medallion-house",
+      "path": "shared/raster/opportunity/medallion-house.png",
+      "format": "png",
+      "role": "medallion-house",
+      "width": 231,
+      "height": 232,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "opportunity"
+      ],
+      "source": "reference/decorative-sheets/opportunity.png",
+      "sourceCrop": [
+        963,
+        74,
+        1190,
+        302
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": true,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "33bffe34271c8efd28a2941073daded00a70b4b7d9a0c01a5c29f8e95e8a655d"
+    },
+    {
+      "id": "raster.opportunity.medallion-coins",
+      "path": "shared/raster/opportunity/medallion-coins.png",
+      "format": "png",
+      "role": "medallion-coins",
+      "width": 225,
+      "height": 229,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "opportunity"
+      ],
+      "source": "reference/decorative-sheets/opportunity.png",
+      "sourceCrop": [
+        1192,
+        74,
+        1414,
+        299
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": true,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "61cf78c5926a86fc21b70390876295dc418aa62c9431de105b344ce0afca43b4"
+    },
+    {
+      "id": "raster.opportunity.corner-stepped",
+      "path": "shared/raster/opportunity/corner-stepped.png",
+      "format": "png",
+      "role": "corner-stepped",
+      "width": 303,
+      "height": 235,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "opportunity"
+      ],
+      "source": "reference/decorative-sheets/opportunity.png",
+      "sourceCrop": [
+        68,
+        348,
+        367,
+        579
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "6a7099e6b78672676e0c148ccf9882b39dcc3ac2691c1e6a804366f33aaded48"
+    },
+    {
+      "id": "raster.opportunity.corner-rounded",
+      "path": "shared/raster/opportunity/corner-rounded.png",
+      "format": "png",
+      "role": "corner-rounded",
+      "width": 292,
+      "height": 234,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "opportunity"
+      ],
+      "source": "reference/decorative-sheets/opportunity.png",
+      "sourceCrop": [
+        418,
+        348,
+        706,
+        579
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "3fa56938e8231ef83a0a43456c17323d35042a18e077ed55258af666d6fe5c9c"
+    },
+    {
+      "id": "raster.opportunity.corner-key",
+      "path": "shared/raster/opportunity/corner-key.png",
+      "format": "png",
+      "role": "corner-key",
+      "width": 305,
+      "height": 226,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "opportunity"
+      ],
+      "source": "reference/decorative-sheets/opportunity.png",
+      "sourceCrop": [
+        750,
+        350,
+        1052,
+        573
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "503e998454bb2512b4d2daa79ee44084b41d4d205deb8f7a4eced4b3e19063d5"
+    },
+    {
+      "id": "raster.opportunity.corner-double-step",
+      "path": "shared/raster/opportunity/corner-double-step.png",
+      "format": "png",
+      "role": "corner-double-step",
+      "width": 289,
+      "height": 230,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "opportunity"
+      ],
+      "source": "reference/decorative-sheets/opportunity.png",
+      "sourceCrop": [
+        1097,
+        350,
+        1382,
+        576
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "e7c93752f158ee0603bb3152039587fd3092267e7955d12507db015c5129938f"
+    },
+    {
+      "id": "raster.opportunity.corner-leaf-stepped",
+      "path": "shared/raster/opportunity/corner-leaf-stepped.png",
+      "format": "png",
+      "role": "corner-leaf-stepped",
+      "width": 233,
+      "height": 206,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "opportunity"
+      ],
+      "source": "reference/decorative-sheets/opportunity.png",
+      "sourceCrop": [
+        107,
+        614,
+        336,
+        817
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "4ddb73ed9a0a36f570bc602446c35d38b7806e8469292b45a56d844e56c1171e"
+    },
+    {
+      "id": "raster.opportunity.corner-leaf-curved",
+      "path": "shared/raster/opportunity/corner-leaf-curved.png",
+      "format": "png",
+      "role": "corner-leaf-curved",
+      "width": 243,
+      "height": 202,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "opportunity"
+      ],
+      "source": "reference/decorative-sheets/opportunity.png",
+      "sourceCrop": [
+        455,
+        613,
+        694,
+        812
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "9e9693cf23353d203e01dbe1266a1ebaff3c05d2c2c4d3c45e0c85540dae0d6a"
+    },
+    {
+      "id": "raster.opportunity.corner-fan",
+      "path": "shared/raster/opportunity/corner-fan.png",
+      "format": "png",
+      "role": "corner-fan",
+      "width": 228,
+      "height": 194,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "opportunity"
+      ],
+      "source": "reference/decorative-sheets/opportunity.png",
+      "sourceCrop": [
+        792,
+        614,
+        1017,
+        805
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "80cafb9aca933531bb7ad378bc185223e757e8a152af05225450ff7424365283"
+    },
+    {
+      "id": "raster.opportunity.corner-leaf-scallop",
+      "path": "shared/raster/opportunity/corner-leaf-scallop.png",
+      "format": "png",
+      "role": "corner-leaf-scallop",
+      "width": 242,
+      "height": 202,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "opportunity"
+      ],
+      "source": "reference/decorative-sheets/opportunity.png",
+      "sourceCrop": [
+        1130,
+        614,
+        1369,
+        813
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "806b3195849309702ad7a4cba5b195015db33f2b5ed9f73621e91882272f6d3b"
+    },
+    {
+      "id": "raster.opportunity.sunburst-wide",
+      "path": "shared/raster/opportunity/sunburst-wide.png",
+      "format": "png",
+      "role": "sunburst-wide",
+      "width": 413,
+      "height": 196,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "opportunity"
+      ],
+      "source": "reference/decorative-sheets/opportunity.png",
+      "sourceCrop": [
+        520,
+        831,
+        930,
+        1025
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "8992871183b0492a646322d06f3b8318ff4f1a86cf3c6c7012f236a30d010f93"
+    },
+    {
+      "id": "raster.opportunity.divider-fan-left",
+      "path": "shared/raster/opportunity/divider-fan-left.png",
+      "format": "png",
+      "role": "divider-fan-left",
+      "width": 429,
+      "height": 105,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "opportunity"
+      ],
+      "source": "reference/decorative-sheets/opportunity.png",
+      "sourceCrop": [
+        48,
+        874,
+        475,
+        976
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "3dcafb6547d5c9fdc0206dc2c3c3d63411a7fcb9a439d5c306ef2c32d66a0dfe"
+    },
+    {
+      "id": "raster.challenge.medallion-cold",
+      "path": "shared/raster/challenge/medallion-cold.png",
+      "format": "png",
+      "role": "medallion-cold",
+      "width": 270,
+      "height": 277,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "challenge"
+      ],
+      "source": "reference/decorative-sheets/challenge.png",
+      "sourceCrop": [
+        25,
+        92,
+        292,
+        365
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": true,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "a59c124a3e6e986cda7d0237edb0504bc89f6a2a8f6a8077725fb28ce569420e"
+    },
+    {
+      "id": "raster.challenge.medallion-wind",
+      "path": "shared/raster/challenge/medallion-wind.png",
+      "format": "png",
+      "role": "medallion-wind",
+      "width": 271,
+      "height": 277,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "challenge"
+      ],
+      "source": "reference/decorative-sheets/challenge.png",
+      "sourceCrop": [
+        305,
+        92,
+        572,
+        365
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": true,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "7e0846867d0a97cf38d86fb4947ca89ab94d83497ca35177072e44c076750aab"
+    },
+    {
+      "id": "raster.challenge.medallion-moisture",
+      "path": "shared/raster/challenge/medallion-moisture.png",
+      "format": "png",
+      "role": "medallion-moisture",
+      "width": 273,
+      "height": 277,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "challenge"
+      ],
+      "source": "reference/decorative-sheets/challenge.png",
+      "sourceCrop": [
+        585,
+        92,
+        854,
+        365
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": true,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "837b391889a044ab137605d671b01dc7ac775dd4fea09ce7b78604c6334c4447"
+    },
+    {
+      "id": "raster.challenge.medallion-heat",
+      "path": "shared/raster/challenge/medallion-heat.png",
+      "format": "png",
+      "role": "medallion-heat",
+      "width": 272,
+      "height": 278,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "challenge"
+      ],
+      "source": "reference/decorative-sheets/challenge.png",
+      "sourceCrop": [
+        868,
+        92,
+        1136,
+        366
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": true,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "db4f2a18a09b631e20019629336a283dc694777a4487f4d9ebc367a28afc417b"
+    },
+    {
+      "id": "raster.challenge.medallion-cracked-wall",
+      "path": "shared/raster/challenge/medallion-cracked-wall.png",
+      "format": "png",
+      "role": "medallion-cracked-wall",
+      "width": 272,
+      "height": 278,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "challenge"
+      ],
+      "source": "reference/decorative-sheets/challenge.png",
+      "sourceCrop": [
+        1150,
+        92,
+        1419,
+        366
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": true,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "9ec470ac85ba2a76983073877a31fea8af4112e724fdabc91a897ba0c5aa26d4"
+    },
+    {
+      "id": "raster.challenge.medallion-warning-rim",
+      "path": "shared/raster/challenge/medallion-warning-rim.png",
+      "format": "png",
+      "role": "medallion-warning-rim",
+      "width": 347,
+      "height": 352,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "challenge"
+      ],
+      "source": "reference/decorative-sheets/challenge.png",
+      "sourceCrop": [
+        33,
+        404,
+        376,
+        753
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "a7b505503db2c5254485efad104b0b3864a6231fb8a9301bfb77657bcfe72f17"
+    },
+    {
+      "id": "raster.challenge.divider-diamond",
+      "path": "shared/raster/challenge/divider-diamond.png",
+      "format": "png",
+      "role": "divider-diamond",
+      "width": 476,
+      "height": 89,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "challenge"
+      ],
+      "source": "reference/decorative-sheets/challenge.png",
+      "sourceCrop": [
+        930,
+        465,
+        1403,
+        550
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "a1e5645c32da65b686e59298d65eb41b90bb8dd78c39ace1df2e91d8d42d6e4f"
+    },
+    {
+      "id": "raster.challenge.divider-fan",
+      "path": "shared/raster/challenge/divider-fan.png",
+      "format": "png",
+      "role": "divider-fan",
+      "width": 496,
+      "height": 124,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "challenge"
+      ],
+      "source": "reference/decorative-sheets/challenge.png",
+      "sourceCrop": [
+        921,
+        579,
+        1413,
+        700
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "10cbc077eaddf5b7389fea4cff64f83bd396e7ca30f13c754d0cc5c9137ba44c"
+    },
+    {
+      "id": "raster.challenge.corner-stepped",
+      "path": "shared/raster/challenge/corner-stepped.png",
+      "format": "png",
+      "role": "corner-stepped",
+      "width": 211,
+      "height": 210,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "challenge"
+      ],
+      "source": "reference/decorative-sheets/challenge.png",
+      "sourceCrop": [
+        34,
+        791,
+        241,
+        997
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "6f7a7a7e15f242f92ac41fa3469bae1e691c60579d9f5bba70fcb38abc6e5d4c"
+    },
+    {
+      "id": "raster.challenge.corner-stepped-variant",
+      "path": "shared/raster/challenge/corner-stepped-variant.png",
+      "format": "png",
+      "role": "corner-stepped-variant",
+      "width": 212,
+      "height": 210,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "challenge"
+      ],
+      "source": "reference/decorative-sheets/challenge.png",
+      "sourceCrop": [
+        957,
+        791,
+        1166,
+        997
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "1c0469c2888d2b8f0c979a417b4c9dea64d021d2fa9532ccb2028b64129429a8"
+    },
+    {
+      "id": "raster.challenge.sunburst-semicircle",
+      "path": "shared/raster/challenge/sunburst-semicircle.png",
+      "format": "png",
+      "role": "sunburst-semicircle",
+      "width": 343,
+      "height": 180,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "challenge"
+      ],
+      "source": "reference/decorative-sheets/challenge.png",
+      "sourceCrop": [
+        553,
+        819,
+        892,
+        996
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "6edeac38f1b028e1532d81f8f05ca51ad8bf4b6d75c599cd1f5d8f4aab9fe23b"
+    },
+    {
+      "id": "raster.weather.medallion-blank",
+      "path": "shared/raster/weather/medallion-blank.png",
+      "format": "png",
+      "role": "medallion-blank",
+      "width": 230,
+      "height": 233,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "weather"
+      ],
+      "source": "reference/decorative-sheets/weather.png",
+      "sourceCrop": [
+        45,
+        74,
+        271,
+        303
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "0077a0c519b5e9a3bbb5fcde8553a9d15064b8a2276fe257fb28f46f9f58806a"
+    },
+    {
+      "id": "raster.weather.chevron-left",
+      "path": "shared/raster/weather/chevron-left.png",
+      "format": "png",
+      "role": "chevron-left",
+      "width": 135,
+      "height": 222,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "weather"
+      ],
+      "source": "reference/decorative-sheets/weather.png",
+      "sourceCrop": [
+        492,
+        330,
+        624,
+        548
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "afa6079ce35357a182e3f84407229abf21978360eae2fc99c42aa9b93c8126b1"
+    },
+    {
+      "id": "raster.weather.wing-left",
+      "path": "shared/raster/weather/wing-left.png",
+      "format": "png",
+      "role": "wing-left",
+      "width": 653,
+      "height": 176,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "weather"
+      ],
+      "source": "reference/decorative-sheets/weather.png",
+      "sourceCrop": [
+        43,
+        573,
+        692,
+        746
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "f963470c6d53f1315d78d9c8c978f94646946020c972de99e540fa2bc5b48419"
+    },
+    {
+      "id": "raster.weather.sunburst-wide",
+      "path": "shared/raster/weather/sunburst-wide.png",
+      "format": "png",
+      "role": "sunburst-wide",
+      "width": 971,
+      "height": 169,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "weather"
+      ],
+      "source": "reference/decorative-sheets/weather.png",
+      "sourceCrop": [
+        239,
+        768,
+        1207,
+        933
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "f5d558c06a32bd2c4bc79ba7c44f1bea00da42d87618c7dd6bd54e2c05bf648d"
+    },
+    {
+      "id": "raster.weather.divider-diamond-left",
+      "path": "shared/raster/weather/divider-diamond-left.png",
+      "format": "png",
+      "role": "divider-diamond-left",
+      "width": 354,
+      "height": 95,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "weather"
+      ],
+      "source": "reference/decorative-sheets/weather.png",
+      "sourceCrop": [
+        61,
+        966,
+        413,
+        1058
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "2e92a7105efffb11cf54eea4566a54851fc04b365de6b565a5ac19951533afeb"
+    },
+    {
+      "id": "raster.surge.lightning-diamond",
+      "path": "shared/raster/surge/lightning-diamond.png",
+      "format": "png",
+      "role": "lightning-diamond",
+      "width": 317,
+      "height": 318,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "surge"
+      ],
+      "source": "reference/decorative-sheets/surge.png",
+      "sourceCrop": [
+        52,
+        34,
+        365,
+        348
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "2bd97c4f2e282407f2c5aeb360a07ba366821851afa63b5aeaf974fdd5fd87a6"
+    },
+    {
+      "id": "raster.surge.medallion-blank",
+      "path": "shared/raster/surge/medallion-blank.png",
+      "format": "png",
+      "role": "medallion-blank",
+      "width": 290,
+      "height": 294,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "surge"
+      ],
+      "source": "reference/decorative-sheets/surge.png",
+      "sourceCrop": [
+        407,
+        48,
+        693,
+        339
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "91a1a40492c36f951a239dad3b2cb507f3235a5e41563121fd39f6a9a536b821"
+    },
+    {
+      "id": "raster.surge.medallion-cold",
+      "path": "shared/raster/surge/medallion-cold.png",
+      "format": "png",
+      "role": "medallion-cold",
+      "width": 291,
+      "height": 295,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "surge"
+      ],
+      "source": "reference/decorative-sheets/surge.png",
+      "sourceCrop": [
+        741,
+        47,
+        1028,
+        339
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": true,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "dfae0f6a73539272f2acf7c64e2a9d5f802a10fa7c858586f0414a46f25b87d8"
+    },
+    {
+      "id": "raster.surge.medallion-flood",
+      "path": "shared/raster/surge/medallion-flood.png",
+      "format": "png",
+      "role": "medallion-flood",
+      "width": 289,
+      "height": 294,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "surge"
+      ],
+      "source": "reference/decorative-sheets/surge.png",
+      "sourceCrop": [
+        1077,
+        47,
+        1363,
+        338
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": true,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "ddd3513e05672c8bd2eebc8d4114ef810234c0164016b3b75f7ee7ee9bae3f81"
+    },
+    {
+      "id": "raster.surge.medallion-air-pollution",
+      "path": "shared/raster/surge/medallion-air-pollution.png",
+      "format": "png",
+      "role": "medallion-air-pollution",
+      "width": 270,
+      "height": 275,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "surge"
+      ],
+      "source": "reference/decorative-sheets/surge.png",
+      "sourceCrop": [
+        53,
+        351,
+        319,
+        623
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": true,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "3df0b8819d3e9fb1ebfbc648321dd41e5bc60f27aa60f40afc12be136adc4d3d"
+    },
+    {
+      "id": "raster.surge.medallion-fire",
+      "path": "shared/raster/surge/medallion-fire.png",
+      "format": "png",
+      "role": "medallion-fire",
+      "width": 271,
+      "height": 275,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "surge"
+      ],
+      "source": "reference/decorative-sheets/surge.png",
+      "sourceCrop": [
+        366,
+        351,
+        634,
+        623
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": true,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "3bfc8c96bf4903574fc0b8e5493f7e5ebe4d68066e466580ca2839236c630b2a"
+    },
+    {
+      "id": "raster.surge.warning-stripe-long",
+      "path": "shared/raster/surge/warning-stripe-long.png",
+      "format": "png",
+      "role": "warning-stripe-long",
+      "width": 514,
+      "height": 92,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "surge"
+      ],
+      "source": "reference/decorative-sheets/surge.png",
+      "sourceCrop": [
+        670,
+        442,
+        1181,
+        530
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "864f13814f4bdd7d18ac8d8236490ab21c2d2bc5a97d00b1e340730eb4edc553"
+    },
+    {
+      "id": "raster.surge.warning-stripe-short",
+      "path": "shared/raster/surge/warning-stripe-short.png",
+      "format": "png",
+      "role": "warning-stripe-short",
+      "width": 197,
+      "height": 92,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "surge"
+      ],
+      "source": "reference/decorative-sheets/surge.png",
+      "sourceCrop": [
+        1209,
+        442,
+        1402,
+        530
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "ed2ca639714fdfd7b3325e67de60933fcca511a199650cc76e4aa62394b5a971"
+    },
+    {
+      "id": "raster.surge.corner-warning-large",
+      "path": "shared/raster/surge/corner-warning-large.png",
+      "format": "png",
+      "role": "corner-warning-large",
+      "width": 303,
+      "height": 233,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "surge"
+      ],
+      "source": "reference/decorative-sheets/surge.png",
+      "sourceCrop": [
+        81,
+        636,
+        380,
+        865
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "a4c3432baad7a28dbe067a0dbeeef15944cadc02835af02f5bd678c3fe23808b"
+    },
+    {
+      "id": "raster.surge.corner-warning-small",
+      "path": "shared/raster/surge/corner-warning-small.png",
+      "format": "png",
+      "role": "corner-warning-small",
+      "width": 179,
+      "height": 195,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "surge"
+      ],
+      "source": "reference/decorative-sheets/surge.png",
+      "sourceCrop": [
+        450,
+        636,
+        625,
+        827
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "345a7e933f20ccf6d8403a63c97d9aee0b27e8ef42a6c5c47264ffeaa2bc3774"
+    },
+    {
+      "id": "raster.surge.corner-fan",
+      "path": "shared/raster/surge/corner-fan.png",
+      "format": "png",
+      "role": "corner-fan",
+      "width": 179,
+      "height": 171,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "surge"
+      ],
+      "source": "reference/decorative-sheets/surge.png",
+      "sourceCrop": [
+        45,
+        886,
+        220,
+        1054
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "07fcf63fd3795a354ddb553a4d51ed50b843760d02456547ea5bc2179133cf36"
+    },
+    {
+      "id": "raster.surge.sunburst-wide",
+      "path": "shared/raster/surge/sunburst-wide.png",
+      "format": "png",
+      "role": "sunburst-wide",
+      "width": 421,
+      "height": 165,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "surge"
+      ],
+      "source": "reference/decorative-sheets/surge.png",
+      "sourceCrop": [
+        483,
+        887,
+        900,
+        1049
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "14a9d51f7776bca2547c570bbda22cbb7daa55c996a778b2de81b1a10147dc97"
+    },
+    {
+      "id": "raster.surge.cartouche-cap-left",
+      "path": "shared/raster/surge/cartouche-cap-left.png",
+      "format": "png",
+      "role": "cartouche-cap-left",
+      "width": 182,
+      "height": 151,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "surge"
+      ],
+      "source": "reference/decorative-sheets/surge.png",
+      "sourceCrop": [
+        933,
+        889,
+        1112,
+        1036
+      ],
+      "alpha": true,
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "bakedSymbol": false,
+      "quality": "native sheet resolution; cleaned edges; not a vector trace",
+      "sha256": "bb9e8b28ab8e51a9f2def290c245c2d61834508e5e963822cfbbe45db218d2c0"
+    },
+    {
+      "id": "vector.remedy.fan-ornament",
+      "path": "shared/vector/remedy/fan-ornament.svg",
+      "format": "svg",
+      "role": "fan-ornament",
+      "width": 404,
+      "height": 119,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy"
+      ],
+      "source": "templates/remedy/layers/fan-ornament.svg",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "sha256": "fb9dfb1d5cad3dfb3712b5c76e9e4b54933d61f8f35d7e30f847a1c3f4f550a3"
+    },
+    {
+      "id": "vector.remedy.sun-medallion",
+      "path": "shared/vector/remedy/sun-medallion.svg",
+      "format": "svg",
+      "role": "sun-medallion",
+      "width": 234,
+      "height": 123,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy"
+      ],
+      "source": "templates/remedy/layers/sun-medallion.svg",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "sha256": "835cd2f04d79160ccfceef8b6c26cdc45b55f6bdcfe2dd9a741875aeb3b49a62"
+    },
+    {
+      "id": "vector.opportunity.medallion-ring",
+      "path": "shared/vector/opportunity/medallion-ring.svg",
+      "format": "svg",
+      "role": "medallion-ring",
+      "width": 222,
+      "height": 222,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "opportunity"
+      ],
+      "source": "templates/opportunity/layers/medallion-ring.svg",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "sha256": "d9d40e6c8b1f01136667ae4b0b141aad77faba05e8539585fec01268027a284e"
+    },
+    {
+      "id": "vector.opportunity.medallion-fan",
+      "path": "shared/vector/opportunity/medallion-fan.svg",
+      "format": "svg",
+      "role": "medallion-fan",
+      "width": 150,
+      "height": 170,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "opportunity"
+      ],
+      "source": "templates/opportunity/layers/medallion-fan.svg",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "sha256": "c806b797f836caa6fd247ff47b661cd8daf2c6fa5f94597247afc25bb57fed1a"
+    },
+    {
+      "id": "vector.challenge.medallion-ring",
+      "path": "shared/vector/challenge/medallion-ring.svg",
+      "format": "svg",
+      "role": "medallion-ring",
+      "width": 214,
+      "height": 214,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "challenge"
+      ],
+      "source": "templates/challenge/layers/medallion-ring.svg",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "sha256": "2fe010715081103ad5b2f86c35e514c67edac3564453b57c38d4c9bb7aee0f54"
+    },
+    {
+      "id": "vector.challenge.medallion-snowflake",
+      "path": "shared/vector/challenge/medallion-snowflake.svg",
+      "format": "svg",
+      "role": "medallion-snowflake",
+      "width": 122,
+      "height": 138,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "challenge"
+      ],
+      "source": "templates/challenge/layers/medallion-snowflake.svg",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "sha256": "62dd257d348022799c16a7b3d6e05a33b391e0f2acb37a980f3b1c4348a2f506"
+    },
+    {
+      "id": "vector.challenge.bottom-sunburst",
+      "path": "shared/vector/challenge/bottom-sunburst.svg",
+      "format": "svg",
+      "role": "bottom-sunburst",
+      "width": 166,
+      "height": 90,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "challenge"
+      ],
+      "source": "templates/challenge/layers/bottom-sunburst.svg",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "sha256": "7e1b559c6853c6dc27c50d8a0d206822b004648021e9019d8f282fb008295b7f"
+    },
+    {
+      "id": "vector.challenge.rules-heading-ornament",
+      "path": "shared/vector/challenge/rules-heading-ornament.svg",
+      "format": "svg",
+      "role": "rules-heading-ornament",
+      "width": 954,
+      "height": 18,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "challenge"
+      ],
+      "source": "templates/challenge/layers/rules-heading-ornament.svg",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "sha256": "4bf74e019d86773a47d14e02661f9fbf035287f1e6abcfb357a55de33ab12039"
+    },
+    {
+      "id": "vector.challenge.choice-disc-a",
+      "path": "shared/vector/challenge/choice-disc-a.svg",
+      "format": "svg",
+      "role": "choice-disc-a",
+      "width": 92,
+      "height": 92,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "challenge"
+      ],
+      "source": "templates/challenge/layers/choice-disc-a.svg",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "sha256": "5390f5cdd16cee2c9d2d4bceb9bf61d863f366f653a14299761b41aff350e5fa"
+    },
+    {
+      "id": "vector.weather.side-left",
+      "path": "shared/vector/weather/side-left.svg",
+      "format": "svg",
+      "role": "side-left",
+      "width": 99,
+      "height": 192,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "weather"
+      ],
+      "source": "templates/weather/layers/side-left.svg",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "sha256": "80f22fb01847cb148843cc3d7af8719df1f0334b3cdb55aa1f069343b000668c"
+    },
+    {
+      "id": "vector.weather.number-wings",
+      "path": "shared/vector/weather/number-wings.svg",
+      "format": "svg",
+      "role": "number-wings",
+      "width": 466,
+      "height": 99,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "weather"
+      ],
+      "source": "templates/weather/layers/number-wings.svg",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "sha256": "d0bd76447496344556434d3082c087b96bcd9e06bd2926ddf0fc67a771be4884"
+    },
+    {
+      "id": "vector.weather.number-medallion",
+      "path": "shared/vector/weather/number-medallion.svg",
+      "format": "svg",
+      "role": "number-medallion",
+      "width": 154,
+      "height": 154,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "weather"
+      ],
+      "source": "templates/weather/layers/number-medallion.svg",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "sha256": "32a62f61acaba679ae8139f85f66acfcd29edfaf70b042e95a6dc5ea0809a2d2"
+    },
+    {
+      "id": "vector.weather.bottom-fan",
+      "path": "shared/vector/weather/bottom-fan.svg",
+      "format": "svg",
+      "role": "bottom-fan",
+      "width": 376,
+      "height": 120,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "weather"
+      ],
+      "source": "templates/weather/layers/bottom-fan.svg",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "sha256": "3dd94a028ee000d1dedb11f22fc0bf69d78aeeb6a7c0263fa3d39cf7099ad645"
+    },
+    {
+      "id": "vector.surge.warning-stripes-top",
+      "path": "shared/vector/surge/warning-stripes-top.svg",
+      "format": "svg",
+      "role": "warning-stripes-top",
+      "width": 968,
+      "height": 73,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "surge"
+      ],
+      "source": "templates/surge/layers/warning-stripes-top.svg",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "sha256": "a7a432c4457ec22de3e3e30462191ff179129c76fed12fac92e95a35fd73295a"
+    },
+    {
+      "id": "vector.surge.warning-stripes-left",
+      "path": "shared/vector/surge/warning-stripes-left.svg",
+      "format": "svg",
+      "role": "warning-stripes-left",
+      "width": 61,
+      "height": 601,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "surge"
+      ],
+      "source": "templates/surge/layers/warning-stripes-left.svg",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "sha256": "f802279f6e75f1c5e6f34d2d82faa1f5abc638fec84dba96a56d6f8aff1b4ea7"
+    },
+    {
+      "id": "vector.surge.lightning-diamond",
+      "path": "shared/vector/surge/lightning-diamond.svg",
+      "format": "svg",
+      "role": "lightning-diamond",
+      "width": 252,
+      "height": 258,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "surge"
+      ],
+      "source": "templates/surge/layers/lightning-diamond.svg",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "sha256": "bf17b449889f823efb0d19b7516bbba5a140fa47ec4ad4c38304ca1484c99abb"
+    },
+    {
+      "id": "vector.surge.lightning-emblem",
+      "path": "shared/vector/surge/lightning-emblem.svg",
+      "format": "svg",
+      "role": "lightning-emblem",
+      "width": 99,
+      "height": 167,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "surge"
+      ],
+      "source": "templates/surge/layers/lightning-emblem.svg",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "sha256": "e58bbc86237f04945f95a59b54f36c034da2a89ba0d4c72ab7acb3f48aeed9f8"
+    },
+    {
+      "id": "vector.surge.hazard-medallion",
+      "path": "shared/vector/surge/hazard-medallion.svg",
+      "format": "svg",
+      "role": "hazard-medallion",
+      "width": 242,
+      "height": 242,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "surge"
+      ],
+      "source": "templates/surge/layers/hazard-medallion.svg",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "sha256": "be4cecf51effa3cdb4a18c4af00c067f805d5bfb1e16d0991c382cfef296caf8"
+    },
+    {
+      "id": "vector.surge.hazard-snowflake",
+      "path": "shared/vector/surge/hazard-snowflake.svg",
+      "format": "svg",
+      "role": "hazard-snowflake",
+      "width": 158,
+      "height": 180,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "surge"
+      ],
+      "source": "templates/surge/layers/hazard-snowflake.svg",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "sha256": "98ebb69c52484dc6767f1a94961d77ea57390691bec4d056530517ea9e9e73a6"
+    },
+    {
+      "id": "vector.surge.bottom-fan",
+      "path": "shared/vector/surge/bottom-fan.svg",
+      "format": "svg",
+      "role": "bottom-fan",
+      "width": 324,
+      "height": 118,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "surge"
+      ],
+      "source": "templates/surge/layers/bottom-fan.svg",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "sha256": "1bcbc451e740c8ea989ba022c213b896fe6bb88cc0be018535329b1ec0dcd98f"
+    },
+    {
+      "id": "vector.surge.corner-left",
+      "path": "shared/vector/surge/corner-left.svg",
+      "format": "svg",
+      "role": "corner-left",
+      "width": 131,
+      "height": 131,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "surge"
+      ],
+      "source": "templates/surge/layers/corner-left.svg",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "sha256": "939931fcaff493d33a4f6c536c7052a6f281100764c3106e6c6630c3bd409ff5"
+    },
+    {
+      "id": "vector.surge.hazard-air",
+      "path": "shared/vector/surge/hazard-air.svg",
+      "format": "svg",
+      "role": "hazard-air",
+      "width": 153,
+      "height": 129,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "surge"
+      ],
+      "source": "templates/surge/layers/hazard-air.svg",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "sha256": "5ec06bdaf5ce1979737a52d481acae82f76e37006de1cca00254a2d4e26a959e"
+    },
+    {
+      "id": "vector.surge.hazard-heat",
+      "path": "shared/vector/surge/hazard-heat.svg",
+      "format": "svg",
+      "role": "hazard-heat",
+      "width": 166,
+      "height": 166,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "surge"
+      ],
+      "source": "templates/surge/layers/hazard-heat.svg",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "sha256": "29bc22fa1c42c41afe2ae6ed8c07790fcf2349c1aee4673606ca16d397b9bf28"
+    },
+    {
+      "id": "vector.surge.hazard-moisture",
+      "path": "shared/vector/surge/hazard-moisture.svg",
+      "format": "svg",
+      "role": "hazard-moisture",
+      "width": 118,
+      "height": 170,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "surge"
+      ],
+      "source": "templates/surge/layers/hazard-moisture.svg",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "sha256": "7731c790b4f2e413a6009c829e28b505792eefa62b1030f0ca15b517c9fcb0a6"
+    },
+    {
+      "id": "vector.common.medallion-face-navy",
+      "path": "shared/vector/common/medallion-face-navy.svg",
+      "format": "svg",
+      "role": "medallion-face",
+      "width": 256,
+      "height": 256,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": true,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy",
+        "opportunity",
+        "challenge",
+        "weather",
+        "surge"
+      ],
+      "source": "new reusable vector reconstruction inspired by decorative sheets",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "paletteSlots": {
+        "face": "#12364d"
+      },
+      "stack": "medallion",
+      "sha256": "6d7826de5cebdbf4478d071ac3b297df9cbafd8eab6128422653dd085a393938"
+    },
+    {
+      "id": "vector.common.medallion-face-green",
+      "path": "shared/vector/common/medallion-face-green.svg",
+      "format": "svg",
+      "role": "medallion-face",
+      "width": 256,
+      "height": 256,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": true,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy",
+        "opportunity",
+        "challenge",
+        "weather",
+        "surge"
+      ],
+      "source": "new reusable vector reconstruction inspired by decorative sheets",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "paletteSlots": {
+        "face": "#123e2e"
+      },
+      "stack": "medallion",
+      "sha256": "5beb35c08ff2d337bad7a829759a6156e41d0590c773e9757139e2f3b916b844"
+    },
+    {
+      "id": "vector.common.medallion-face-red",
+      "path": "shared/vector/common/medallion-face-red.svg",
+      "format": "svg",
+      "role": "medallion-face",
+      "width": 256,
+      "height": 256,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": true,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy",
+        "opportunity",
+        "challenge",
+        "weather",
+        "surge"
+      ],
+      "source": "new reusable vector reconstruction inspired by decorative sheets",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "paletteSlots": {
+        "face": "#681e29"
+      },
+      "stack": "medallion",
+      "sha256": "624dbe84c738235b426b28dd10f69457e240f11da87b650997750b1948e9ef7a"
+    },
+    {
+      "id": "vector.common.medallion-face-teal",
+      "path": "shared/vector/common/medallion-face-teal.svg",
+      "format": "svg",
+      "role": "medallion-face",
+      "width": 256,
+      "height": 256,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": true,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy",
+        "opportunity",
+        "challenge",
+        "weather",
+        "surge"
+      ],
+      "source": "new reusable vector reconstruction inspired by decorative sheets",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "paletteSlots": {
+        "face": "#155456"
+      },
+      "stack": "medallion",
+      "sha256": "5055cea1632f18acd3ed94bbfc02fa333a585a526354c221c984174b056711b4"
+    },
+    {
+      "id": "vector.common.medallion-face-purple",
+      "path": "shared/vector/common/medallion-face-purple.svg",
+      "format": "svg",
+      "role": "medallion-face",
+      "width": 256,
+      "height": 256,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": true,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy",
+        "opportunity",
+        "challenge",
+        "weather",
+        "surge"
+      ],
+      "source": "new reusable vector reconstruction inspired by decorative sheets",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "paletteSlots": {
+        "face": "#563862"
+      },
+      "stack": "medallion",
+      "sha256": "8854e0c6b0aebd1816aca4cb7fa369dc7e92fba9be1b79da95b418ae6dd14f4f"
+    },
+    {
+      "id": "vector.common.medallion-face-amber",
+      "path": "shared/vector/common/medallion-face-amber.svg",
+      "format": "svg",
+      "role": "medallion-face",
+      "width": 256,
+      "height": 256,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": true,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy",
+        "opportunity",
+        "challenge",
+        "weather",
+        "surge"
+      ],
+      "source": "new reusable vector reconstruction inspired by decorative sheets",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "paletteSlots": {
+        "face": "#81441d"
+      },
+      "stack": "medallion",
+      "sha256": "df02bda18ea00b471411d13b3c3d244f6a45d2f8fe368907473b70adaf5c8fa1"
+    },
+    {
+      "id": "vector.common.medallion-face-charcoal",
+      "path": "shared/vector/common/medallion-face-charcoal.svg",
+      "format": "svg",
+      "role": "medallion-face",
+      "width": 256,
+      "height": 256,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": true,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy",
+        "opportunity",
+        "challenge",
+        "weather",
+        "surge"
+      ],
+      "source": "new reusable vector reconstruction inspired by decorative sheets",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "paletteSlots": {
+        "face": "#202326"
+      },
+      "stack": "medallion",
+      "sha256": "7faf2a292233a70479dfa006d1c8753c17fdd3fd8037f60198e7637f16333601"
+    },
+    {
+      "id": "vector.common.medallion-rim-single",
+      "path": "shared/vector/common/medallion-rim-single.svg",
+      "format": "svg",
+      "role": "medallion-rim",
+      "width": 256,
+      "height": 256,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy",
+        "opportunity",
+        "challenge",
+        "weather",
+        "surge"
+      ],
+      "source": "new reusable vector reconstruction inspired by decorative sheets",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "stack": "medallion",
+      "sha256": "0cfc2aa83fd8be92c97260d5eba415b7041899e63359003780fb1f25be313aa6"
+    },
+    {
+      "id": "vector.common.medallion-rim-double",
+      "path": "shared/vector/common/medallion-rim-double.svg",
+      "format": "svg",
+      "role": "medallion-rim",
+      "width": 256,
+      "height": 256,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy",
+        "opportunity",
+        "challenge",
+        "weather",
+        "surge"
+      ],
+      "source": "new reusable vector reconstruction inspired by decorative sheets",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "stack": "medallion",
+      "sha256": "d742a5f5d0b8f554ede180b17f2c2b953d46da2a673f4bb3958d1c78cb8c1dc6"
+    },
+    {
+      "id": "vector.common.medallion-rim-heavy",
+      "path": "shared/vector/common/medallion-rim-heavy.svg",
+      "format": "svg",
+      "role": "medallion-rim",
+      "width": 256,
+      "height": 256,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy",
+        "opportunity",
+        "challenge",
+        "weather",
+        "surge"
+      ],
+      "source": "new reusable vector reconstruction inspired by decorative sheets",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "stack": "medallion",
+      "sha256": "7eca40c5299a0653fe6f2d4d87adc31ca541a1ee2ad4cc3b81e12f53676832c8"
+    },
+    {
+      "id": "vector.common.symbol-cold",
+      "path": "shared/vector/common/symbol-cold.svg",
+      "format": "svg",
+      "role": "symbol",
+      "width": 256,
+      "height": 256,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy",
+        "opportunity",
+        "challenge",
+        "weather",
+        "surge"
+      ],
+      "source": "new reusable vector reconstruction inspired by decorative sheets",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "stack": "medallion",
+      "sha256": "a8cd9c9f455eb94fe44352c543cce6626c69038c8a18d2ffeabe6f41cf05f7fb"
+    },
+    {
+      "id": "vector.common.symbol-heat",
+      "path": "shared/vector/common/symbol-heat.svg",
+      "format": "svg",
+      "role": "symbol",
+      "width": 256,
+      "height": 256,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy",
+        "opportunity",
+        "challenge",
+        "weather",
+        "surge"
+      ],
+      "source": "new reusable vector reconstruction inspired by decorative sheets",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "stack": "medallion",
+      "sha256": "ac69c8f532313a32d1b2dd7b24d5ffd8a4b50ef8b9078620aac3947c3f39b3ab"
+    },
+    {
+      "id": "vector.common.symbol-moisture",
+      "path": "shared/vector/common/symbol-moisture.svg",
+      "format": "svg",
+      "role": "symbol",
+      "width": 256,
+      "height": 256,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy",
+        "opportunity",
+        "challenge",
+        "weather",
+        "surge"
+      ],
+      "source": "new reusable vector reconstruction inspired by decorative sheets",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "stack": "medallion",
+      "sha256": "db446c394935cee51c63a8d62f69fa55bea1a4a36beafce6c47c6d0220715080"
+    },
+    {
+      "id": "vector.common.symbol-air",
+      "path": "shared/vector/common/symbol-air.svg",
+      "format": "svg",
+      "role": "symbol",
+      "width": 256,
+      "height": 256,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy",
+        "opportunity",
+        "challenge",
+        "weather",
+        "surge"
+      ],
+      "source": "new reusable vector reconstruction inspired by decorative sheets",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "stack": "medallion",
+      "sha256": "94bbcf17e279336b0a3ee87c39f852fd63613616cfc5233f5c5a283b698598c1"
+    },
+    {
+      "id": "vector.common.symbol-opportunity",
+      "path": "shared/vector/common/symbol-opportunity.svg",
+      "format": "svg",
+      "role": "symbol",
+      "width": 256,
+      "height": 256,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy",
+        "opportunity",
+        "challenge",
+        "weather",
+        "surge"
+      ],
+      "source": "new reusable vector reconstruction inspired by decorative sheets",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "stack": "medallion",
+      "sha256": "b89a8721e59b23c14cd5e24d91a8c1a48d434df90ed770d889134434c136f675"
+    },
+    {
+      "id": "vector.common.symbol-surge",
+      "path": "shared/vector/common/symbol-surge.svg",
+      "format": "svg",
+      "role": "symbol",
+      "width": 256,
+      "height": 256,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy",
+        "opportunity",
+        "challenge",
+        "weather",
+        "surge"
+      ],
+      "source": "new reusable vector reconstruction inspired by decorative sheets",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "stack": "medallion",
+      "sha256": "f76f6785d826f15ddab8bc302f8d13dbb78cda7906c209c8ee5e28f8035c54ac"
+    },
+    {
+      "id": "vector.common.symbol-house",
+      "path": "shared/vector/common/symbol-house.svg",
+      "format": "svg",
+      "role": "symbol",
+      "width": 256,
+      "height": 256,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy",
+        "opportunity",
+        "challenge",
+        "weather",
+        "surge"
+      ],
+      "source": "new reusable vector reconstruction inspired by decorative sheets",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "stack": "medallion",
+      "sha256": "73227692bb6c8c3479a7b098f7a033061bc768a5bb2998e8b2af0bb94fa10132"
+    },
+    {
+      "id": "vector.common.symbol-leaf",
+      "path": "shared/vector/common/symbol-leaf.svg",
+      "format": "svg",
+      "role": "symbol",
+      "width": 256,
+      "height": 256,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy",
+        "opportunity",
+        "challenge",
+        "weather",
+        "surge"
+      ],
+      "source": "new reusable vector reconstruction inspired by decorative sheets",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "stack": "medallion",
+      "sha256": "2f3a7eec41ccd3ee04b2d4e41ec543048e0f2a77b408b04871f87a5da893c3b2"
+    },
+    {
+      "id": "vector.common.symbol-coins",
+      "path": "shared/vector/common/symbol-coins.svg",
+      "format": "svg",
+      "role": "symbol",
+      "width": 256,
+      "height": 256,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy",
+        "opportunity",
+        "challenge",
+        "weather",
+        "surge"
+      ],
+      "source": "new reusable vector reconstruction inspired by decorative sheets",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "stack": "medallion",
+      "sha256": "6a5c4875222642ceb431fa6509e799694d0550e8563f18378f69efe496ebcdc2"
+    },
+    {
+      "id": "vector.common.corner-step",
+      "path": "shared/vector/common/corner-step.svg",
+      "format": "svg",
+      "role": "corner",
+      "width": 256,
+      "height": 256,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": true,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy",
+        "opportunity",
+        "challenge",
+        "weather",
+        "surge"
+      ],
+      "source": "new reusable vector reconstruction inspired by decorative sheets",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "paletteSlots": {
+        "face": "#12364d"
+      },
+      "sha256": "9a616e798b44fa6e2e11edc87885ad342966bcee5e3b04a5394ded3cee5b6c86"
+    },
+    {
+      "id": "vector.common.corner-bevel",
+      "path": "shared/vector/common/corner-bevel.svg",
+      "format": "svg",
+      "role": "corner",
+      "width": 256,
+      "height": 256,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": true,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy",
+        "opportunity",
+        "challenge",
+        "weather",
+        "surge"
+      ],
+      "source": "new reusable vector reconstruction inspired by decorative sheets",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "paletteSlots": {
+        "face": "#12364d"
+      },
+      "sha256": "fd21073d2de80b03695a2dabe59ca9b53a2be54550522b0faca1bdfb8cbd2359"
+    },
+    {
+      "id": "vector.common.corner-curve",
+      "path": "shared/vector/common/corner-curve.svg",
+      "format": "svg",
+      "role": "corner",
+      "width": 256,
+      "height": 256,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": true,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy",
+        "opportunity",
+        "challenge",
+        "weather",
+        "surge"
+      ],
+      "source": "new reusable vector reconstruction inspired by decorative sheets",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "paletteSlots": {
+        "face": "#12364d"
+      },
+      "sha256": "bb1faa08117838118ced2b12c98a1746e0b1eac37f6f1c009c84d0aa801d8239"
+    },
+    {
+      "id": "vector.common.corner-key",
+      "path": "shared/vector/common/corner-key.svg",
+      "format": "svg",
+      "role": "corner",
+      "width": 256,
+      "height": 256,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": true,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy",
+        "opportunity",
+        "challenge",
+        "weather",
+        "surge"
+      ],
+      "source": "new reusable vector reconstruction inspired by decorative sheets",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "paletteSlots": {
+        "face": "#12364d"
+      },
+      "sha256": "8802f1d78d9b38945a26cfc079849234860e95cd4eb85ac07070573c93cbd932"
+    },
+    {
+      "id": "vector.common.divider-diamond",
+      "path": "shared/vector/common/divider-diamond.svg",
+      "format": "svg",
+      "role": "divider",
+      "width": 640,
+      "height": 64,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fit": "contain",
+      "recolorable": false,
+      "coordinateSpace": "local",
+      "families": [
+        "remedy",
+        "opportunity",
+        "challenge",
+        "weather",
+        "surge"
+      ],
+      "source": "new reusable vector reconstruction inspired by decorative sheets",
+      "transforms": [
+        "translate",
+        "scale",
+        "rotate",
+        "mirrorX",
+        "mirrorY"
+      ],
+      "sha256": "96f5b9797d04b9fd79e4b590d6408fb480c36e8a5df4552fd5d122bbc1cc7ce2"
+    }
+  ],
+  "medallionStack": {
+    "viewport": [
+      256,
+      256
+    ],
+    "order": [
+      "medallion-face",
+      "medallion-rim",
+      "symbol-or-editable-text"
+    ],
+    "faceOptions": [
+      "vector.common.medallion-face-navy",
+      "vector.common.medallion-face-green",
+      "vector.common.medallion-face-red",
+      "vector.common.medallion-face-teal",
+      "vector.common.medallion-face-purple",
+      "vector.common.medallion-face-amber",
+      "vector.common.medallion-face-charcoal"
+    ],
+    "rimOptions": [
+      "vector.common.medallion-rim-single",
+      "vector.common.medallion-rim-double",
+      "vector.common.medallion-rim-heavy"
+    ],
+    "symbolOptions": [
+      "vector.common.symbol-cold",
+      "vector.common.symbol-heat",
+      "vector.common.symbol-moisture",
+      "vector.common.symbol-air",
+      "vector.common.symbol-opportunity",
+      "vector.common.symbol-surge",
+      "vector.common.symbol-house",
+      "vector.common.symbol-leaf",
+      "vector.common.symbol-coins"
+    ],
+    "numberOrLetter": "render editable text centered in same slot; do not use a baked symbol and text together"
+  },
+  "reuse": {
+    "mirrorViaTransform": true,
+    "cacheKey": "sha256 + palette overrides + render size",
+    "rasterAtlasRequired": false,
+    "defaultTemplateOverlaysRemainUnchanged": true
+  }
+}

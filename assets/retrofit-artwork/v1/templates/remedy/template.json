@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "templateId": "remedy-tier1-deco-v1",
+  "family": "remedy",
+  "tier": 1,
+  "version": "1.0.0",
+  "status": "prototype",
+  "designUnits": {
+    "width": 1024,
+    "height": 1536,
+    "aspectRatio": "2:3",
+    "physicalPrintSizeMm": null
+  },
+  "reference": {
+    "master": "reference/approved-master.png",
+    "sourceSheet": "reference/IMG-20261202-WA0018.jpg",
+    "notes": "Approved generated visual master; vector layers reconstructed from it, not extracted original vector artwork."
+  },
+  "palette": {
+    "navy": "#091c2a",
+    "antiqueGold": "#d6a44e",
+    "goldHighlight": "#f4d58c",
+    "goldShadow": "#84602e",
+    "ivory": "#fae9c3",
+    "rulesInk": "#171811",
+    "coolBlue": "#7fa9be"
+  },
+  "illustration": {
+    "defaultAsset": "illustrations/radiator-window.png",
+    "aperture": {
+      "x": 74,
+      "y": 272,
+      "width": 876,
+      "height": 734
+    },
+    "aspectRatio": 1.1934604904632153,
+    "recommendedOutputAspectRatio": "6:5",
+    "minPixels": {
+      "width": 1200,
+      "height": 1000
+    },
+    "fit": "cover",
+    "criticalSubjectSafeMargins": {
+      "top": 0.1,
+      "bottom": 0.13,
+      "left": 0.05,
+      "right": 0.05
+    },
+    "artDirectionRef": "art-direction.md",
+    "generation": {
+      "prePrompt": "Create a single standalone illustration for the Retrofit board game, following the approved visual language of British interwar Art Deco architectural commercial illustration and decorative copperplate/engraved poster art. Match the supplied approved master and standalone illustration as closely as possible in visual language, not necessarily in subject or composition.\n\nUse a deep midnight-navy foundation, antique brass, warm ochre gold, muted ivory highlights, and restrained subject-specific accents (cool slate/steel blue for glass or cold, warm amber for heat). Employ coherent perspective, recognisable architectural or technical details, engraved contours, fine cross-hatching and graduated metallic highlights. Aim for richness and craftsmanship, with a clear dominant subject that reads at small printed card size. Avoid generic icons, flat clip art, simplistic geometric substitutes, modern UI aesthetics, glossy 3D render aesthetics, photorealism, cartoon outlines and gratuitous visual clutter.\n\nTreat the illustration as one layer of an existing card design. Do not generate titles, letters, digits, rules, cost panels, frames, gold border lines, category badges, ornamental fan or sun medallions, logos or watermarks. The renderer adds these independently. Keep any lettering on depicted objects absent unless specifically required by the subject.\n\nCategory: Remedy / Retrofit, Tier 1 master v1. Landscape illustration aperture: approximately 6:5 (1.19:1), NOT the portrait card itself. Target at least 1200 × 1000 pixels; generate at the closest supported aspect ratio, without stretching. Supply a full-bleed rectangular RGB illustration, not a card or cut-out. The foreground fan overlaps the top centre, and a rising-sun medallion overlaps the bottom centre. Keep critical subject features clear of the centre top ~10% and bottom ~13%; keep small expendable margins at all edges for cover cropping. Use cohesive environmental scenery instead of plain white or transparent backgrounds. Emphasise the physical intervention and its effect through material contrast and an illustrative visual metaphor; no invented gameplay claims. Match the density, contrast and legibility of the approved radiator/window illustration.\n\nIllustration subject:\n",
+      "appendFreeformSubject": true,
+      "referenceImages": [
+        "illustrations/radiator-window.png"
+      ]
+    },
+    "defaultAssetId": "illustration.remedy.sample",
+    "actualAssetPixels": {
+      "width": 1402,
+      "height": 1122
+    }
+  },
+  "layers": [
+    {
+      "id": "background",
+      "kind": "svg",
+      "src": "layers/background.svg",
+      "assetId": "template.remedy.background",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 1536
+      }
+    },
+    {
+      "id": "illustration",
+      "kind": "artwork",
+      "placement": "illustration.aperture"
+    },
+    {
+      "id": "illustration-frame",
+      "kind": "svg",
+      "src": "layers/illustration-frame.svg",
+      "assetId": "template.remedy.illustration-frame",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 1536
+      }
+    },
+    {
+      "id": "outer-frame",
+      "kind": "svg",
+      "src": "layers/outer-frame.svg",
+      "assetId": "template.remedy.outer-frame",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 1536
+      }
+    },
+    {
+      "id": "title-cartouche",
+      "kind": "svg",
+      "src": "layers/title-cartouche.svg",
+      "assetId": "template.remedy.title-cartouche",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 1536
+      }
+    },
+    {
+      "id": "cost-cartouche",
+      "kind": "svg",
+      "src": "layers/cost-cartouche.svg",
+      "assetId": "template.remedy.cost-cartouche",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 1536
+      }
+    },
+    {
+      "id": "rules-plaque",
+      "kind": "svg",
+      "src": "layers/rules-plaque.svg",
+      "assetId": "template.remedy.rules-plaque",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 1536
+      }
+    },
+    {
+      "id": "fan-ornament",
+      "kind": "svg",
+      "src": "layers/fan-ornament.svg",
+      "assetId": "template.remedy.fan-ornament",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 1536
+      }
+    },
+    {
+      "id": "sun-medallion",
+      "kind": "svg",
+      "src": "layers/sun-medallion.svg",
+      "assetId": "template.remedy.sun-medallion",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 1536
+      }
+    },
+    {
+      "id": "text",
+      "kind": "editableText"
+    }
+  ],
+  "textRegions": {
+    "title": {
+      "x": 105,
+      "y": 82,
+      "width": 814,
+      "height": 145,
+      "fontFamily": "Libre Baskerville",
+      "fallback": "Georgia, serif",
+      "fontSize": 57,
+      "weight": 700,
+      "align": "center",
+      "lineHeight": 1.12,
+      "color": "#fae9c3"
+    },
+    "cost": {
+      "x": 105,
+      "y": 1044,
+      "width": 814,
+      "height": 125,
+      "fontFamily": "Libre Baskerville",
+      "fallback": "Georgia, serif",
+      "fontSize": 50,
+      "weight": 700,
+      "align": "center",
+      "lineHeight": 1.15,
+      "color": "#fae9c3"
+    },
+    "effect": {
+      "x": 105,
+      "y": 1227,
+      "width": 814,
+      "height": 226,
+      "fontFamily": "Libre Baskerville",
+      "fallback": "Georgia, serif",
+      "fontSize": 40,
+      "weight": 700,
+      "align": "center",
+      "lineHeight": 1.16,
+      "color": "#171811"
+    }
+  },
+  "sampleCard": {
+    "id": "T1-3",
+    "title": "3. Radiator Heatfoil & Secondary Window Film (×3)",
+    "cost": "Cost: £250 | 1 AP\nSliders: Energy -1, Comfort +1",
+    "effect": "Place on an exterior wall radiator or window.\nEffect: Cuts radiative heat loss; reduces Fuel Price Hike penalties by £100.",
+    "sourceVerification": "Sample text follows approved prototype; verify against original source before production.",
+    "status": "visual-demo-only",
+    "authoritativeGameplay": false
+  },
+  "distributionSchemaVersion": 1,
+  "sharedAssetSlots": []
+}

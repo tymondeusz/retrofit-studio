@@ -1,5 +1,6 @@
 import { BUILTIN_CARDS } from './cardPresets.js';
 import { FONT_REGISTRY, DEFAULT_CARD_STYLES, drawFormattedText } from './typography.js';
+import { initV1ArtworkSystem, getV1Manifest, getV1Registry, renderV1Card } from './v1Templates.js';
 
 const THEMES = {
   gold: { bg: '#0b221a', border: '#d4af37', accent: '#f3dc83', badge: '#b8860b', ray: 'rgba(212, 175, 55, 0.14)' },
@@ -355,6 +356,12 @@ export function initCardStudio() {
     if (idx >= 0 && idx < list.length - 1) openCardInEditor(list[idx + 1]);
   });
 
+  initV1ArtworkSystem(() => {
+    syncOrnamentSlots();
+    render();
+    renderExplorer();
+  });
+
   renderCatalogue();
   renderExplorer();
 
@@ -463,6 +470,59 @@ export function initCardStudio() {
     fieldCost.style.display = tpl === 'remedy' ? 'flex' : 'none';
   }
 
+  let slotReplacements = {};
+  const ornamentFieldEl = document.getElementById('field-ornament-slot');
+  const ornamentSlotEl = document.getElementById('v1-ornament-slot');
+  const ornamentOptEl = document.getElementById('v1-ornament-option');
+
+  function syncOrnamentSlots() {
+    const m = getV1Manifest(templateEl.value);
+    if (!ornamentFieldEl || !m || !m.sharedAssetSlots || m.sharedAssetSlots.length === 0) {
+      if (ornamentFieldEl) ornamentFieldEl.style.display = 'none';
+      return;
+    }
+    ornamentFieldEl.style.display = 'flex';
+    ornamentSlotEl.innerHTML = '';
+    m.sharedAssetSlots.forEach((s) => {
+      const opt = document.createElement('option');
+      opt.value = s.id;
+      opt.textContent = s.label || s.id;
+      ornamentSlotEl.appendChild(opt);
+    });
+    syncOrnamentOptions();
+  }
+
+  function syncOrnamentOptions() {
+    const m = getV1Manifest(templateEl.value);
+    const slot = m?.sharedAssetSlots?.find((s) => s.id === ornamentSlotEl.value);
+    if (!slot) return;
+    const reg = getV1Registry();
+    ornamentOptEl.innerHTML = '<option value="original-layers">Original Template Layer</option>';
+    (slot.options || []).forEach((optId) => {
+      if (optId === 'original-layers') return;
+      const asset = reg?.assets?.find((a) => a.id === optId);
+      const opt = document.createElement('option');
+      opt.value = optId;
+      opt.textContent = asset ? (asset.label || asset.id) : optId;
+      ornamentOptEl.appendChild(opt);
+    });
+    ornamentOptEl.value = slotReplacements[slot.id] || 'original-layers';
+  }
+
+  ornamentSlotEl?.addEventListener('change', syncOrnamentOptions);
+  ornamentOptEl?.addEventListener('change', () => {
+    slotReplacements[ornamentSlotEl.value] = ornamentOptEl.value;
+    render();
+  });
+
+  document.getElementById('btn-copy-preprompt')?.addEventListener('click', () => {
+    const m = getV1Manifest(templateEl.value);
+    const prompt = m?.illustration?.generation?.prePrompt;
+    if (prompt && navigator.clipboard) {
+      navigator.clipboard.writeText(prompt);
+    }
+  });
+
   function getCurrentCardState() {
     return {
       template: templateEl.value,
@@ -472,6 +532,7 @@ export function initCardStudio() {
       cost: costEl.value,
       effect: effectEl.value,
       artDataUrl,
+      slotReplacements: { ...slotReplacements },
       styles: JSON.parse(JSON.stringify(cardStyles)),
     };
   }
@@ -491,6 +552,9 @@ export function initCardStudio() {
   }
 
   function drawSingleCard(targetCtx, card, x, y, w, h, imgObj) {
+    if (renderV1Card(targetCtx, card, x, y, w, h, imgObj, () => { render(); })) {
+      return;
+    }
     const t = THEMES[card.theme] || THEMES.gold;
     targetCtx.save();
     targetCtx.translate(x, y);

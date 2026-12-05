@@ -1,0 +1,26 @@
+{
+  "counts": {
+    "templates": 5,
+    "registeredAssets": 165,
+    "sharedRaster": 58,
+    "sharedVector": 48,
+    "templateVector": 54,
+    "sampleIllustrations": 5,
+    "sharedTotal": 106
+  },
+  "validation": [
+    "All registry paths resolve",
+    "All template and variant references resolve",
+    "All SVG assets parsed and rendered during build",
+    "All PNG dimensions validated",
+    "All five illustration pre-prompts use subject suffix",
+    "All shared replacement options resolve"
+  ],
+  "notTested": [
+    "Retrofit Studio browser integration",
+    "Physical printed dimensions",
+    "Visual fidelity of alternative slot selections in the actual editor",
+    "Original gameplay content verification"
+  ],
+  "notes": "Sheet raster assets are native-resolution extracted crops, with fixed palettes. Original generated sheets retained for provenance. Baked numerals/letters and mirror duplicates are not distributed as individual raster assets."
+}

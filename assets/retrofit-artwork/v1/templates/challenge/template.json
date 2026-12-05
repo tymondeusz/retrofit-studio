@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 1,
+  "templateId": "challenge-red-deco-v1",
+  "family": "challenge",
+  "version": "1.0.0",
+  "status": "prototype",
+  "designUnits": {
+    "width": 1440,
+    "height": 1080,
+    "aspectRatio": "4:3",
+    "physicalPrintSizeMm": null
+  },
+  "reference": {
+    "master": "reference/approved-master.png",
+    "sourceSheet": "reference/IMG-20261202-WA0004.jpg",
+    "notes": "Generated visual master; SVG elements reconstructed, standalone illustration regenerated. Source sheet establishes family styling; master gameplay wording is illustrative, not authoritative."
+  },
+  "palette": {
+    "burgundy": "#64141d",
+    "oxblood": "#42090f",
+    "navy": "#061725",
+    "antiqueGold": "#f6c463",
+    "goldHighlight": "#ffe19a",
+    "ivory": "#fbe5b3",
+    "rulesInk": "#281b14"
+  },
+  "illustration": {
+    "defaultAsset": "illustrations/bay-window-draught.png",
+    "aperture": {
+      "x": 60,
+      "y": 181,
+      "width": 1320,
+      "height": 540
+    },
+    "aspectRatio": 2.4444444444444446,
+    "recommendedOutputAspectRatio": "5:2",
+    "targetPixels": {
+      "width": 2000,
+      "height": 800
+    },
+    "actualAssetPixels": {
+      "width": 1983,
+      "height": 793
+    },
+    "fit": "cover",
+    "criticalSubjectSafeMargins": {
+      "top": 0.06,
+      "bottom": 0.05,
+      "left": 0.05,
+      "right": 0.05
+    },
+    "occlusion": {
+      "description": "Upper-left medallion overlaps aperture; keep important details away from that corner.",
+      "circle": {
+        "cx": 151,
+        "cy": 124,
+        "radius": 104
+      }
+    },
+    "artDirectionRef": "art-direction.md",
+    "generation": {
+      "prePrompt": "Create a single standalone illustration for the Retrofit board game, in its established Red Challenge visual style.\n\nArt direction: sophisticated British interwar Art Deco commercial illustration, vintage architectural poster art and decorative copperplate engraving. Use accurate, recognisable architectural or environmental details, coherent perspective, fine engraved contours, rich cross-hatching, layered shadows and warm metallic highlights. Use directional lighting and strong contrast to convey the problem or tension; keep a clear focal subject readable at small printed sizes.\n\nPalette: deep burgundy, oxblood, midnight navy, antique brass, muted gold and warm ivory, with restrained hazard-specific accents such as icy blue, damp teal, hot amber or smoky purple. Use an integrated environment rather than a white or transparent background. Avoid forcing every scene to use the same subject, colour balance or lighting.\n\nFormat: wide landscape, approximately 5:2 (actual template aperture about 2.44:1). Aim for 2000 × 800 pixels or higher, or the closest supported ratio. Full-bleed rectangular RGB artwork. Leave modest crop-safe margins, especially at the upper-left where the template's medallion overlaps. Do not stretch the image.\n\nGenerate only the illustration. No decorative card frame, border, title cartouche, text, numbers, category badges, gameplay information, logos or watermarks. Avoid simplistic vector icons, generic clip art, cartoon styling, glossy 3D rendering and excessive photorealism.\n\nIllustration subject:\n",
+      "appendFreeformSubject": true,
+      "referenceImages": [
+        "illustrations/bay-window-draught.png"
+      ]
+    },
+    "defaultAssetId": "illustration.challenge.sample"
+  },
+  "layers": [
+    {
+      "id": "background",
+      "kind": "svg",
+      "src": "layers/background.svg",
+      "assetId": "template.challenge.background",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "illustration",
+      "kind": "artwork",
+      "placement": "illustration.aperture"
+    },
+    {
+      "id": "illustration-frame",
+      "kind": "svg",
+      "src": "layers/illustration-frame.svg",
+      "assetId": "template.challenge.illustration-frame",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "outer-frame",
+      "kind": "svg",
+      "src": "layers/outer-frame.svg",
+      "assetId": "template.challenge.outer-frame",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "title-cartouche",
+      "kind": "svg",
+      "src": "layers/title-cartouche.svg",
+      "assetId": "template.challenge.title-cartouche",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "rules-plaque",
+      "kind": "svg",
+      "src": "layers/rules-plaque.svg",
+      "assetId": "template.challenge.rules-plaque",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "medallion-ring",
+      "kind": "svg",
+      "src": "layers/medallion-ring.svg",
+      "assetId": "template.challenge.medallion-ring",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "medallion-snowflake",
+      "kind": "svg",
+      "src": "layers/medallion-snowflake.svg",
+      "assetId": "template.challenge.medallion-snowflake",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "bottom-sunburst",
+      "kind": "svg",
+      "src": "layers/bottom-sunburst.svg",
+      "assetId": "template.challenge.bottom-sunburst",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "rules-heading-ornament",
+      "kind": "svg",
+      "src": "layers/rules-heading-ornament.svg",
+      "optional": true,
+      "enabledWhen": "rulesLayout == choices",
+      "assetId": "template.challenge.rules-heading-ornament",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "choice-disc-a",
+      "kind": "svg",
+      "src": "layers/choice-disc-a.svg",
+      "optional": true,
+      "enabledWhen": "rulesLayout == choices",
+      "assetId": "template.challenge.choice-disc-a",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "choice-disc-b",
+      "kind": "svg",
+      "src": "layers/choice-disc-b.svg",
+      "optional": true,
+      "enabledWhen": "rulesLayout == choices",
+      "assetId": "template.challenge.choice-disc-b",
+      "coordinateSpace": "template",
+      "placementRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1080
+      }
+    },
+    {
+      "id": "text",
+      "kind": "editableText"
+    }
+  ],
+  "textRegions": {
+    "title": {
+      "x": 270,
+      "y": 65,
+      "width": 1065,
+      "height": 99,
+      "fontFamily": "Libre Baskerville",
+      "fallback": "Georgia, serif",
+      "fontSize": 61,
+      "weight": 700,
+      "align": "center",
+      "lineHeight": 1.13,
+      "color": "#fff0c6"
+    },
+    "effectHeading": {
+      "x": 470,
+      "y": 753,
+      "width": 500,
+      "height": 49,
+      "fontFamily": "Libre Baskerville",
+      "fallback": "Georgia, serif",
+      "fontSize": 50,
+      "weight": 700,
+      "align": "center",
+      "lineHeight": 1.13,
+      "color": "#510e15"
+    },
+    "choiceLabelA": {
+      "x": 179,
+      "y": 800,
+      "width": 76,
+      "height": 71,
+      "fontFamily": "Libre Baskerville",
+      "fallback": "Georgia, serif",
+      "fontSize": 53,
+      "weight": 700,
+      "align": "center",
+      "lineHeight": 1.13,
+      "color": "#fff0c6"
+    },
+    "choiceLabelB": {
+      "x": 179,
+      "y": 884,
+      "width": 76,
+      "height": 71,
+      "fontFamily": "Libre Baskerville",
+      "fallback": "Georgia, serif",
+      "fontSize": 53,
+      "weight": 700,
+      "align": "center",
+      "lineHeight": 1.13,
+      "color": "#fff0c6"
+    },
+    "choiceA": {
+      "x": 290,
+      "y": 805,
+      "width": 1020,
+      "height": 72,
+      "fontFamily": "Libre Baskerville",
+      "fallback": "Georgia, serif",
+      "fontSize": 44,
+      "weight": 700,
+      "align": "left",
+      "lineHeight": 1.13,
+      "color": "#281b14"
+    },
+    "choiceB": {
+      "x": 290,
+      "y": 884,
+      "width": 1020,
+      "height": 99,
+      "fontFamily": "Libre Baskerville",
+      "fallback": "Georgia, serif",
+      "fontSize": 44,
+      "weight": 700,
+      "align": "left",
+      "lineHeight": 1.13,
+      "color": "#281b14"
+    },
+    "effect": {
+      "x": 155,
+      "y": 755,
+      "width": 1130,
+      "height": 208,
+      "fontFamily": "Libre Baskerville",
+      "fallback": "Georgia, serif",
+      "fontSize": 42,
+      "weight": 700,
+      "align": "center",
+      "lineHeight": 1.13,
+      "color": "#281b14"
+    }
+  },
+  "rulesLayouts": {
+    "default": "plain",
+    "plain": {
+      "textRegions": [
+        "effect"
+      ],
+      "optionalLayers": []
+    },
+    "choices": {
+      "textRegions": [
+        "effectHeading",
+        "choiceLabelA",
+        "choiceLabelB",
+        "choiceA",
+        "choiceB"
+      ],
+      "optionalLayers": [
+        "rules-heading-ornament",
+        "choice-disc-a",
+        "choice-disc-b"
+      ]
+    }
+  },
+  "sampleCard": {
+    "id": "visual-demo-challenge-01",
+    "title": "BAY WINDOW DRAUGHT & CURTAINS",
+    "rulesLayout": "choices",
+    "effectHeading": "CHOOSE A OR B:",
+    "choiceLabelA": "A",
+    "choiceLabelB": "B",
+    "choiceA": "Fit heavy curtains: pay £150, gain +1 Comfort.",
+    "choiceB": "Do nothing: lose 1 Comfort and increase Fuel Price by £100.",
+    "sourceVerification": "Illustrative wording transcribed from generated visual master only; not verified against original game data. Do not overwrite imported gameplay or register this demo as an original game card.",
+    "status": "visual-demo-only",
+    "authoritativeGameplay": false
+  },
+  "distributionSchemaVersion": 1,
+  "sharedAssetSlots": [
+    {
+      "id": "hazardBadge",
+      "replacesLayerIds": [
+        "medallion-ring",
+        "medallion-snowflake"
+      ],
+      "placementRect": {
+        "x": 47,
+        "y": 20,
+        "width": 208,
+        "height": 208
+      },
+      "fit": "contain",
+      "default": "original-layers",
+      "options": [
+        "raster.challenge.medallion-cold",
+        "raster.challenge.medallion-wind",
+        "raster.challenge.medallion-moisture",
+        "raster.challenge.medallion-heat",
+        "raster.challenge.medallion-cracked-wall"
+      ],
+      "allowCustomStack": true,
+      "insertAtLayerId": "medallion-snowflake",
+      "notes": "Replacement suppresses all listed layers; insert at the last replaced layer. Custom stack uses common 256×256 face/rim/symbol assets."
+    }
+  ]
+}
