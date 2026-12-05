@@ -42,16 +42,12 @@ function drawSunburst(ctx, cx, cy, radius, rays, color) {
 }
 
 function drawArtDecoFrame(ctx, w, h, borderCol) {
-  // Outer thick border
   ctx.strokeStyle = borderCol;
   ctx.lineWidth = 4;
   ctx.strokeRect(6, 6, w - 12, h - 12);
-
-  // Inner thin border
   ctx.lineWidth = 1.25;
   ctx.strokeRect(13, 13, w - 26, h - 26);
 
-  // Stepped Art Deco corner brackets + diamonds
   const corners = [
     [13, 13, 1, 1],
     [w - 13, 13, -1, 1],
@@ -69,7 +65,6 @@ function drawArtDecoFrame(ctx, w, h, borderCol) {
     ctx.lineTo(cx + dx * 18, cy);
     ctx.stroke();
 
-    // Corner diamond
     ctx.beginPath();
     ctx.moveTo(cx, cy - 5);
     ctx.lineTo(cx + 5, cy);
@@ -90,7 +85,6 @@ function drawFacetedGem(ctx, cx, cy, r, fillCol, strokeCol) {
   ctx.fill();
   ctx.stroke();
 
-  // Inner diamond facets
   ctx.strokeStyle = 'rgba(255,255,255,0.55)';
   ctx.lineWidth = 1;
   ctx.beginPath();
@@ -107,6 +101,30 @@ function drawFacetedGem(ctx, cx, cy, r, fillCol, strokeCol) {
   ctx.lineTo(cx, cy + r * 0.65);
   ctx.stroke();
   ctx.restore();
+}
+
+function parseCSVLine(line) {
+  const result = [];
+  let cur = '';
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        cur += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === ',' && !inQuotes) {
+      result.push(cur);
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  result.push(cur);
+  return result;
 }
 
 export function initCardStudio() {
@@ -127,60 +145,31 @@ export function initCardStudio() {
 
   let artImg = null;
   let artDataUrl = null;
+  let artLoadToken = 0;
   let sheetCards = [];
+  let sheetPage = 0;
 
-  function loadBuiltinArt() {
-    if (!builtinArtEl || !builtinArtEl.value) return;
+  function loadArtFromSrc(src) {
+    const token = ++artLoadToken;
+    if (!src) {
+      artImg = null;
+      artDataUrl = null;
+      render();
+      return;
+    }
     const img = new Image();
     img.onload = () => {
+      if (token !== artLoadToken) return;
       artImg = img;
-      artDataUrl = builtinArtEl.value;
-      document.getElementById('input-card-load-csv')?.addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const lines = reader.result.split(/\r?\n/);
-      const imported = [];
-      lines.forEach((line) => {
-        const m = line.match(/^"([^"]+)","([^"]+)","([^"]+)","([^"]+)","([^"]*)","([^"]*)","([^"]*)","([^"]*)"/);
-        if (!m || m[1] === 'Card_ID') return;
-        const [, id, , title, colour, nuance, esc, , reward] = m;
-        const colLow = colour.toLowerCase();
-        const theme = colLow.includes('teal') ? 'teal'
-          : colLow.includes('orange') ? 'orange'
-          : colLow.includes('purple') ? 'purple'
-          : colLow.includes('blue') ? 'blue'
-          : 'gold';
-        imported.push({
-          template: 'opportunity',
-          theme,
-          number: id,
-          title,
-          cost: '',
-          effect: `${nuance ? nuance + ' | ' : ''}${esc}\nReward: ${reward}`,
-          artDataUrl: null,
-        });
-      });
-      if (imported.length > 0) {
-        sheetCards = imported;
-        renderSheetList();
-        sheetToggle.checked = true;
-        render();
-      } else {
-        alert('No valid card rows found in CSV.');
-      }
+      artDataUrl = src;
+      render();
     };
-    reader.readAsText(file);
-  });
-
-  loadBuiltinArt();
-  render();
+    img.onerror = () => {
+      if (token !== artLoadToken) return;
+      artImg = null;
+      render();
     };
-    img.src = builtinArtEl.value;
-  }
-  if (builtinArtEl) {
-    builtinArtEl.addEventListener('change', loadBuiltinArt);
+    img.src = src;
   }
 
   function syncFieldVisibility() {
@@ -217,22 +206,15 @@ export function initCardStudio() {
 
   function drawSingleCard(targetCtx, card, x, y, w, h, imgObj) {
     const t = THEMES[card.theme] || THEMES.gold;
-
     targetCtx.save();
     targetCtx.translate(x, y);
 
-    // Card background
     targetCtx.fillStyle = t.bg;
     targetCtx.fillRect(0, 0, w, h);
-
-    // Subtle Art Deco sunburst behind card header/art
     drawSunburst(targetCtx, w / 2, h * 0.36, w * 0.55, 24, t.ray);
-
-    // Art Deco frame
     drawArtDecoFrame(targetCtx, w, h, t.border);
 
     if (card.template === 'remedy') {
-      // Portrait Remedy Card (WA0002 style)
       targetCtx.fillStyle = t.accent;
       targetCtx.font = '700 17px Cinzel, Georgia, serif';
       targetCtx.textAlign = 'center';
@@ -252,7 +234,6 @@ export function initCardStudio() {
       targetCtx.lineWidth = 2;
       targetCtx.strokeRect(artX, artY, artW, artH);
 
-      // Cost box
       const costY = artY + artH + 10;
       targetCtx.fillStyle = '#f5f0e1';
       targetCtx.fillRect(24, costY, w - 48, 46);
@@ -263,7 +244,6 @@ export function initCardStudio() {
       targetCtx.font = '700 12px Inter, sans-serif';
       wrapText(targetCtx, card.cost, w / 2, costY + 18, w - 60, 16);
 
-      // Effect box
       const effY = costY + 54;
       targetCtx.fillStyle = '#f5f0e1';
       targetCtx.fillRect(24, effY, w - 48, h - effY - 24);
@@ -272,9 +252,7 @@ export function initCardStudio() {
       targetCtx.font = '500 12px Inter, sans-serif';
       wrapText(targetCtx, card.effect, w / 2, effY + 20, w - 60, 16);
     } else {
-      // Landscape Opportunity (WA0000) or Weather (WA0001)
       if (card.template === 'weather') {
-        // Top-center wing lines + number badge
         targetCtx.strokeStyle = t.border;
         targetCtx.lineWidth = 1.5;
         targetCtx.beginPath();
@@ -294,17 +272,14 @@ export function initCardStudio() {
         targetCtx.textAlign = 'center';
         targetCtx.fillText(card.number || '16', w / 2, 29);
       } else {
-        // Faceted gem medallion top-left
         drawFacetedGem(targetCtx, 38, 36, 17, t.badge, t.border);
       }
 
-      // Title
       targetCtx.fillStyle = t.accent;
       targetCtx.font = '700 18px Cinzel, Georgia, serif';
       targetCtx.textAlign = 'center';
       targetCtx.fillText(card.title.toUpperCase(), w / 2, card.template === 'weather' ? 56 : 42, w - 96);
 
-      // Artwork slot
       const artX = 24, artY = 66, artW = w - 48, artH = h - 170;
       targetCtx.fillStyle = '#091520';
       targetCtx.fillRect(artX, artY, artW, artH);
@@ -319,7 +294,6 @@ export function initCardStudio() {
       targetCtx.lineWidth = 2;
       targetCtx.strokeRect(artX, artY, artW, artH);
 
-      // Cream Effect Box
       const effY = artY + artH + 10;
       const effH = h - effY - 22;
       targetCtx.fillStyle = '#f5f0e1';
@@ -340,23 +314,31 @@ export function initCardStudio() {
   function render() {
     syncFieldVisibility();
     if (sheetToggle.checked) {
+      const list = sheetCards.length > 0 ? sheetCards : [getCurrentCardState()];
+      const perPage = 6;
+      const totalPages = Math.max(1, Math.ceil(list.length / perPage));
+      sheetPage = Math.min(sheetPage, totalPages - 1);
+      const pageCards = list.slice(sheetPage * perPage, (sheetPage + 1) * perPage);
+
       canvas.width = 1800;
-      canvas.height = 900;
+      canvas.height = 1240;
       ctx.fillStyle = '#f5f0e1';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       const cols = 3, rows = 2;
-      const cw = 560, ch = 400;
+      const slotW = 560, slotH = 580;
       const gapX = 30, gapY = 30;
-      const startX = (canvas.width - (cols * cw + (cols - 1) * gapX)) / 2;
-      const startY = (canvas.height - (rows * ch + (rows - 1) * gapY)) / 2;
+      const startX = (canvas.width - (cols * slotW + (cols - 1) * gapX)) / 2;
+      const startY = (canvas.height - (rows * slotH + (rows - 1) * gapY)) / 2;
 
-      const list = sheetCards.length > 0 ? sheetCards : [getCurrentCardState()];
-      list.slice(0, 6).forEach((c, idx) => {
+      pageCards.forEach((c, idx) => {
         const col = idx % cols;
         const row = Math.floor(idx / cols);
-        const x = startX + col * (cw + gapX);
-        const y = startY + row * (ch + gapY);
+        const isPortrait = c.template === 'remedy';
+        const cw = isPortrait ? 400 : 560;
+        const ch = isPortrait ? 580 : 400;
+        const x = startX + col * (slotW + gapX) + (slotW - cw) / 2;
+        const y = startY + row * (slotH + gapY) + (slotH - ch) / 2;
         drawSingleCard(ctx, c, x, y, cw, ch, c._img || null);
       });
     } else {
@@ -376,157 +358,33 @@ export function initCardStudio() {
       div.querySelector('button').addEventListener('click', () => {
         sheetCards.splice(idx, 1);
         renderSheetList();
-        document.getElementById('input-card-load-csv')?.addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const lines = reader.result.split(/\r?\n/);
-      const imported = [];
-      lines.forEach((line) => {
-        const m = line.match(/^"([^"]+)","([^"]+)","([^"]+)","([^"]+)","([^"]*)","([^"]*)","([^"]*)","([^"]*)"/);
-        if (!m || m[1] === 'Card_ID') return;
-        const [, id, , title, colour, nuance, esc, , reward] = m;
-        const colLow = colour.toLowerCase();
-        const theme = colLow.includes('teal') ? 'teal'
-          : colLow.includes('orange') ? 'orange'
-          : colLow.includes('purple') ? 'purple'
-          : colLow.includes('blue') ? 'blue'
-          : 'gold';
-        imported.push({
-          template: 'opportunity',
-          theme,
-          number: id,
-          title,
-          cost: '',
-          effect: `${nuance ? nuance + ' | ' : ''}${esc}\nReward: ${reward}`,
-          artDataUrl: null,
-        });
-      });
-      if (imported.length > 0) {
-        sheetCards = imported;
-        renderSheetList();
-        sheetToggle.checked = true;
         render();
-      } else {
-        alert('No valid card rows found in CSV.');
-      }
-    };
-    reader.readAsText(file);
-  });
-
-  loadBuiltinArt();
-  render();
       });
       sheetListEl.appendChild(div);
     });
   }
 
+  // Register every UI listener exactly once
   [templateEl, themeEl, numberEl, titleEl, costEl, effectEl, sheetToggle].forEach((el) => {
     el.addEventListener('input', render);
     el.addEventListener('change', render);
   });
 
+  if (builtinArtEl) {
+    builtinArtEl.addEventListener('change', () => loadArtFromSrc(builtinArtEl.value));
+  }
+
   document.getElementById('input-card-art').addEventListener('change', (e) => {
     const file = e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = () => {
-      artDataUrl = reader.result;
-      const img = new Image();
-      img.onload = () => {
-        artImg = img;
-        document.getElementById('input-card-load-csv')?.addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const lines = reader.result.split(/\r?\n/);
-      const imported = [];
-      lines.forEach((line) => {
-        const m = line.match(/^"([^"]+)","([^"]+)","([^"]+)","([^"]+)","([^"]*)","([^"]*)","([^"]*)","([^"]*)"/);
-        if (!m || m[1] === 'Card_ID') return;
-        const [, id, , title, colour, nuance, esc, , reward] = m;
-        const colLow = colour.toLowerCase();
-        const theme = colLow.includes('teal') ? 'teal'
-          : colLow.includes('orange') ? 'orange'
-          : colLow.includes('purple') ? 'purple'
-          : colLow.includes('blue') ? 'blue'
-          : 'gold';
-        imported.push({
-          template: 'opportunity',
-          theme,
-          number: id,
-          title,
-          cost: '',
-          effect: `${nuance ? nuance + ' | ' : ''}${esc}\nReward: ${reward}`,
-          artDataUrl: null,
-        });
-      });
-      if (imported.length > 0) {
-        sheetCards = imported;
-        renderSheetList();
-        sheetToggle.checked = true;
-        render();
-      } else {
-        alert('No valid card rows found in CSV.');
-      }
-    };
-    reader.readAsText(file);
-  });
-
-  loadBuiltinArt();
-  render();
-      };
-      img.src = artDataUrl;
-    };
+    reader.onload = () => loadArtFromSrc(reader.result);
     reader.readAsDataURL(file);
   });
 
   document.getElementById('btn-clear-art').addEventListener('click', () => {
-    artImg = null;
-    artDataUrl = null;
-    document.getElementById('input-card-load-csv')?.addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const lines = reader.result.split(/\r?\n/);
-      const imported = [];
-      lines.forEach((line) => {
-        const m = line.match(/^"([^"]+)","([^"]+)","([^"]+)","([^"]+)","([^"]*)","([^"]*)","([^"]*)","([^"]*)"/);
-        if (!m || m[1] === 'Card_ID') return;
-        const [, id, , title, colour, nuance, esc, , reward] = m;
-        const colLow = colour.toLowerCase();
-        const theme = colLow.includes('teal') ? 'teal'
-          : colLow.includes('orange') ? 'orange'
-          : colLow.includes('purple') ? 'purple'
-          : colLow.includes('blue') ? 'blue'
-          : 'gold';
-        imported.push({
-          template: 'opportunity',
-          theme,
-          number: id,
-          title,
-          cost: '',
-          effect: `${nuance ? nuance + ' | ' : ''}${esc}\nReward: ${reward}`,
-          artDataUrl: null,
-        });
-      });
-      if (imported.length > 0) {
-        sheetCards = imported;
-        renderSheetList();
-        sheetToggle.checked = true;
-        render();
-      } else {
-        alert('No valid card rows found in CSV.');
-      }
-    };
-    reader.readAsText(file);
-  });
-
-  loadBuiltinArt();
-  render();
+    if (builtinArtEl) builtinArtEl.value = '';
+    loadArtFromSrc(null);
   });
 
   document.getElementById('btn-add-to-sheet').addEventListener('click', () => {
@@ -539,6 +397,7 @@ export function initCardStudio() {
 
   document.getElementById('btn-clear-sheet').addEventListener('click', () => {
     sheetCards = [];
+    sheetPage = 0;
     renderSheetList();
     if (sheetToggle.checked) render();
   });
@@ -569,48 +428,9 @@ export function initCardStudio() {
             }
             return c;
           });
+          sheetPage = 0;
           renderSheetList();
-          document.getElementById('input-card-load-csv')?.addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const lines = reader.result.split(/\r?\n/);
-      const imported = [];
-      lines.forEach((line) => {
-        const m = line.match(/^"([^"]+)","([^"]+)","([^"]+)","([^"]+)","([^"]*)","([^"]*)","([^"]*)","([^"]*)"/);
-        if (!m || m[1] === 'Card_ID') return;
-        const [, id, , title, colour, nuance, esc, , reward] = m;
-        const colLow = colour.toLowerCase();
-        const theme = colLow.includes('teal') ? 'teal'
-          : colLow.includes('orange') ? 'orange'
-          : colLow.includes('purple') ? 'purple'
-          : colLow.includes('blue') ? 'blue'
-          : 'gold';
-        imported.push({
-          template: 'opportunity',
-          theme,
-          number: id,
-          title,
-          cost: '',
-          effect: `${nuance ? nuance + ' | ' : ''}${esc}\nReward: ${reward}`,
-          artDataUrl: null,
-        });
-      });
-      if (imported.length > 0) {
-        sheetCards = imported;
-        renderSheetList();
-        sheetToggle.checked = true;
-        render();
-      } else {
-        alert('No valid card rows found in CSV.');
-      }
-    };
-    reader.readAsText(file);
-  });
-
-  loadBuiltinArt();
-  render();
+          render();
         }
       } catch {
         alert('Invalid deck JSON file.');
@@ -627,9 +447,10 @@ export function initCardStudio() {
       const lines = reader.result.split(/\r?\n/);
       const imported = [];
       lines.forEach((line) => {
-        const m = line.match(/^"([^"]+)","([^"]+)","([^"]+)","([^"]+)","([^"]*)","([^"]*)","([^"]*)","([^"]*)"/);
-        if (!m || m[1] === 'Card_ID') return;
-        const [, id, , title, colour, nuance, esc, , reward] = m;
+        if (!line.trim().startsWith('"')) return;
+        const cols = parseCSVLine(line);
+        if (cols.length < 8 || cols[0] === 'Card_ID') return;
+        const [id, , title, colour, nuance, esc, , reward] = cols;
         const colLow = colour.toLowerCase();
         const theme = colLow.includes('teal') ? 'teal'
           : colLow.includes('orange') ? 'orange'
@@ -648,6 +469,7 @@ export function initCardStudio() {
       });
       if (imported.length > 0) {
         sheetCards = imported;
+        sheetPage = 0;
         renderSheetList();
         sheetToggle.checked = true;
         render();
@@ -658,15 +480,20 @@ export function initCardStudio() {
     reader.readAsText(file);
   });
 
-  loadBuiltinArt();
-  render();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      loadArtFromSrc(builtinArtEl ? builtinArtEl.value : null);
+    });
+  } else {
+    loadArtFromSrc(builtinArtEl ? builtinArtEl.value : null);
+  }
 
   return {
     exportPNG: () => {
       const a = document.createElement('a');
       a.href = canvas.toDataURL('image/png');
       a.download = sheetToggle.checked
-        ? 'retrofit-print-sheet.png'
+        ? `retrofit-print-sheet-p${sheetPage + 1}.png`
         : `${titleEl.value.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'retrofit-card'}.png`;
       a.click();
     },

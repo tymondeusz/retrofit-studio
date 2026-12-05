@@ -25,15 +25,6 @@ export const BLOCK_PALETTE = {
     { id: 'bay_window', name: 'Bay Window', color: '#4292c6' },
   ],
   fixtures: [
-    { id: 'stairs', name: 'Stairs', color: '#b59a6a' },
-    { id: 'boiler', name: 'Gas Boiler', color: '#4a6b82' },
-    { id: 'stove', name: 'Cooking Stove', color: '#525252' },
-    { id: 'sink', name: 'Kitchen Sink', color: '#718096' },
-    { id: 'sofa', name: 'Sofa / Lounge', color: '#7a4949' },
-    { id: 'armchair', name: 'Armchair', color: '#8c5a5a' },
-    { id: 'fireplace', name: 'Fireplace', color: '#5a3825' },
-    { id: 'table', name: 'Dining Table', color: '#8f6b47' },
-    { id: 'porch_steps', name: 'Porch Steps', color: '#a0aec0' },
     { id: 'start', name: 'Start Pawn', color: '#d4af37' },
   ],
   hazards: [
@@ -228,11 +219,48 @@ export function initMapBuilder() {
     return { r: parseInt(m[1], 10) - 1, c: parseInt(m[2], 10) - 1 };
   }
 
+  function migrateLegacyFixturesToSceneObjects(targetGrid, existingObjects) {
+    const objs = Array.isArray(existingObjects) ? existingObjects.map((o) => ({ ...o })) : [];
+    const legacyMap = {
+      sofa: 'sofa',
+      armchair: 'armchair',
+      table: 'dining_set',
+      fireplace: 'fireplace',
+      boiler: 'boiler',
+      stove: 'stove',
+      sink: 'kitchen_counter',
+      stairs: 'stairs',
+    };
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const cell = targetGrid[r]?.[c];
+        if (!cell || !cell.fixture || cell.fixture === 'start') continue;
+        const assetId = legacyMap[cell.fixture];
+        if (assetId) {
+          const asset = SCENE_ASSETS.find((a) => a.id === assetId);
+          if (asset) {
+            objs.push({
+              id: `migrated-${r}-${c}-${cell.fixture}`,
+              assetId: asset.id,
+              x: c + 0.5,
+              y: r + 0.5,
+              w: asset.w,
+              h: asset.h,
+              rotation: cell.rotation || 0,
+            });
+          }
+        }
+        cell.fixture = null;
+      }
+    }
+    return objs;
+  }
+
   function loadPreset(presetId) {
     const preset = FLOORPLAN_PRESETS.find((p) => p.id === presetId);
     if (!preset) return;
     grid = createEmptyGrid();
-    sceneObjects = preset.sceneObjects ? preset.sceneObjects.map((o) => ({ ...o })) : [];
+    const rawObjects = preset.layout?.sceneObjects || preset.sceneObjects || [];
     selectedObjId = null;
     titleInput.value = preset.name;
     // Default exterior columns
@@ -278,7 +306,8 @@ export function initMapBuilder() {
     applyHazard(preset.purple, 'haz_purple');
     const startPos = parseCoord(preset.start);
     if (startPos) grid[startPos.r][startPos.c].fixture = 'start';
-    draw();
+    sceneObjects = migrateLegacyFixturesToSceneObjects(grid, rawObjects);
+    draw(false);
   }
 
   presetSelect.addEventListener('change', () => loadPreset(presetSelect.value));
@@ -315,10 +344,10 @@ export function initMapBuilder() {
         const data = JSON.parse(reader.result);
         if (data.grid && Array.isArray(data.grid)) {
           grid = data.grid;
-          sceneObjects = Array.isArray(data.sceneObjects) ? data.sceneObjects : [];
+          sceneObjects = migrateLegacyFixturesToSceneObjects(grid, data.sceneObjects);
           selectedObjId = null;
           if (data.title) titleInput.value = data.title;
-          draw();
+          draw(false);
         }
       } catch {
         alert('Invalid map JSON file.');
@@ -418,10 +447,25 @@ export function initMapBuilder() {
     return Math.round(val / step) * step;
   }
 
+  function resolvePlacement(asset, tx, ty, rot, altBypass) {
+    const rawX = snapValue(tx, altBypass);
+    const rawY = snapValue(ty, altBypass);
+    if (!altBypass && asset?.snap === 'wall') {
+      const snapped = applyContextualWallSnap(asset, rawX, rawY);
+      return { x: snapped.x, y: snapped.y, rotation: rot };
+    }
+    return { x: rawX, y: rawY, rotation: rot };
+  }
+
   function hitTestObject(tx, ty) {
     for (let i = sceneObjects.length - 1; i >= 0; i--) {
       const o = sceneObjects[i];
-      if (tx >= o.x - o.w / 2 && tx <= o.x + o.w / 2 && ty >= o.y - o.h / 2 && ty <= o.y + o.h / 2) {
+      const rad = -(o.rotation * Math.PI) / 180;
+      const dx = tx - o.x;
+      const dy = ty - o.y;
+      const lx = dx * Math.cos(rad) - dy * Math.sin(rad);
+      const ly = dx * Math.sin(rad) + dy * Math.cos(rad);
+      if (lx >= -o.w / 2 && lx <= o.w / 2 && ly >= -o.h / 2 && ly <= o.h / 2) {
         return o;
       }
     }
@@ -471,20 +515,19 @@ export function initMapBuilder() {
       return;
     }
     if (activeCat === 'objects') {
-      const sx = snapValue(tx, e.altKey);
-      const sy = snapValue(ty, e.altKey);
+      const resolved = resolvePlacement(activeTool, tx, ty, rotation, e.altKey);
       const newObj = {
-        id: `obj-${Date.now()}`,
+        id: `obj-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
         assetId: activeTool.id,
-        x: sx,
-        y: sy,
+        x: resolved.x,
+        y: resolved.y,
         w: activeTool.w,
         h: activeTool.h,
-        rotation,
+        rotation: resolved.rotation,
       };
       sceneObjects.push(newObj);
       selectedObjId = newObj.id;
-      draw();
+      draw(false);
       return;
     }
     const pos = getCellFromEvent(e);
@@ -511,12 +554,11 @@ const ROW_LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
     if (isDraggingObj && selectedObjId) {
       const obj = sceneObjects.find((o) => o.id === selectedObjId);
       if (obj) {
-        const rawX = snapValue(tx - dragOffset.x, e.altKey);
-        const rawY = snapValue(ty - dragOffset.y, e.altKey);
-        const snapped = e.altKey ? { x: rawX, y: rawY } : applyContextualWallSnap(obj, rawX, rawY);
-        obj.x = snapped.x;
-        obj.y = snapped.y;
-        draw();
+        const asset = SCENE_ASSETS.find((a) => a.id === obj.assetId) || obj;
+        const resolved = resolvePlacement(asset, tx - dragOffset.x, ty - dragOffset.y, obj.rotation, e.altKey);
+        obj.x = resolved.x;
+        obj.y = resolved.y;
+        draw(false);
       }
       return;
     }
@@ -541,9 +583,9 @@ const ROW_LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
     isResizingObj = false;
   });
 
-  toggleHazardEl.addEventListener('change', draw);
-  toggleGridEl.addEventListener('change', draw);
-  titleInput.addEventListener('input', draw);
+  toggleHazardEl.addEventListener('change', () => draw(false));
+  toggleGridEl.addEventListener('change', () => draw(false));
+  titleInput.addEventListener('input', () => draw(false));
 
   function draw(isExport = false) {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -949,11 +991,7 @@ const ROW_LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
     // Pass 10: Editor-only Hover Ghost Preview (excluded from export)
     if (!isExport && activeCat === 'objects' && hoverTilePos) {
-      const rawX = snapValue(hoverTilePos.tx, hoverTilePos.altKey);
-      const rawY = snapValue(hoverTilePos.ty, hoverTilePos.altKey);
-      const pos = (!hoverTilePos.altKey && activeTool.snap === 'wall')
-        ? applyContextualWallSnap(activeTool, rawX, rawY)
-        : { x: rawX, y: rawY };
+      const pos = resolvePlacement(activeTool, hoverTilePos.tx, hoverTilePos.ty, rotation, hoverTilePos.altKey);
       const img = getAssetImage(activeTool.src);
       const cx = PAD_X + pos.x * CELL_W;
       const cy = PAD_Y + pos.y * CELL_H;
