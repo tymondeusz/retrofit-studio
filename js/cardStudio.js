@@ -1,6 +1,6 @@
 import { BUILTIN_CARDS } from './cardPresets.js';
 import { FONT_REGISTRY, DEFAULT_CARD_STYLES, drawFormattedText } from './typography.js';
-import { initV1ArtworkSystem, getV1Manifest, getV1Registry, renderV1Card } from './v1Templates.js';
+import { initV1ArtworkSystem, getV1Manifest, getV1Registry, renderV1Card, normalizeManifestStyle } from './v1Templates.js';
 
 const THEMES = {
   gold: { bg: '#0b221a', border: '#d4af37', accent: '#f3dc83', badge: '#b8860b', ray: 'rgba(212, 175, 55, 0.14)' },
@@ -370,7 +370,7 @@ export function initCardStudio() {
   let artLoadToken = 0;
   let sheetCards = [];
   let sheetPage = 0;
-  let cardStyles = JSON.parse(JSON.stringify(DEFAULT_CARD_STYLES));
+  let cardStyles = {};
 
   const typoTargetEl = document.getElementById('typo-target');
   const typoFontEl = document.getElementById('typo-font');
@@ -393,9 +393,15 @@ export function initCardStudio() {
     });
   }
 
+  function getEffectiveRegionStyle(key) {
+    const m = getV1Manifest(templateEl.value);
+    const base = m?.textRegions?.[key] ? normalizeManifestStyle(m.textRegions[key]) : (DEFAULT_CARD_STYLES[key] || DEFAULT_CARD_STYLES.effect);
+    return { ...base, ...(cardStyles[key] || {}) };
+  }
+
   function syncTypoUI() {
     if (!typoTargetEl) return;
-    const s = cardStyles[typoTargetEl.value] || DEFAULT_CARD_STYLES.effect;
+    const s = getEffectiveRegionStyle(typoTargetEl.value);
     typoFontEl.value = s.font;
     typoSizeEl.value = s.size;
     typoColorEl.value = s.color;
@@ -409,7 +415,7 @@ export function initCardStudio() {
 
   function updateTypoProp(prop, val) {
     const key = typoTargetEl.value;
-    if (!cardStyles[key]) cardStyles[key] = { ...DEFAULT_CARD_STYLES.effect };
+    if (!cardStyles[key]) cardStyles[key] = {};
     cardStyles[key][prop] = val;
     syncTypoUI();
     render();
@@ -434,7 +440,7 @@ export function initCardStudio() {
       updateTypoProp('underline', !cardStyles[typoTargetEl.value]?.underline);
     });
     document.getElementById('typo-reset')?.addEventListener('click', () => {
-      cardStyles = JSON.parse(JSON.stringify(DEFAULT_CARD_STYLES));
+      cardStyles = {};
       syncTypoUI();
       render();
     });
@@ -552,7 +558,11 @@ export function initCardStudio() {
   }
 
   function drawSingleCard(targetCtx, card, x, y, w, h, imgObj) {
-    if (renderV1Card(targetCtx, card, x, y, w, h, imgObj, () => { render(); })) {
+    const v1Res = renderV1Card(targetCtx, card, x, y, w, h, imgObj, () => { render(); });
+    if (v1Res.rendered) {
+      if (typoWarnEl && !sheetToggle.checked) {
+        typoWarnEl.style.display = v1Res.overflow ? 'block' : 'none';
+      }
       return;
     }
     const t = THEMES[card.theme] || THEMES.gold;
@@ -695,8 +705,8 @@ export function initCardStudio() {
       });
     } else {
       const isPortrait = templateEl.value === 'remedy';
-      canvas.width = isPortrait ? 400 : 600;
-      canvas.height = isPortrait ? 580 : 420;
+      canvas.width = isPortrait ? 512 : 720;
+      canvas.height = isPortrait ? 768 : 540;
       drawSingleCard(ctx, getCurrentCardState(), 0, 0, canvas.width, canvas.height, artImg);
     }
   }

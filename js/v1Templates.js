@@ -68,10 +68,26 @@ function drawCover(ctx, img, x, y, w, h) {
   ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
 }
 
+export function normalizeManifestStyle(region) {
+  if (!region) return { ...DEFAULT_CARD_STYLES.effect };
+  return {
+    font: (region.fontFamily || 'Libre Baskerville').split(',')[0].replace(/['"]/g, '').trim(),
+    size: region.fontSize || 32,
+    weight: String(region.weight || '700'),
+    italic: Boolean(region.italic),
+    underline: Boolean(region.underline),
+    color: region.color || '#111827',
+    align: region.align || 'center',
+    vAlign: region.vAlign || 'top',
+    lineHeight: region.lineHeight || 1.2,
+    letterSpacing: region.letterSpacing || 0,
+  };
+}
+
 export function renderV1Card(ctx, card, targetX, targetY, targetW, targetH, customImgObj, onAssetLoaded) {
   const family = card.template || 'opportunity';
   const m = manifests.get(family);
-  if (!m) return false;
+  if (!m) return { rendered: false, overflow: false };
 
   const dw = m.designUnits.width;
   const dh = m.designUnits.height;
@@ -91,8 +107,8 @@ export function renderV1Card(ctx, card, targetX, targetY, targetW, targetH, cust
     }
   });
 
-  const st = card.styles || DEFAULT_CARD_STYLES;
-  const scaleFactor = dw / (family === 'remedy' ? 400 : 600);
+  const userStyles = card.styles || {};
+  let anyOverflow = false;
 
   for (const layer of m.layers || []) {
     if (suppressedIds.has(layer.id)) {
@@ -136,29 +152,31 @@ export function renderV1Card(ctx, card, targetX, targetY, targetW, targetH, cust
       }
       ctx.restore();
     } else if (layer.kind === 'editableText') {
-      const r = layer.placementRect || layer.box;
-      if (!r) continue;
-      let textVal = '';
-      let styleObj = st.effect;
-      if (layer.id.includes('title')) {
-        textVal = (card.title || '').toUpperCase();
-        styleObj = { ...st.title, size: Math.round((st.title?.size || 22) * scaleFactor) };
-      } else if (layer.id.includes('cost') || layer.id.includes('slider')) {
-        textVal = card.cost || '';
-        styleObj = { ...st.cost, size: Math.round((st.cost?.size || 16) * scaleFactor) };
-      } else if (layer.id.includes('number') || layer.id.includes('badge')) {
-        textVal = card.number || '';
-        styleObj = { ...st.number, size: Math.round((st.number?.size || 20) * scaleFactor) };
-      } else {
-        textVal = card.effect || '';
-        styleObj = { ...st.effect, size: Math.round((st.effect?.size || 17) * scaleFactor) };
-      }
-      if (textVal) {
-        drawFormattedText(ctx, textVal, { x: r.x, y: r.y, w: r.width, h: r.height }, styleObj);
-      }
+      const regions = m.textRegions || {};
+      const hasChoices = Boolean(card.choiceA || card.choiceB);
+      Object.entries(regions).forEach(([key, reg]) => {
+        if (family === 'challenge' && !hasChoices && (key.startsWith('choice'))) return;
+        let textVal = '';
+        if (key === 'title') textVal = (card.title || '').toUpperCase();
+        else if (key === 'cost') textVal = card.cost || '';
+        else if (key === 'number') textVal = card.number || '';
+        else if (key === 'effectHeading') textVal = card.effectHeading || (family === 'opportunity' ? 'PLAY FOR 0 AP:' : '');
+        else if (key === 'effect') textVal = card.effect || '';
+        else if (key === 'choiceLabelA') textVal = card.choiceLabelA || 'A';
+        else if (key === 'choiceLabelB') textVal = card.choiceLabelB || 'B';
+        else if (key === 'choiceA') textVal = card.choiceA || '';
+        else if (key === 'choiceB') textVal = card.choiceB || '';
+
+        if (!textVal) return;
+        const baseStyle = normalizeManifestStyle(reg);
+        const override = userStyles[key] || {};
+        const resolvedStyle = { ...baseStyle, ...override };
+        const res = drawFormattedText(ctx, textVal, { x: reg.x, y: reg.y, w: reg.width, h: reg.height }, resolvedStyle);
+        if (res.overflow) anyOverflow = true;
+      });
     }
   }
 
   ctx.restore();
-  return true;
+  return { rendered: true, overflow: anyOverflow };
 }

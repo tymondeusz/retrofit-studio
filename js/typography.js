@@ -1,4 +1,5 @@
 export const FONT_REGISTRY = [
+  { id: 'Libre Baskerville', label: 'Libre Baskerville (Serif)' },
   { id: 'Josefin Sans', label: 'Josefin Sans (Art Deco Display)' },
   { id: 'Barlow Condensed', label: 'Barlow Condensed (Body)' },
   { id: 'Georgia', label: 'Georgia (Serif)' },
