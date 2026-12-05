@@ -7,8 +7,8 @@ export const BUILTIN_CARDS = [
     "number": "1.1",
     "title": "Bay Window Draught & Curtains",
     "cost": "",
-    "effect": "Immediate: Com -1 | Escalation: Spawn 1st-tier Blue at Bay Window; E +1\nReward: Remove 1 Blue token; E -1, Com +1",
-    "artDataUrl": null,
+    "effect": "Immediate: Com -1\nEscalation: Spawn 1st-tier Blue at Bay Window; E +1\nMatch: [Draught-Seal] / [Bay-Shield] / DIY Champ\nReward: Remove 1 Blue token; E -1, Com +1",
+    "artDataUrl": "assets/retrofit-artwork/v1/templates/challenge/illustrations/bay-window-draught.png",
     "sourceTable": "events",
     "sourceData": {
       "Card_ID": "1.1",
@@ -19,7 +19,8 @@ export const BUILTIN_CARDS = [
       "Challenge_Escalation": "Spawn 1st-tier Blue at Bay Window; E +1",
       "Matching_Tags_Role": "[Draught-Seal] / [Bay-Shield] / DIY Champ",
       "Solution_Reward": "Remove 1 Blue token; E -1, Com +1"
-    }
+    },
+    "artProvenance": "exact-match"
   },
   {
     "id": "EVT-1.2",
@@ -29,7 +30,7 @@ export const BUILTIN_CARDS = [
     "number": "1.2",
     "title": "Cold Solid Wall & Lime Lining",
     "cost": "",
-    "effect": "Immediate: E +1 | Escalation: Spawn 1st-tier Blue on Solid Wall; C +1\nReward: Remove 1 Blue token; E -1, C -1",
+    "effect": "Immediate: E +1\nEscalation: Spawn 1st-tier Blue on Solid Wall; C +1\nMatch: [Wall-Core] / [Breathable-Wall] / 2 Players\nReward: Remove 1 Blue token; E -1, C -1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -51,7 +52,7 @@ export const BUILTIN_CARDS = [
     "number": "1.3",
     "title": "Loft Heat Escape & Wool Blanket",
     "cost": "",
-    "effect": "Immediate: C +1 | Escalation: Flip one 1st-tier Blue token; E +1\nReward: E -2, C -1",
+    "effect": "Immediate: C +1\nEscalation: Flip one 1st-tier Blue token; E +1\nMatch: [Loft-Core] / [Smart-Habit] / 2 Players\nReward: E -2, C -1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -73,7 +74,7 @@ export const BUILTIN_CARDS = [
     "number": "1.4",
     "title": "Letterbox Gale & Door Brush",
     "cost": "",
-    "effect": "Immediate: Com -1 | Escalation: Spawn 1st-tier Blue at Front Door; E +1\nReward: Remove 1 Blue token; Com +2",
+    "effect": "Immediate: Com -1\nEscalation: Spawn 1st-tier Blue at Front Door; E +1\nMatch: [Draught-Seal] / [Perimeter-Seal] / DIY Champ\nReward: Remove 1 Blue token; Com +2",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -95,7 +96,7 @@ export const BUILTIN_CARDS = [
     "number": "1.5",
     "title": "Radiator Wall Heat Sink",
     "cost": "",
-    "effect": "Immediate: E +1 | Escalation: E +1, £ -£500\nReward: E -1, £ +£500",
+    "effect": "Immediate: E +1\nEscalation: E +1, £ -£500\nMatch: [Heat-Reflect] / [Zone-Control] / DIY Champ\nReward: E -1, £ +£500",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -117,7 +118,7 @@ export const BUILTIN_CARDS = [
     "number": "1.6",
     "title": "Single-Glazed Condensation Chill",
     "cost": "",
-    "effect": "Immediate: Com +1 | Escalation: Spawn 1st-tier Blue + Teal; Com -1\nReward: Remove 1 Blue & 1 Teal; E -1, Com +1",
+    "effect": "Immediate: Com +1\nEscalation: Spawn 1st-tier Blue + Teal; Com -1\nMatch: [Glazing-Core] / [Damp-Routine] / Damp Spec\nReward: Remove 1 Blue & 1 Teal; E -1, Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -139,7 +140,7 @@ export const BUILTIN_CARDS = [
     "number": "1.7",
     "title": "Thermal Bridge Corner Mould",
     "cost": "",
-    "effect": "Immediate: E +1 | Escalation: Flip one 1st-tier Blue; C +1, Com -1\nReward: Downgrade 1 Flipped token; Com +1",
+    "effect": "Immediate: E +1\nEscalation: Flip one 1st-tier Blue; C +1, Com -1\nMatch: [Wall-Core] / [Breathable-Wall] / Damp Spec\nReward: Downgrade 1 Flipped token; Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -161,7 +162,7 @@ export const BUILTIN_CARDS = [
     "number": "1.8",
     "title": "Uninsulated Floorboard Draught",
     "cost": "",
-    "effect": "Immediate: Com -1 | Escalation: Spawn 1st-tier Blue in Living Rm; E +1\nReward: E -1, Com +1",
+    "effect": "Immediate: Com -1\nEscalation: Spawn 1st-tier Blue in Living Rm; E +1\nMatch: [Perimeter-Seal] / [Smart-Habit] / DIY Champ\nReward: E -1, Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -183,7 +184,7 @@ export const BUILTIN_CARDS = [
     "number": "1.9",
     "title": "Party Wall Heat Bleed",
     "cost": "",
-    "effect": "Immediate: Com +1 | Escalation: E +1, C +1\nReward: E -1, C -1",
+    "effect": "Immediate: Com +1\nEscalation: E +1, C +1\nMatch: [Wall-Core] / [Thermal-Habit] / 2 Players\nReward: E -1, C -1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -205,7 +206,7 @@ export const BUILTIN_CARDS = [
     "number": "1.10",
     "title": "Porch Airlock Failure",
     "cost": "",
-    "effect": "Immediate: Com -1 | Escalation: Spawn 1st-tier Blue at Porch; E +1\nReward: Move 2 pawns 2 squares free; Com +1",
+    "effect": "Immediate: Com -1\nEscalation: Spawn 1st-tier Blue at Porch; E +1\nMatch: [Draught-Seal] / [Perimeter-Seal] / Grant Coord\nReward: Move 2 pawns 2 squares free; Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -227,7 +228,7 @@ export const BUILTIN_CARDS = [
     "number": "1.11",
     "title": "Unlagged Hot-Water Cylinder",
     "cost": "",
-    "effect": "Immediate: Com +1 | Escalation: E +1, £ -£500\nReward: E -1, C -1, £ +£500",
+    "effect": "Immediate: Com +1\nEscalation: E +1, £ -£500\nMatch: [Pipe-Core] / [Load-Shift] / Renewables Eng\nReward: E -1, C -1, £ +£500",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -249,7 +250,7 @@ export const BUILTIN_CARDS = [
     "number": "1.12",
     "title": "Sash Frame Rattle & Sealant",
     "cost": "",
-    "effect": "Immediate: Com +1 | Escalation: Spawn 1st-tier Blue on Window; E +1\nReward: Remove 1 Blue token; E -1, Com +1",
+    "effect": "Immediate: Com +1\nEscalation: Spawn 1st-tier Blue on Window; E +1\nMatch: [Perimeter-Seal] / [Glazing-Core] / DIY Champ\nReward: Remove 1 Blue token; E -1, Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -271,7 +272,7 @@ export const BUILTIN_CARDS = [
     "number": "2.1",
     "title": "Airtight Room CO2 Buildup",
     "cost": "",
-    "effect": "Immediate: E -1 | Escalation: Spawn 1st-tier Purple in Lounge; Com -1\nReward: Remove 1 Purple token; Com +1",
+    "effect": "Immediate: E -1\nEscalation: Spawn 1st-tier Purple in Lounge; Com -1\nMatch: [Trickle-Air] / [MVHR-Core] / Energy Expert\nReward: Remove 1 Purple token; Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -293,7 +294,7 @@ export const BUILTIN_CARDS = [
     "number": "2.2",
     "title": "Gas Hob Cooking Fumes",
     "cost": "",
-    "effect": "Immediate: Com +1 | Escalation: Spawn 1st-tier Purple in Kitchen; C +1\nReward: Remove 1 Purple token; C -1",
+    "effect": "Immediate: Com +1\nEscalation: Spawn 1st-tier Purple in Kitchen; C +1\nMatch: [Moisture-Habit] / [Active-Extract] / Damp Spec\nReward: Remove 1 Purple token; C -1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -315,7 +316,7 @@ export const BUILTIN_CARDS = [
     "number": "2.3",
     "title": "Rush-Hour Street Smog",
     "cost": "",
-    "effect": "Immediate: C +1 | Escalation: Spawn 1st-tier Purple on C1-2; Com -1\nReward: Remove 1 Purple token; Com +1",
+    "effect": "Immediate: C +1\nEscalation: Spawn 1st-tier Purple on C1-2; Com -1\nMatch: [Street-Buffer] / [HEPA-Clean] / Env Designer\nReward: Remove 1 Purple token; Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -337,7 +338,7 @@ export const BUILTIN_CARDS = [
     "number": "2.4",
     "title": "Stagnant Hallway Air",
     "cost": "",
-    "effect": "Immediate: E -1 | Escalation: Flip one 1st-tier Purple; Com -1\nReward: Downgrade 1 Flipped Purple; Com +1",
+    "effect": "Immediate: E -1\nEscalation: Flip one 1st-tier Purple; Com -1\nMatch: [PIV-Pressure] / [MVHR-Core] / 2 Players\nReward: Downgrade 1 Flipped Purple; Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -359,7 +360,7 @@ export const BUILTIN_CARDS = [
     "number": "2.5",
     "title": "Sealed-Window VOC Trap",
     "cost": "",
-    "effect": "Immediate: E -1 | Escalation: If 2+ Blue cards installed: Com -1, C +1\nReward: C -1, Com +1",
+    "effect": "Immediate: E -1\nEscalation: If 2+ Blue cards installed: Com -1, C +1\nMatch: [Trickle-Air] / [Bio-Filter] / Energy Expert\nReward: C -1, Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -381,7 +382,7 @@ export const BUILTIN_CARDS = [
     "number": "2.6",
     "title": "Old Boiler Flue Backdraught",
     "cost": "",
-    "effect": "Immediate: C +1 | Escalation: Spawn 2nd-tier Purple at Boiler; C +1\nReward: Remove 1 Purple token; C -2, Com +1",
+    "effect": "Immediate: C +1\nEscalation: Spawn 2nd-tier Purple at Boiler; C +1\nMatch: [Heat-Core] / [PIV-Pressure] / Renewables Eng\nReward: Remove 1 Purple token; C -2, Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -403,7 +404,7 @@ export const BUILTIN_CARDS = [
     "number": "2.7",
     "title": "High Pollen & Dust Cloud",
     "cost": "",
-    "effect": "Immediate: Com +1 | Escalation: Spawn 1st-tier Purple on 2 Windows; Com -1\nReward: Remove up to two 1st-tier Purple tokens",
+    "effect": "Immediate: Com +1\nEscalation: Spawn 1st-tier Purple on 2 Windows; Com -1\nMatch: [HEPA-Clean] / [Bio-Filter] / Env Designer\nReward: Remove up to two 1st-tier Purple tokens",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -425,7 +426,7 @@ export const BUILTIN_CARDS = [
     "number": "2.8",
     "title": "Wood-Burner / Smoke Inversion",
     "cost": "",
-    "effect": "Immediate: Com +1 | Escalation: C +1, Com -1\nReward: C -1, Com +1",
+    "effect": "Immediate: Com +1\nEscalation: C +1, Com -1\nMatch: [MVHR-Core] / [HEPA-Clean] / 2 Players\nReward: C -1, Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -447,7 +448,7 @@ export const BUILTIN_CARDS = [
     "number": "2.9",
     "title": "Blocked Trickle Vents",
     "cost": "",
-    "effect": "Immediate: E -1 | Escalation: Spawn 1st-tier Purple + Teal; Com -1\nReward: Remove 1 Purple & 1 Teal; Com +1",
+    "effect": "Immediate: E -1\nEscalation: Spawn 1st-tier Purple + Teal; Com -1\nMatch: [Trickle-Air] / [Damp-Routine] / DIY Champ\nReward: Remove 1 Purple & 1 Teal; Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -469,7 +470,7 @@ export const BUILTIN_CARDS = [
     "number": "2.10",
     "title": "Underfloor Radon & Damp Gas",
     "cost": "",
-    "effect": "Immediate: C +1 | Escalation: Spawn 1st-tier Purple + Teal; C +1\nReward: C -1, Com +1",
+    "effect": "Immediate: C +1\nEscalation: Spawn 1st-tier Purple + Teal; C +1\nMatch: [PIV-Pressure] / [Damp-Core] / Damp Spec\nReward: C -1, Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -491,7 +492,7 @@ export const BUILTIN_CARDS = [
     "number": "2.11",
     "title": "Night-Time Bedroom Stuffiness",
     "cost": "",
-    "effect": "Immediate: E -1 | Escalation: Com -1\nReward: Com +2",
+    "effect": "Immediate: E -1\nEscalation: Com -1\nMatch: [Night-Purge] / [Air-Move] / Env Designer\nReward: Com +2",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -513,7 +514,7 @@ export const BUILTIN_CARDS = [
     "number": "2.12",
     "title": "Urban Particulate Spike",
     "cost": "",
-    "effect": "Immediate: C +1 | Escalation: Com -1, £ -£500\nReward: Com +1, £ +£500",
+    "effect": "Immediate: C +1\nEscalation: Com -1, £ -£500\nMatch: [Street-Buffer] / [HEPA-Clean] / Energy Expert\nReward: Com +1, £ +£500",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -535,7 +536,7 @@ export const BUILTIN_CARDS = [
     "number": "3.1",
     "title": "Bathroom Steam & Extractor",
     "cost": "",
-    "effect": "Immediate: Com +1 | Escalation: Spawn 1st-tier Teal in Bath; £ -£500\nReward: Remove 1 Teal token; Com +1",
+    "effect": "Immediate: Com +1\nEscalation: Spawn 1st-tier Teal in Bath; £ -£500\nMatch: [Active-Extract] / [Damp-Routine] / Damp Spec\nReward: Remove 1 Teal token; Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -557,7 +558,7 @@ export const BUILTIN_CARDS = [
     "number": "3.2",
     "title": "Cold-Wall Black Mould Spot",
     "cost": "",
-    "effect": "Immediate: E +1 | Escalation: Spawn 2nd-tier Teal on Wall; Com -1, £ -£500\nReward: Remove 1 Teal token; C -1, Com +1",
+    "effect": "Immediate: E +1\nEscalation: Spawn 2nd-tier Teal on Wall; Com -1, £ -£500\nMatch: [Breathable-Wall] / [Damp-Core] / Damp Spec\nReward: Remove 1 Teal token; C -1, Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -579,7 +580,7 @@ export const BUILTIN_CARDS = [
     "number": "3.3",
     "title": "Overflowing Gutter Downspout",
     "cost": "",
-    "effect": "Immediate: £ +£500 | Escalation: Spawn 1st-tier Teal on C1 & C11; £ -£500\nReward: Remove 1 Teal token; £ +£500",
+    "effect": "Immediate: £ +£500\nEscalation: Spawn 1st-tier Teal on C1 & C11; £ -£500\nMatch: [Drain-Prep] / [Water-Core] / DIY Champ\nReward: Remove 1 Teal token; £ +£500",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -601,7 +602,7 @@ export const BUILTIN_CARDS = [
     "number": "3.4",
     "title": "Burst Cold-Water Pipe",
     "cost": "",
-    "effect": "Immediate: £ -£500 | Escalation: Spawn 2nd-tier Teal in Kitchen; £ -£1,000\nReward: Remove 1 Teal token; £ +£1,000",
+    "effect": "Immediate: £ -£500\nEscalation: Spawn 2nd-tier Teal in Kitchen; £ -£1,000\nMatch: [Pipe-Core] / [Drain-Prep] / Renewables Eng\nReward: Remove 1 Teal token; £ +£1,000",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -623,7 +624,7 @@ export const BUILTIN_CARDS = [
     "number": "3.5",
     "title": "Concrete Yard Flash Flood",
     "cost": "",
-    "effect": "Immediate: Com -1 | Escalation: Spawn two 1st-tier Teal in C1-2; £ -£500\nReward: Clear all Teal in C1-2; Com +1",
+    "effect": "Immediate: Com -1\nEscalation: Spawn two 1st-tier Teal in C1-2; £ -£500\nMatch: [Front-Drain] / [Water-Core] / Env Designer\nReward: Clear all Teal in C1-2; Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -645,7 +646,7 @@ export const BUILTIN_CARDS = [
     "number": "3.6",
     "title": "Indoor Laundry Drying Humidity",
     "cost": "",
-    "effect": "Immediate: E -1 | Escalation: Spawn 1st-tier Teal in Utility; Com -1\nReward: C -1, Com +1",
+    "effect": "Immediate: E -1\nEscalation: Spawn 1st-tier Teal in Utility; Com -1\nMatch: [Moisture-Habit] / [Active-Extract] / Damp Spec\nReward: C -1, Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -667,7 +668,7 @@ export const BUILTIN_CARDS = [
     "number": "3.7",
     "title": "Rising Damp at Base Wall",
     "cost": "",
-    "effect": "Immediate: Com -1 | Escalation: Flip one 1st-tier Teal; £ -£500\nReward: Downgrade 1 Flipped Teal; Com +1",
+    "effect": "Immediate: Com -1\nEscalation: Flip one 1st-tier Teal; £ -£500\nMatch: [Damp-Core] / [Breathable-Wall] / Damp Spec\nReward: Downgrade 1 Flipped Teal; Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -689,7 +690,7 @@ export const BUILTIN_CARDS = [
     "number": "3.8",
     "title": "Slipped Slate Roof Tile",
     "cost": "",
-    "effect": "Immediate: Com +1 | Escalation: Roll 1d12; spawn Teal on R1 & R6; £ -£500\nReward: Remove both Teal tokens; £ +£500",
+    "effect": "Immediate: Com +1\nEscalation: Roll 1d12; spawn Teal on R1 & R6; £ -£500\nMatch: [Roof-Core] / [Drain-Prep] / DIY Champ\nReward: Remove both Teal tokens; £ +£500",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -711,7 +712,7 @@ export const BUILTIN_CARDS = [
     "number": "3.9",
     "title": "Leaking Radiator Valve",
     "cost": "",
-    "effect": "Immediate: Com -1 | Escalation: Spawn 1st-tier Teal + Blue; £ -£500\nReward: Remove 1 Teal & 1 Blue; E -1",
+    "effect": "Immediate: Com -1\nEscalation: Spawn 1st-tier Teal + Blue; £ -£500\nMatch: [Pipe-Core] / [Zone-Control] / Renewables Eng\nReward: Remove 1 Teal & 1 Blue; E -1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -733,7 +734,7 @@ export const BUILTIN_CARDS = [
     "number": "3.10",
     "title": "Patio Surface Runoff",
     "cost": "",
-    "effect": "Immediate: Com +1 | Escalation: Spawn 1st-tier Teal on Patio; £ -£500\nReward: C -1, Com +1",
+    "effect": "Immediate: Com +1\nEscalation: Spawn 1st-tier Teal on Patio; £ -£500\nMatch: [Water-Core] / [Front-Drain] / Env Designer\nReward: C -1, Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -755,7 +756,7 @@ export const BUILTIN_CARDS = [
     "number": "3.11",
     "title": "Window Sill Condensation Pool",
     "cost": "",
-    "effect": "Immediate: E -1 | Escalation: Com -1, £ -£500\nReward: Com +1, £ +£500",
+    "effect": "Immediate: E -1\nEscalation: Com -1, £ -£500\nMatch: [Damp-Routine] / [Glazing-Core] / Damp Spec\nReward: Com +1, £ +£500",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -777,7 +778,7 @@ export const BUILTIN_CARDS = [
     "number": "3.12",
     "title": "Damp Survey & Lime Remediation",
     "cost": "",
-    "effect": "Immediate: £ -£500 | Escalation: If 2+ Teal on board: £ -£500, Com -1\nReward: Clear up to 2 Teal tokens; Com +1, £ +£500",
+    "effect": "Immediate: £ -£500\nEscalation: If 2+ Teal on board: £ -£500, Com -1\nMatch: [Breathable-Wall] / [Damp-Core] / Damp Spec + 1P\nReward: Clear up to 2 Teal tokens; Com +1, £ +£500",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -799,7 +800,7 @@ export const BUILTIN_CARDS = [
     "number": "4.1",
     "title": "South Bedroom Afternoon Glare",
     "cost": "",
-    "effect": "Immediate: E -1 | Escalation: Spawn 1st-tier Orange in Bed 1/2; Com -1\nReward: Remove 1 Orange token; Com +1",
+    "effect": "Immediate: E -1\nEscalation: Spawn 1st-tier Orange in Bed 1/2; Com -1\nMatch: [Solar-Hack] / [Solar-Film] / Env Designer\nReward: Remove 1 Orange token; Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -821,7 +822,7 @@ export const BUILTIN_CARDS = [
     "number": "4.2",
     "title": "Summer Heat Dome Peak",
     "cost": "",
-    "effect": "Immediate: E -1 | Escalation: Flip one 1st-tier Orange; Com -2\nReward: Downgrade 1 Flipped Orange; Com +2",
+    "effect": "Immediate: E -1\nEscalation: Flip one 1st-tier Orange; Com -2\nMatch: [Night-Purge] / [Air-Move] / Env Designer\nReward: Downgrade 1 Flipped Orange; Com +2",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -843,7 +844,7 @@ export const BUILTIN_CARDS = [
     "number": "4.3",
     "title": "Hot Loft Radiant Heat",
     "cost": "",
-    "effect": "Immediate: E -1 | Escalation: Spawn 1st-tier Orange in Hall; Com -1, E +1\nReward: E -1, Com +1",
+    "effect": "Immediate: E -1\nEscalation: Spawn 1st-tier Orange in Hall; Com -1, E +1\nMatch: [Roof-Core] / [Loft-Core] / 2 Players\nReward: E -1, Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -865,7 +866,7 @@ export const BUILTIN_CARDS = [
     "number": "4.4",
     "title": "Sun-Baked Brick Back Wall",
     "cost": "",
-    "effect": "Immediate: E -1 | Escalation: Spawn 1st-tier Orange on C11; Com -1\nReward: C -1, Com +1",
+    "effect": "Immediate: E -1\nEscalation: Spawn 1st-tier Orange on C11; Com -1\nMatch: [Green-Facade] / [Shade-Core] / Env Designer\nReward: C -1, Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -887,7 +888,7 @@ export const BUILTIN_CARDS = [
     "number": "4.5",
     "title": "Urban Heat Island Night",
     "cost": "",
-    "effect": "Immediate: E -1 | Escalation: Com -1\nReward: Com +2",
+    "effect": "Immediate: E -1\nEscalation: Com -1\nMatch: [Night-Purge] / [Mass-Core] / Env Designer\nReward: Com +2",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -909,7 +910,7 @@ export const BUILTIN_CARDS = [
     "number": "4.6",
     "title": "Conservatory / Patio Heat Trap",
     "cost": "",
-    "effect": "Immediate: E -1 | Escalation: Spawn 2nd-tier Orange in C11-12; Com -1\nReward: Clear Orange in C11-12; Com +1",
+    "effect": "Immediate: E -1\nEscalation: Spawn 2nd-tier Orange in C11-12; Com -1\nMatch: [Shade-Core] / [Solar-Film] / Env Designer\nReward: Clear Orange in C11-12; Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -931,7 +932,7 @@ export const BUILTIN_CARDS = [
     "number": "4.7",
     "title": "Portable AC Energy Spike",
     "cost": "",
-    "effect": "Immediate: Com +1 | Escalation: E +1, C +1\nReward: E -1, C -1",
+    "effect": "Immediate: Com +1\nEscalation: E +1, C +1\nMatch: [Solar-Core] / [Air-Move] / Energy Expert\nReward: E -1, C -1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -953,7 +954,7 @@ export const BUILTIN_CARDS = [
     "number": "4.8",
     "title": "Humid Tropical Thunderstorm",
     "cost": "",
-    "effect": "Immediate: £ +£500 | Escalation: Spawn 1st-tier Orange + Teal; Com -1\nReward: Remove 1 Orange & 1 Teal; Com +1",
+    "effect": "Immediate: £ +£500\nEscalation: Spawn 1st-tier Orange + Teal; Com -1\nMatch: [Night-Purge] / [Active-Extract] / 2 Players\nReward: Remove 1 Orange & 1 Teal; Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -975,7 +976,7 @@ export const BUILTIN_CARDS = [
     "number": "4.9",
     "title": "Roof Tile Thermal Expansion",
     "cost": "",
-    "effect": "Immediate: E -1 | Escalation: £ -£500, Com -1\nReward: Com +1, £ +£500",
+    "effect": "Immediate: E -1\nEscalation: £ -£500, Com -1\nMatch: [Roof-Core] / [Drain-Prep] / DIY Champ\nReward: Com +1, £ +£500",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -997,7 +998,7 @@ export const BUILTIN_CARDS = [
     "number": "4.10",
     "title": "South Window Greenhouse Effect",
     "cost": "",
-    "effect": "Immediate: E -1 | Escalation: Spawn two 1st-tier Orange in C8-10; Com -1\nReward: Clear Orange in C8-10; Com +1",
+    "effect": "Immediate: E -1\nEscalation: Spawn two 1st-tier Orange in C8-10; Com -1\nMatch: [Solar-Film] / [Shade-Core] / Env Designer\nReward: Clear Orange in C8-10; Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1019,7 +1020,7 @@ export const BUILTIN_CARDS = [
     "number": "4.11",
     "title": "Overheated Utility / Plant Room",
     "cost": "",
-    "effect": "Immediate: Com -1 | Escalation: E +1, Com -1\nReward: E -1, Com +1",
+    "effect": "Immediate: Com -1\nEscalation: E +1, Com -1\nMatch: [Mass-Core] / [PIV-Pressure] / Renewables Eng\nReward: E -1, Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1041,7 +1042,7 @@ export const BUILTIN_CARDS = [
     "number": "4.12",
     "title": "Garden Drought & Dry Soil",
     "cost": "",
-    "effect": "Immediate: E -1 | Escalation: Com -1\nReward: C -1, Com +1",
+    "effect": "Immediate: E -1\nEscalation: Com -1\nMatch: [Water-Core] / [Green-Facade] / Env Designer\nReward: C -1, Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1063,7 +1064,7 @@ export const BUILTIN_CARDS = [
     "number": "5.1",
     "title": "Gas Boiler Pilot / Valve Fault",
     "cost": "",
-    "effect": "Immediate: E -1 | Escalation: C +1, E +1\nReward: C -1, E -1",
+    "effect": "Immediate: E -1\nEscalation: C +1, E +1\nMatch: [Heat-Core] / [Smart-Habit] / Renewables Eng\nReward: C -1, E -1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1085,7 +1086,7 @@ export const BUILTIN_CARDS = [
     "number": "5.2",
     "title": "Air-Locked Unbalanced Radiators",
     "cost": "",
-    "effect": "Immediate: E -1 | Escalation: E +1, Com -1\nReward: E -1, Com +1",
+    "effect": "Immediate: E -1\nEscalation: E +1, Com -1\nMatch: [Zone-Control] / [Heat-Reflect] / DIY Champ\nReward: E -1, Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1107,7 +1108,7 @@ export const BUILTIN_CARDS = [
     "number": "5.3",
     "title": "High Boiler Flow Temperature",
     "cost": "",
-    "effect": "Immediate: Com +1 | Escalation: C +1, E +1\nReward: C -1, E -1",
+    "effect": "Immediate: Com +1\nEscalation: C +1, E +1\nMatch: [Smart-Habit] / [Heat-Core] / Renewables Eng\nReward: C -1, E -1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1129,7 +1130,7 @@ export const BUILTIN_CARDS = [
     "number": "5.4",
     "title": "Cold-Pipe Heat Loss",
     "cost": "",
-    "effect": "Immediate: Com +1 | Escalation: E +1, £ -£500\nReward: E -1, £ +£500",
+    "effect": "Immediate: Com +1\nEscalation: E +1, £ -£500\nMatch: [Pipe-Core] / [Heat-Reflect] / Renewables Eng\nReward: E -1, £ +£500",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1151,7 +1152,7 @@ export const BUILTIN_CARDS = [
     "number": "5.5",
     "title": "Sunny Noon Solar Surplus",
     "cost": "",
-    "effect": "Immediate: C -1 | Escalation: C +1\nReward: C -1, £ +£500",
+    "effect": "Immediate: C -1\nEscalation: C +1\nMatch: [Solar-Core] / [Load-Shift] / Energy Expert\nReward: C -1, £ +£500",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1173,7 +1174,7 @@ export const BUILTIN_CARDS = [
     "number": "5.6",
     "title": "Heat Pump Weather Compensation",
     "cost": "",
-    "effect": "Immediate: C -1 | Escalation: If E >= 7: Com -1\nReward: C -1, Com +1",
+    "effect": "Immediate: C -1\nEscalation: If E >= 7: Com -1\nMatch: [Heat-Core] + any Blue Tier 2/3\nReward: C -1, Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1195,7 +1196,7 @@ export const BUILTIN_CARDS = [
     "number": "5.7",
     "title": "Immersion Heater Left On",
     "cost": "",
-    "effect": "Immediate: Com +1 | Escalation: E +1, £ -£500\nReward: E -1, £ +£500",
+    "effect": "Immediate: Com +1\nEscalation: E +1, £ -£500\nMatch: [Load-Shift] / [Pipe-Core] / Energy Expert\nReward: E -1, £ +£500",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1217,7 +1218,7 @@ export const BUILTIN_CARDS = [
     "number": "5.8",
     "title": "Annual Boiler Safety Service",
     "cost": "",
-    "effect": "Immediate: £ -£500 | Escalation: If no [Heat-Core]: C +1, Com -1\nReward: C -1, £ +£500",
+    "effect": "Immediate: £ -£500\nEscalation: If no [Heat-Core]: C +1, Com -1\nMatch: [Heat-Core] / [PIV-Pressure] / Renewables Eng\nReward: C -1, £ +£500",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1239,7 +1240,7 @@ export const BUILTIN_CARDS = [
     "number": "5.9",
     "title": "Zone Heating Schedule Clash",
     "cost": "",
-    "effect": "Immediate: Com +1 | Escalation: E +1, Com -1\nReward: E -1, Com +1",
+    "effect": "Immediate: Com +1\nEscalation: E +1, Com -1\nMatch: [Zone-Control] / [Thermal-Habit] / Energy Expert\nReward: E -1, Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1261,7 +1262,7 @@ export const BUILTIN_CARDS = [
     "number": "5.10",
     "title": "Greywater Heat Waste",
     "cost": "",
-    "effect": "Immediate: Com +1 | Escalation: E +1, C +1\nReward: E -1, C -1",
+    "effect": "Immediate: Com +1\nEscalation: E +1, C +1\nMatch: [Pipe-Core] / [Moisture-Habit] / Renewables Eng\nReward: E -1, C -1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1283,7 +1284,7 @@ export const BUILTIN_CARDS = [
     "number": "5.11",
     "title": "Battery Inverter Optimization",
     "cost": "",
-    "effect": "Immediate: E -1 | Escalation: E +1\nReward: C -1, E -1",
+    "effect": "Immediate: E -1\nEscalation: E +1\nMatch: [Solar-Core] / [Load-Shift] / Energy Expert\nReward: C -1, E -1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1305,7 +1306,7 @@ export const BUILTIN_CARDS = [
     "number": "5.12",
     "title": "Hybrid Heating Switchover",
     "cost": "",
-    "effect": "Immediate: C -1 | Escalation: C +1\nReward: C -2",
+    "effect": "Immediate: C -1\nEscalation: C +1\nMatch: [Heat-Core] / [Solar-Core] / Renewables + Energy\nReward: C -2",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1327,7 +1328,7 @@ export const BUILTIN_CARDS = [
     "number": "6.1",
     "title": "Ofgem Price Cap Jump",
     "cost": "",
-    "effect": "Immediate: C -1 | Escalation: If E >= 6: £ -£1,000\nReward: £ +£500 (+£1,000 if E <= 5)",
+    "effect": "Immediate: C -1\nEscalation: If E >= 6: £ -£1,000\nMatch: [Smart-Habit] / [Zone-Control] / Energy Expert\nReward: £ +£500 (+£1,000 if E <= 5)",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1349,7 +1350,7 @@ export const BUILTIN_CARDS = [
     "number": "6.2",
     "title": "Agile Smart Export Window",
     "cost": "",
-    "effect": "Immediate: £ +£500 | Escalation: £ -£500\nReward: £ +£1,000",
+    "effect": "Immediate: £ +£500\nEscalation: £ -£500\nMatch: [Solar-Core] / [Load-Shift] / Energy Expert\nReward: £ +£1,000",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1371,7 +1372,7 @@ export const BUILTIN_CARDS = [
     "number": "6.3",
     "title": "Peak-Hour Fossil Grid Spike",
     "cost": "",
-    "effect": "Immediate: £ +£500 | Escalation: If E >= 6: C +1\nReward: C -1",
+    "effect": "Immediate: £ +£500\nEscalation: If E >= 6: C +1\nMatch: [Load-Shift] / [Solar-Core] / Energy Expert\nReward: C -1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1393,7 +1394,7 @@ export const BUILTIN_CARDS = [
     "number": "6.4",
     "title": "Standing Charge Increase",
     "cost": "",
-    "effect": "Immediate: £ -£500 | Escalation: £ -£500\nReward: £ +£500",
+    "effect": "Immediate: £ -£500\nEscalation: £ -£500\nMatch: [Smart-Habit] / Energy Expert or Grant Coord\nReward: £ +£500",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1415,7 +1416,7 @@ export const BUILTIN_CARDS = [
     "number": "6.5",
     "title": "Vampire Standby Phantom Load",
     "cost": "",
-    "effect": "Immediate: Com +1 | Escalation: E +1, C +1\nReward: E -1, C -1",
+    "effect": "Immediate: Com +1\nEscalation: E +1, C +1\nMatch: [Smart-Habit] / [Load-Shift] / Energy Expert\nReward: E -1, C -1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1437,7 +1438,7 @@ export const BUILTIN_CARDS = [
     "number": "6.6",
     "title": "Smart Meter Tariff Audit",
     "cost": "",
-    "effect": "Immediate: E -1 | Escalation: £ -£500\nReward: £ +£1,000",
+    "effect": "Immediate: E -1\nEscalation: £ -£500\nMatch: [Zone-Control] / Energy Expert at Meter\nReward: £ +£1,000",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1459,7 +1460,7 @@ export const BUILTIN_CARDS = [
     "number": "6.7",
     "title": "100% Renewable Tariff Switch",
     "cost": "",
-    "effect": "Immediate: C -1 | Escalation: £ -£500\nReward: C -2",
+    "effect": "Immediate: C -1\nEscalation: £ -£500\nMatch: [Solar-Core] / [Load-Shift] / Energy Expert\nReward: C -2",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1481,7 +1482,7 @@ export const BUILTIN_CARDS = [
     "number": "6.8",
     "title": "Winter Fuel Rationing Alert",
     "cost": "",
-    "effect": "Immediate: E -1, C -1 | Escalation: Com -2\nReward: Com +2",
+    "effect": "Immediate: E -1, C -1\nEscalation: Com -2\nMatch: [Smart-Habit] / [Heat-Reflect] / DIY Champ\nReward: Com +2",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1503,7 +1504,7 @@ export const BUILTIN_CARDS = [
     "number": "6.9",
     "title": "Overnight Plunge Pricing",
     "cost": "",
-    "effect": "Immediate: £ +£500 | Escalation: E +1\nReward: C -1, £ +£500",
+    "effect": "Immediate: £ +£500\nEscalation: E +1\nMatch: [Load-Shift] / [Solar-Core] / Energy Expert\nReward: C -1, £ +£500",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1525,7 +1526,7 @@ export const BUILTIN_CARDS = [
     "number": "6.10",
     "title": "Estimated Bill Overcharge",
     "cost": "",
-    "effect": "Immediate: £ -£500 | Escalation: £ -£1,000\nReward: £ +£1,500",
+    "effect": "Immediate: £ -£500\nEscalation: £ -£1,000\nMatch: Energy Expert at Meter (1 AP)\nReward: £ +£1,500",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1547,7 +1548,7 @@ export const BUILTIN_CARDS = [
     "number": "6.11",
     "title": "Demand-Flexibility Grid Session",
     "cost": "",
-    "effect": "Immediate: C -1 | Escalation: If E >= 7: £ -£500, C +1\nReward: £ +£1,000, C -1",
+    "effect": "Immediate: C -1\nEscalation: If E >= 7: £ -£500, C +1\nMatch: Team lowers E by 1 this round\nReward: £ +£1,000, C -1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1569,7 +1570,7 @@ export const BUILTIN_CARDS = [
     "number": "6.12",
     "title": "Time-of-Use Heating Rebate",
     "cost": "",
-    "effect": "Immediate: E -1 | Escalation: £ -£500\nReward: £ +£500, E -1",
+    "effect": "Immediate: E -1\nEscalation: £ -£500\nMatch: [Zone-Control] / [Thermal-Habit] / Energy Expert\nReward: £ +£500, E -1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1591,8 +1592,8 @@ export const BUILTIN_CARDS = [
     "number": "7.1",
     "title": "Boiler Upgrade Scheme Window",
     "cost": "",
-    "effect": "Immediate: £ +£500 | Escalation: £ -£500\nReward: £ +£2,000",
-    "artDataUrl": null,
+    "effect": "Immediate: £ +£500\nEscalation: £ -£500\nMatch: [Heat-Core] / Grant Coord or Renewables Eng\nReward: £ +£2,000",
+    "artDataUrl": "assets/retrofit-artwork/v1/templates/opportunity/illustrations/boiler-upgrade.png",
     "sourceTable": "events",
     "sourceData": {
       "Card_ID": "7.1",
@@ -1603,7 +1604,8 @@ export const BUILTIN_CARDS = [
       "Challenge_Escalation": "£ -£500",
       "Matching_Tags_Role": "[Heat-Core] / Grant Coord or Renewables Eng",
       "Solution_Reward": "£ +£2,000"
-    }
+    },
+    "artProvenance": "exact-match"
   },
   {
     "id": "EVT-7.2",
@@ -1613,7 +1615,7 @@ export const BUILTIN_CARDS = [
     "number": "7.2",
     "title": "Great British Insulation Grant",
     "cost": "",
-    "effect": "Immediate: £ +£500 | Escalation: E +1\nReward: £ +£1,500",
+    "effect": "Immediate: £ +£500\nEscalation: E +1\nMatch: [Wall-Core] / [Loft-Core] / Grant Coord\nReward: £ +£1,500",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1635,7 +1637,7 @@ export const BUILTIN_CARDS = [
     "number": "7.3",
     "title": "Local Council Warm Homes Fund",
     "cost": "",
-    "effect": "Immediate: Com +1 | Escalation: Com -1\nReward: £ +£1,500",
+    "effect": "Immediate: Com +1\nEscalation: Com -1\nMatch: [Draught-Seal] / Grant Coord or 2 Players\nReward: £ +£1,500",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1657,7 +1659,7 @@ export const BUILTIN_CARDS = [
     "number": "7.4",
     "title": "0% Green Retrofit Loan",
     "cost": "",
-    "effect": "Immediate: £ +£1,000 | Escalation: £ -£500\nReward: £ +£1,500 (repay £500 if C > 3 at Rd 16)",
+    "effect": "Immediate: £ +£1,000\nEscalation: £ -£500\nMatch: Grant Coord (1 AP)\nReward: £ +£1,500 (repay £500 if C > 3 at Rd 16)",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1679,7 +1681,7 @@ export const BUILTIN_CARDS = [
     "number": "7.5",
     "title": "Clean Air Zone Home Rebate",
     "cost": "",
-    "effect": "Immediate: C -1 | Escalation: C +1\nReward: £ +£1,000, C -1",
+    "effect": "Immediate: C -1\nEscalation: C +1\nMatch: [HEPA-Clean] / [Street-Buffer] / Grant Coord\nReward: £ +£1,000, C -1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1701,7 +1703,7 @@ export const BUILTIN_CARDS = [
     "number": "7.6",
     "title": "Green Mortgage Cashback",
     "cost": "",
-    "effect": "Immediate: £ +£500 | Escalation: £ -£500\nReward: £ +£1,500",
+    "effect": "Immediate: £ +£500\nEscalation: £ -£500\nMatch: 3+ Remedies built / Grant Coord\nReward: £ +£1,500",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1723,7 +1725,7 @@ export const BUILTIN_CARDS = [
     "number": "7.7",
     "title": "Conservation Area Planning Hold",
     "cost": "",
-    "effect": "Immediate: Com +1 | Escalation: Next Remedy costs +1 AP\nReward: £ +£1,000",
+    "effect": "Immediate: Com +1\nEscalation: Next Remedy costs +1 AP\nMatch: [Breathable-Wall] / Grant Coord + Env Designer\nReward: £ +£1,000",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1745,7 +1747,7 @@ export const BUILTIN_CARDS = [
     "number": "7.8",
     "title": "Flood Resilience & SuDS Grant",
     "cost": "",
-    "effect": "Immediate: £ +£500 | Escalation: £ -£500\nReward: £ +£1,500",
+    "effect": "Immediate: £ +£500\nEscalation: £ -£500\nMatch: [Front-Drain] / [Water-Core] / Env Designer\nReward: £ +£1,500",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1767,7 +1769,7 @@ export const BUILTIN_CARDS = [
     "number": "7.9",
     "title": "Energy Company Obligation (ECO)",
     "cost": "",
-    "effect": "Immediate: E -1 | Escalation: E +1\nReward: Install any Tier 2 Remedy for 0 AP",
+    "effect": "Immediate: E -1\nEscalation: E +1\nMatch: Grant Coord (1 AP)\nReward: Install any Tier 2 Remedy for 0 AP",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1789,7 +1791,7 @@ export const BUILTIN_CARDS = [
     "number": "7.10",
     "title": "VAT-Free Energy Saving Materials",
     "cost": "",
-    "effect": "Immediate: £ +£500 | Escalation: £ -£500\nReward: £ +£1,000",
+    "effect": "Immediate: £ +£500\nEscalation: £ -£500\nMatch: 2 Players build Remedies this round\nReward: £ +£1,000",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1811,7 +1813,7 @@ export const BUILTIN_CARDS = [
     "number": "7.11",
     "title": "Community Energy Share Offer",
     "cost": "",
-    "effect": "Immediate: C -1 | Escalation: £ -£500\nReward: £ +£1,500, C -1",
+    "effect": "Immediate: C -1\nEscalation: £ -£500\nMatch: 2 Players spend 1 AP each\nReward: £ +£1,500, C -1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1833,7 +1835,7 @@ export const BUILTIN_CARDS = [
     "number": "7.12",
     "title": "EPC Rating Upgrade Bonus",
     "cost": "",
-    "effect": "Immediate: C -1 | Escalation: If C >= 6: £ -£500\nReward: £ +£1,500",
+    "effect": "Immediate: C -1\nEscalation: If C >= 6: £ -£500\nMatch: If C <= 5, Grant Coord (0 AP)\nReward: £ +£1,500",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1855,7 +1857,7 @@ export const BUILTIN_CARDS = [
     "number": "8.1",
     "title": "Street Bulk-Buy Retrofit Co-op",
     "cost": "",
-    "effect": "Immediate: £ +£500 | Escalation: £ -£500\nReward: Save -1 AP & gain £ +£1,000",
+    "effect": "Immediate: £ +£500\nEscalation: £ -£500\nMatch: 2+ Players co-build a Remedy this round\nReward: Save -1 AP & gain £ +£1,000",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1877,7 +1879,7 @@ export const BUILTIN_CARDS = [
     "number": "8.2",
     "title": "Library of Things Tool Loan",
     "cost": "",
-    "effect": "Immediate: C -1 | Escalation: £ -£500\nReward: Clear up to three 1st-tier tokens",
+    "effect": "Immediate: C -1\nEscalation: £ -£500\nMatch: DIY Champ or Grant Coord (1 AP)\nReward: Clear up to three 1st-tier tokens",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1899,7 +1901,7 @@ export const BUILTIN_CARDS = [
     "number": "8.3",
     "title": "Thermal Imaging Camera Borrow",
     "cost": "",
-    "effect": "Immediate: E -1 | Escalation: E +1\nReward: E -1 + remove 1 Blue token",
+    "effect": "Immediate: E -1\nEscalation: E +1\nMatch: Energy Expert or DIY Champ (1 AP)\nReward: E -1 + remove 1 Blue token",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1921,7 +1923,7 @@ export const BUILTIN_CARDS = [
     "number": "8.4",
     "title": "Neighbourhood Draught-Busting Party",
     "cost": "",
-    "effect": "Immediate: Com +1 | Escalation: Com -1\nReward: Clear all 1st-tier Blue tokens; Com +1",
+    "effect": "Immediate: Com +1\nEscalation: Com -1\nMatch: 2+ Players in Blue Zone (1 AP total)\nReward: Clear all 1st-tier Blue tokens; Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1943,7 +1945,7 @@ export const BUILTIN_CARDS = [
     "number": "8.5",
     "title": "Local Repair Cafe Volunteer",
     "cost": "",
-    "effect": "Immediate: £ +£500 | Escalation: £ -£500\nReward: Downgrade up to two 2nd-tier tokens",
+    "effect": "Immediate: £ +£500\nEscalation: £ -£500\nMatch: 1 Player (1 AP)\nReward: Downgrade up to two 2nd-tier tokens",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1965,7 +1967,7 @@ export const BUILTIN_CARDS = [
     "number": "8.6",
     "title": "Street Tree & Hedge Planting Day",
     "cost": "",
-    "effect": "Immediate: C -1 | Escalation: C +1\nReward: C -1, Com +1",
+    "effect": "Immediate: C -1\nEscalation: C +1\nMatch: Env Designer + 1 Teammate (1 AP)\nReward: C -1, Com +1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -1987,7 +1989,7 @@ export const BUILTIN_CARDS = [
     "number": "8.7",
     "title": "Skill-Share Workshop Night",
     "cost": "",
-    "effect": "Immediate: Com +1 | Escalation: C +1\nReward: Use any other Role Ability once this round",
+    "effect": "Immediate: Com +1\nEscalation: C +1\nMatch: Any Player (1 AP)\nReward: Use any other Role Ability once this round",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -2009,7 +2011,7 @@ export const BUILTIN_CARDS = [
     "number": "8.8",
     "title": "Community Solar Microgrid",
     "cost": "",
-    "effect": "Immediate: C -1 | Escalation: E +1\nReward: E -1, C -1",
+    "effect": "Immediate: C -1\nEscalation: E +1\nMatch: Renewables Eng + Energy Expert (1 AP)\nReward: E -1, C -1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -2031,7 +2033,7 @@ export const BUILTIN_CARDS = [
     "number": "8.9",
     "title": "Shared Scaffolding & Roof Check",
     "cost": "",
-    "effect": "Immediate: £ +£500 | Escalation: Spawn Teal on R1/R6; £ -£500\nReward: Install any Tier 3 Remedy for -1 AP",
+    "effect": "Immediate: £ +£500\nEscalation: Spawn Teal on R1/R6; £ -£500\nMatch: 2 Players on exterior walls (1 AP)\nReward: Install any Tier 3 Remedy for -1 AP",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -2053,7 +2055,7 @@ export const BUILTIN_CARDS = [
     "number": "8.10",
     "title": "Neighbour Heat-Wave Check-In",
     "cost": "",
-    "effect": "Immediate: Com +1 | Escalation: Com -1\nReward: Com +2",
+    "effect": "Immediate: Com +1\nEscalation: Com -1\nMatch: Env Designer or Grant Coord (1 AP)\nReward: Com +2",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -2075,7 +2077,7 @@ export const BUILTIN_CARDS = [
     "number": "8.11",
     "title": "Tool-Swap & Material Freecycle",
     "cost": "",
-    "effect": "Immediate: C -1 | Escalation: £ -£500\nReward: Install any Tier 1 or Tier 2 Remedy for 0 AP",
+    "effect": "Immediate: C -1\nEscalation: £ -£500\nMatch: 1 Player (1 AP)\nReward: Install any Tier 1 or Tier 2 Remedy for 0 AP",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -2097,7 +2099,7 @@ export const BUILTIN_CARDS = [
     "number": "8.12",
     "title": "Open Eco-Home Showcase Tour",
     "cost": "",
-    "effect": "Immediate: Com +1 | Escalation: If Com <= 0: Com -1\nReward: £ +£1,500, C -1",
+    "effect": "Immediate: Com +1\nEscalation: If Com <= 0: Com -1\nMatch: If Com >= +1, Grant Coord (0 AP)\nReward: £ +£1,500, C -1",
     "artDataUrl": null,
     "sourceTable": "events",
     "sourceData": {
@@ -2118,8 +2120,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T1.1",
     "title": "Door-Sausage & Letterbox Seal",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: £0 | 1 AP\nSliders: C 0 · E -1 · Com +1",
+    "effect": "Trade-off: Spawns 1st-tier Purple token (traps stale air)\n[Draught-Seal]\nSolves 1st-tier Blue Event challenges for 0 AP",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2144,8 +2146,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T1.2",
     "title": "19C Jumper & Zone Heating Rule",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: £0 | 1 AP\nSliders: C -1 · E -1 · Com 0",
+    "effect": "Trade-off: Com -1 until Blue Tier 2/3 card is built\n[Smart-Habit]\nSolves behavioural Blue Event challenges for 0 AP",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2170,9 +2172,9 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T1.3",
     "title": "Kitchen Foil Behind Radiators",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
-    "artDataUrl": null,
+    "cost": "Cost: £0 | 1 AP\nSliders: C 0 · E -1 · Com 0",
+    "effect": "Trade-off: Spawns 1st-tier Teal token on damp wall\n[Heat-Reflect]\nBlocks 1st-tier Blue spawns on Radiator squares",
+    "artDataUrl": "assets/retrofit-artwork/v1/templates/remedy/illustrations/radiator-window.png",
     "sourceTable": "remedies",
     "sourceData": {
       "Card_ID": "T1.3",
@@ -2187,7 +2189,8 @@ export const BUILTIN_CARDS = [
       "Physics_TradeOff": "Spawns 1st-tier Teal token on damp wall",
       "Solution_Tag": "[Heat-Reflect]",
       "Board_Effect": "Blocks 1st-tier Blue spawns on Radiator squares"
-    }
+    },
+    "artProvenance": "illustrative-subject-match"
   },
   {
     "id": "REM-T1.4",
@@ -2196,8 +2199,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T1.4",
     "title": "Lids-on-Pans & Cold-Wash Routine",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: £0 | 1 AP\nSliders: C 0 · E -1 · Com 0",
+    "effect": "Trade-off: Com -1 (extra chores & slow indoor drying)\n[Moisture-Habit]\nPrevents Teal + Purple kitchen cooking combos",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2222,8 +2225,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T1.5",
     "title": "Morning Window-Sill Condensation Wipe",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: £0 | 1 AP\nSliders: C 0 · E 0 · Com +1",
+    "effect": "Trade-off: E +1 (brief winter heat loss while airing)\n[Damp-Routine]\nDowngrades one 2nd-tier Teal token at Season End",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2248,8 +2251,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T1.6",
     "title": "DIY Downspout Leaf-Guard Mesh",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: +£500 | 1 AP\nSliders: C 0 · E 0 · Com 0",
+    "effect": "Trade-off: C +1 (plastic mesh embodiment)\n[Drain-Prep]\nSolves 1st-tier Teal exterior Event challenges for 0 AP",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2274,8 +2277,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T1.7",
     "title": "Night-Purge Cross-Ventilation Routine",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: £0 | 1 AP\nSliders: C 0 · E 0 · Com +1",
+    "effect": "Trade-off: Spawns 1st-tier Purple token if smog active\n[Night-Purge]\nSolves 1st-tier Orange Event challenges for 0 AP",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2300,8 +2303,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T1.8",
     "title": "Tin-Foil & White-Sheet Sun Reflectors",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: £0 | 1 AP\nSliders: C 0 · E 0 · Com +1",
+    "effect": "Trade-off: E +1 (blocks daylight; indoor lights stay on)\n[Solar-Hack]\nBlocks 1st-tier Orange spawns in Bedrooms 1 & 2",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2326,8 +2329,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T1.9",
     "title": "Evening Curtains-Closed Heat-Trap",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: £0 | 1 AP\nSliders: C 0 · E -1 · Com +1",
+    "effect": "Trade-off: Spawns 1st-tier Teal token (window condensation)\n[Thermal-Habit]\nSolves seasonal transition Event challenges for 0 AP",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2352,8 +2355,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T1.10",
     "title": "Window Trickle-Vent Slot Opening",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: £0 | 1 AP\nSliders: C 0 · E 0 · Com +1",
+    "effect": "Trade-off: E +1 (continuous background cold draught)\n[Trickle-Air]\nCancels airtightness penalties from Blue sealing hacks",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2378,8 +2381,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T1.11",
     "title": "Spider-Plant & Peace-Lily Air Corner",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: £0 | 1 AP\nSliders: C 0 · E 0 · Com +1",
+    "effect": "Trade-off: Spawns 1st-tier Teal token if overwatered\n[Bio-Filter]\nSolves 1st-tier Purple indoor Event challenges for 0 AP",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2404,8 +2407,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T1.12",
     "title": "Off-Peak Appliance & Eco-Mode Timer",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: £0 | 1 AP\nSliders: C -1 · E 0 · Com 0",
+    "effect": "Trade-off: Com -1 (delayed hot water & laundry cycles)\n[Load-Shift]\nSolves Dirty-Grid & Tariff Event challenges for 0 AP",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2430,8 +2433,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T2.1",
     "title": "Silicone Perimeter Draught-Stripping",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: -£500 | 2 AP\nSliders: C 0 · E -1 · Com +1",
+    "effect": "Trade-off: Spawns 1st-tier Purple token (needs Trickle-Air)\n[Perimeter-Seal]\nAuto-clears one 1st-tier Blue token at End of Round",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2456,8 +2459,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T2.2",
     "title": "Heavy Thermal-Lined Bay Curtains",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: -£500 | 2 AP\nSliders: C 0 · E -1 · Com +1",
+    "effect": "Trade-off: Spawns 1st-tier Teal token (traps window damp)\n[Bay-Shield]\nBlocks all Blue spawns on Bay Window squares",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2482,8 +2485,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T2.3",
     "title": "Smart TRV Thermostatic Radiator Valves",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: -£500 | 2 AP\nSliders: C -1 · E -1 · Com 0",
+    "effect": "Trade-off: Com -1 in unheated rooms unless balanced\n[Zone-Control]\nSolves whole-house heating Tariff Events",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2508,8 +2511,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T2.4",
     "title": "Humidistat Bathroom & Kitchen Extractor",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: -£500 | 2 AP\nSliders: C -1 · E 0 · Com +1",
+    "effect": "Trade-off: E +1 (continuous extractor fan electricity)\n[Active-Extract]\nAuto-clears one 1st-tier Teal token at End of Round",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2534,8 +2537,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T2.5",
     "title": "Lime-Mortar Breathable Wall Patching",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: -£500 | 2 AP\nSliders: C 0 · E 0 · Com +2",
+    "effect": "Trade-off: E +1 (slower thermal warm-up than foam)\n[Breathable-Wall]\nImmune to Teal + Blue Cold-Damp combos",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2560,8 +2563,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T2.6",
     "title": "Permeable Front Path & Gravel Swale",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: -£500 | 2 AP\nSliders: C -1 · E 0 · Com +1",
+    "effect": "Trade-off: Spawns 1st-tier Purple token (street dust on dig)\n[Front-Drain]\nBlocks all Teal spawns in Columns 1-2",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2586,8 +2589,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T2.7",
     "title": "External Solar-Reflective Window Film",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: -£500 | 2 AP\nSliders: C 0 · E 0 · Com +2",
+    "effect": "Trade-off: E +1 in Winter (blocks passive winter sun)\n[Solar-Film]\nAuto-clears one 1st-tier Orange token at End of Round",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2612,8 +2615,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T2.8",
     "title": "Ceiling Fan & Stack-Effect Roof Vent",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: -£500 | 2 AP\nSliders: C 0 · E 0 · Com +2",
+    "effect": "Trade-off: E +1 (fan electricity draw)\n[Air-Move]\nSolves Heatwave Event cards across Bedrooms 1 & 2",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2638,8 +2641,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T2.9",
     "title": "Climbing Ivy & Deciduous Trellis",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: -£500 | 2 AP\nSliders: C -1 · E 0 · Com +1",
+    "effect": "Trade-off: Spawns 1st-tier Teal token (retains wall moisture)\n[Green-Facade]\nShades Back Wall in Summer; lets sun in during Winter",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2664,8 +2667,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T2.10",
     "title": "Medical-Grade HEPA Air Purifier",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: -£500 | 2 AP\nSliders: C 0 · E 0 · Com +2",
+    "effect": "Trade-off: E +1 (continuous filter fan power draw)\n[HEPA-Clean]\nAuto-clears one 1st-tier Purple token at End of Round",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2690,8 +2693,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T2.11",
     "title": "Positive Input Ventilation (PIV) Loft Unit",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: -£500 | 2 AP\nSliders: C -1 · E 0 · Com +1",
+    "effect": "Trade-off: E +1 (draws cool loft air into hallway)\n[PIV-Pressure]\nPushes damp & stale air out of central hallways",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2716,8 +2719,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T2.12",
     "title": "Front Street Hedge & Pollution Buffer",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: -£500 | 2 AP\nSliders: C -1 · E 0 · Com +1",
+    "effect": "Trade-off: £ -£500 extra if Drought Event hits Col 1\n[Street-Buffer]\nBlocks all Purple spawns in Columns 1-2",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2742,8 +2745,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T3.1",
     "title": "Secondary / Vacuum Double Glazing",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: -£1,000 | 3 AP\nSliders: C -1 · E -2 · Com +1",
+    "effect": "Trade-off: Spawns 1st-tier Purple token (airtight seal)\n[Glazing-Core]\nPermanently blocks all Blue window spawns",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2768,8 +2771,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T3.2",
     "title": "Wood-Fibre Internal Wall Insulation",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: -£1,500 | 3 AP\nSliders: C -1 · E -2 · Com +1",
+    "effect": "Trade-off: Spawns 1st-tier Teal token if unventilated\n[Wall-Core]\nPermanently blocks all Blue wall spawns house-wide",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2794,8 +2797,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T3.3",
     "title": "270mm Natural Sheep-Wool Loft Blanket",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: -£1,000 | 3 AP\nSliders: C -2 · E -2 · Com 0",
+    "effect": "Trade-off: Spawns 1st-tier Orange token (traps summer heat)\n[Loft-Core]\nHalves all winter Energy Loss Event penalties",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2820,8 +2823,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T3.4",
     "title": "Back Patio Rain Garden & Greywater Reedbed",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: -£1,000 | 3 AP\nSliders: C -1 · E 0 · Com +2",
+    "effect": "Trade-off: Spawns 1st-tier Purple token if stagnant in heat\n[Water-Core]\nPermanently blocks all Teal exterior & patio spawns",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2846,8 +2849,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T3.5",
     "title": "Whole-House Damp-Proof Membrane & Tanking",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: -£1,000 | 3 AP\nSliders: C -1 · E 0 · Com +2",
+    "effect": "Trade-off: E +1 (dehumidifying / drying load)\n[Damp-Core]\nPermanently blocks all Teal interior wet-zone spawns",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2872,8 +2875,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T3.6",
     "title": "Drainwater Heat-Recovery & Pipe Lagging",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: -£1,000 | 3 AP\nSliders: C -1 · E -2 · Com 0",
+    "effect": "Trade-off: Com -1 (minor shower flow pressure drop)\n[Pipe-Core]\nSolves burst-pipe & hot-water Tariff Events automatically",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2898,8 +2901,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T3.7",
     "title": "External Brise-Soleil & Timber Shutters",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: -£1,500 | 3 AP\nSliders: C 0 · E -1 · Com +2",
+    "effect": "Trade-off: E +1 in Winter (reduces passive winter sun)\n[Shade-Core]\nPermanently blocks all Orange spawns in Cols 8-12",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2924,8 +2927,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T3.8",
     "title": "Cool-Roof Reflective Tiles & Green Roof",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: -£1,500 | 3 AP\nSliders: C -2 · E 0 · Com +2",
+    "effect": "Trade-off: E +1 in Winter (reflects passive winter sun)\n[Roof-Core]\nPermanently blocks all Orange overheating house-wide",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2950,8 +2953,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T3.9",
     "title": "Thermal-Mass Clay Plaster & Night-Cool Wall",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: -£1,000 | 3 AP\nSliders: C 0 · E -1 · Com +2",
+    "effect": "Trade-off: Com -1 in Winter if thermostat drops below 18C\n[Mass-Core]\nImmune to Heat Dome & Summer Surge slider hits",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -2976,8 +2979,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T3.10",
     "title": "Whole-House MVHR Heat-Recovery Ventilation",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: -£1,500 | 3 AP\nSliders: C -2 · E 0 · Com +2",
+    "effect": "Trade-off: E +1 (24/7 fan power unless paired with Solar)\n[MVHR-Core]\nPermanently blocks all Purple & condensation spawns",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -3002,8 +3005,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T3.11",
     "title": "Compact Hybrid Air-Source Heat Pump",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: -£1,500 | 3 AP\nSliders: C -3 · E -2 · Com +1",
+    "effect": "Trade-off: Com -1 if Energy >= 7 (insulate fabric first)\n[Heat-Core]\nEliminates gas boiler Purple pollution permanently",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -3028,8 +3031,8 @@ export const BUILTIN_CARDS = [
     "theme": "gold",
     "number": "T3.12",
     "title": "Rooftop Solar PV + Smart Home Battery",
-    "cost": "Cost:  |  AP\nSliders: ",
-    "effect": "",
+    "cost": "Cost: -£1,000 | 3 AP\nSliders: C -2 · E -2 · Com 0",
+    "effect": "Trade-off: C +1 upfront embodiment (recovers over time)\n[Solar-Core]\nCancels E +1 trade-offs + £ +£500 in Summer",
     "artDataUrl": null,
     "sourceTable": "remedies",
     "sourceData": {
@@ -3055,7 +3058,7 @@ export const BUILTIN_CARDS = [
     "number": "W1",
     "title": "Standard Chilly Winter",
     "cost": "",
-    "effect": "",
+    "effect": "Winter (Rounds 1-4)\nHazard: Blue (Energy Loss)\nNeutral/Hallway rolls spawn Blue (Energy Loss) as normal.\nBaseline winter pressure; focus on Front Door & Bay Window draughts (C2-C5).",
     "artDataUrl": null,
     "sourceTable": "seasons",
     "sourceData": {
@@ -3076,7 +3079,7 @@ export const BUILTIN_CARDS = [
     "number": "W2",
     "title": "Polar Frost & Cold Snap",
     "cost": "",
-    "effect": "",
+    "effect": "Winter (Rounds 1-4)\nHazard: Blue (Energy Loss)\nWhenever a Blue token flips to 2nd Escalation, take an extra Com -1.\nPunishes uninsulated windows/walls; rewards early Tier 1/2 Blue Remedies.",
     "artDataUrl": null,
     "sourceTable": "seasons",
     "sourceData": {
@@ -3097,7 +3100,7 @@ export const BUILTIN_CARDS = [
     "number": "W3",
     "title": "Damp, Drizzly Winter",
     "cost": "",
-    "effect": "",
+    "effect": "Winter (Rounds 1-4)\nHazard: Teal (Moisture)\nNeutral/Hallway rolls spawn Teal (Moisture) instead of Blue.\nShifts pressure onto Kitchen/Bathroom (C7-10) and drains £ -£500 per spawn.",
     "artDataUrl": null,
     "sourceTable": "seasons",
     "sourceData": {
@@ -3118,7 +3121,7 @@ export const BUILTIN_CARDS = [
     "number": "W4",
     "title": "Stagnant Cold Inversion",
     "cost": "",
-    "effect": "",
+    "effect": "Winter (Rounds 1-4)\nHazard: Blue (Energy Loss)\nClearing Purple (Air Pollution) tokens costs +1 extra AP (windows shut).\nEncourages installing [Trickle-Air], [HEPA-Clean], or [MVHR-Core] early.",
     "artDataUrl": null,
     "sourceTable": "seasons",
     "sourceData": {
@@ -3139,7 +3142,7 @@ export const BUILTIN_CARDS = [
     "number": "W5",
     "title": "Mild, Breezy Winter",
     "cost": "",
-    "effect": "",
+    "effect": "Winter (Rounds 1-4)\nHazard: Blue (Energy Loss)\nAll Tier 1 & 2 Remedies with a [B] Tag cost 1 less AP (min 1 AP; 0 AP DIY Champ).\nIdeal seasonal window to rapidly insulate walls and seal draughts.",
     "artDataUrl": null,
     "sourceTable": "seasons",
     "sourceData": {
@@ -3160,7 +3163,7 @@ export const BUILTIN_CARDS = [
     "number": "Sp1",
     "title": "Standard Fresh Spring",
     "cost": "",
-    "effect": "",
+    "effect": "Spring (Rounds 5-8)\nHazard: Purple (Air Pollution)\nNeutral/Hallway rolls spawn Purple (Air Pollution) as normal.\nBaseline spring flow; ideal time to solve Grant Events and build Tier 2 Remedies.",
     "artDataUrl": null,
     "sourceTable": "seasons",
     "sourceData": {
@@ -3181,7 +3184,7 @@ export const BUILTIN_CARDS = [
     "number": "Sp2",
     "title": "High Pollen & Street Traffic",
     "cost": "",
-    "effect": "",
+    "effect": "Spring (Rounds 5-8)\nHazard: Purple (Air Pollution)\nWhenever Purple spawns on C1-2 or C11-12, place 1 extra Face-Up Purple adjacent.\nHeavy Com -1 pressure; rewards [Street-Buffer], [Bio-Filter], and [HEPA-Clean].",
     "artDataUrl": null,
     "sourceTable": "seasons",
     "sourceData": {
@@ -3202,7 +3205,7 @@ export const BUILTIN_CARDS = [
     "number": "Sp3",
     "title": "Late April Cold Snap",
     "cost": "",
-    "effect": "",
+    "effect": "Spring (Rounds 5-8)\nHazard: Blue (Energy Loss)\nNeutral/Hallway rolls spawn Blue (Energy Loss) instead of Purple.\nTests whether the team sealed draughts during Winter or left gaps open.",
     "artDataUrl": null,
     "sourceTable": "seasons",
     "sourceData": {
@@ -3223,7 +3226,7 @@ export const BUILTIN_CARDS = [
     "number": "Sp4",
     "title": "Heavy April Showers",
     "cost": "",
-    "effect": "",
+    "effect": "Spring (Rounds 5-8)\nHazard: Purple (Air Pollution)\nEvery Teal 3rd-Escalation Outbreak spawns 1 extra Face-Up Teal in nearest wet zone.\nKeeps players watching the Roof (R1/R6) and Bathroom/Utility (C6-10).",
     "artDataUrl": null,
     "sourceTable": "seasons",
     "sourceData": {
@@ -3244,7 +3247,7 @@ export const BUILTIN_CARDS = [
     "number": "Sp5",
     "title": "Sunny Spring Kickoff",
     "cost": "",
-    "effect": "",
+    "effect": "Spring (Rounds 5-8)\nHazard: Purple (Air Pollution)\nAt End of Round 8, gain £ +£500, C -1 if at least 3 Remedy Cards are installed.\nRewards early co-op teamwork and multi-zone adaptation.",
     "artDataUrl": null,
     "sourceTable": "seasons",
     "sourceData": {
@@ -3265,7 +3268,7 @@ export const BUILTIN_CARDS = [
     "number": "Su1",
     "title": "Standard Warm Summer",
     "cost": "",
-    "effect": "",
+    "effect": "Summer (Rounds 9-12)\nHazard: Orange (Overheating)\nNeutral/Hallway rolls spawn Orange (Overheating) as normal.\nBaseline summer heat; south-facing Bedrooms (R3-6, C8-10) need shading.",
     "artDataUrl": null,
     "sourceTable": "seasons",
     "sourceData": {
@@ -3286,7 +3289,7 @@ export const BUILTIN_CARDS = [
     "number": "Su2",
     "title": "Record Summer Heatwave",
     "cost": "",
-    "effect": "",
+    "effect": "Summer (Rounds 9-12)\nHazard: Orange (Overheating)\nFlipped (2nd-Escalation) Orange tokens deal Com -2 instead of Com -1 at End of Round.\nMakes [Night-Purge], [Solar-Film], and [Shade-Core] essential.",
     "artDataUrl": null,
     "sourceTable": "seasons",
     "sourceData": {
@@ -3307,7 +3310,7 @@ export const BUILTIN_CARDS = [
     "number": "Su3",
     "title": "Humid Thunderstorm Summer",
     "cost": "",
-    "effect": "",
+    "effect": "Summer (Rounds 9-12)\nHazard: Orange / Teal\nNeutral rolls spawn Orange on Rounds 9 & 11, and Teal on Rounds 10 & 12.\nCreates Orange + Teal humid combinations if tokens are not mopped up quickly.",
     "artDataUrl": null,
     "sourceTable": "seasons",
     "sourceData": {
@@ -3328,7 +3331,7 @@ export const BUILTIN_CARDS = [
     "number": "Su4",
     "title": "Urban Ozone & Dust Haze",
     "cost": "",
-    "effect": "",
+    "effect": "Summer (Rounds 9-12)\nHazard: Orange (Overheating)\nWhenever Orange and Purple occupy the same square, take E +1, C +1.\nTests Energy and Carbon sliders during peak summer heat.",
     "artDataUrl": null,
     "sourceTable": "seasons",
     "sourceData": {
@@ -3349,7 +3352,7 @@ export const BUILTIN_CARDS = [
     "number": "Su5",
     "title": "Long Sunny Working Days",
     "cost": "",
-    "effect": "",
+    "effect": "Summer (Rounds 9-12)\nHazard: Orange (Overheating)\nAll Tier 3 System Upgrades cost 1 less AP (2 AP instead of 3 AP) this Season.\nPrime window for teammates to co-build [Heat-Core], [Solar-Core], or [Roof-Core].",
     "artDataUrl": null,
     "sourceTable": "seasons",
     "sourceData": {
@@ -3370,7 +3373,7 @@ export const BUILTIN_CARDS = [
     "number": "A1",
     "title": "Standard Rainy Autumn",
     "cost": "",
-    "effect": "",
+    "effect": "Autumn (Rounds 13-16)\nHazard: Teal (Moisture)\nNeutral/Hallway rolls spawn Teal (Moisture) as normal.\nFinal 4-round sprint; protect Budget >= £1,000 win threshold from Teal leaks.",
     "artDataUrl": null,
     "sourceTable": "seasons",
     "sourceData": {
@@ -3391,8 +3394,8 @@ export const BUILTIN_CARDS = [
     "number": "A2",
     "title": "Atlantic Gale & Flash Floods",
     "cost": "",
-    "effect": "",
-    "artDataUrl": null,
+    "effect": "Autumn (Rounds 13-16)\nHazard: Teal (Moisture)\nEvery Teal 1st-tier spawn costs £ -£500 AND pushes any pawn there 1 step away.\nDisrupts player positioning during the critical final rounds.",
+    "artDataUrl": "assets/retrofit-artwork/v1/templates/weather/illustrations/driving-atlantic-rain.png",
     "sourceTable": "seasons",
     "sourceData": {
       "Card_ID": "A2",
@@ -3402,7 +3405,8 @@ export const BUILTIN_CARDS = [
       "Title": "Atlantic Gale & Flash Floods",
       "Seasonal_Rule": "Every Teal 1st-tier spawn costs £ -£500 AND pushes any pawn there 1 step away.",
       "Gameplay_Impact": "Disrupts player positioning during the critical final rounds."
-    }
+    },
+    "artProvenance": "illustrative-subject-match"
   },
   {
     "id": "SEA-A3",
@@ -3412,7 +3416,7 @@ export const BUILTIN_CARDS = [
     "number": "A3",
     "title": "Warm Indian Summer",
     "cost": "",
-    "effect": "",
+    "effect": "Autumn (Rounds 13-16)\nHazard: Orange (Overheating)\nNeutral/Hallway rolls spawn Orange instead of Teal during Rounds 13 & 14.\nCatches teams off-guard if they skipped south-wall shading or roof cooling.",
     "artDataUrl": null,
     "sourceTable": "seasons",
     "sourceData": {
@@ -3433,7 +3437,7 @@ export const BUILTIN_CARDS = [
     "number": "A4",
     "title": "Early November Frost",
     "cost": "",
-    "effect": "",
+    "effect": "Autumn (Rounds 13-16)\nHazard: Blue (Energy Loss)\nNeutral/Hallway rolls spawn Blue instead of Teal during Rounds 15 & 16.\nFinal real-world test of your insulation and heating upgrades before Round 16 ends.",
     "artDataUrl": null,
     "sourceTable": "seasons",
     "sourceData": {
@@ -3454,7 +3458,7 @@ export const BUILTIN_CARDS = [
     "number": "A5",
     "title": "Autumn Community Retrofit Push",
     "cost": "",
-    "effect": "",
+    "effect": "Autumn (Rounds 13-16)\nHazard: Teal (Moisture)\nWhenever 2+ players co-build any Remedy in the same room, gain £ +£500 bonus.\nGives teams a thrilling final-season comeback boost to lock in all 4 win targets.",
     "artDataUrl": null,
     "sourceTable": "seasons",
     "sourceData": {
@@ -3475,8 +3479,8 @@ export const BUILTIN_CARDS = [
     "number": "S1",
     "title": "POLAR VORTEX FREEZE",
     "cost": "",
-    "effect": "",
-    "artDataUrl": null,
+    "effect": "Winter | Blue Surge\nImmediate 3rd-Escalation Outbreak on highest Blue token (or roll 1d6+1d12); flip all 1st-tier Blue tokens to 2nd Escalation.\nShocks: C 0 · E +1 · Com -1 · Budget £0",
+    "artDataUrl": "assets/retrofit-artwork/v1/templates/surge/illustrations/polar-vortex.png",
     "sourceTable": "surges",
     "sourceData": {
       "Card_ID": "S1",
@@ -3488,7 +3492,8 @@ export const BUILTIN_CARDS = [
       "Energy_Shock": "+1",
       "Comfort_Shock": "-1",
       "Budget_Shock": "£0"
-    }
+    },
+    "artProvenance": "exact-match"
   },
   {
     "id": "SRG-S2",
@@ -3498,7 +3503,7 @@ export const BUILTIN_CARDS = [
     "number": "S2",
     "title": "GRID BLACKOUT & BOILER TRIP",
     "cost": "",
-    "effect": "",
+    "effect": "Winter | Blue Surge\nImmediate 3rd-Escalation Outbreak on highest Blue token; slide all unsolved Event Card tokens Right (+1 escalation).\nShocks: C +1 · E +1 · Com 0 · Budget £0",
     "artDataUrl": null,
     "sourceTable": "surges",
     "sourceData": {
@@ -3521,7 +3526,7 @@ export const BUILTIN_CARDS = [
     "number": "S3",
     "title": "TOXIC SMOG INVERSION",
     "cost": "",
-    "effect": "",
+    "effect": "Spring | Purple Surge\nImmediate 3rd-Escalation Outbreak on highest Purple token (or roll 1d6+1d12); flip all 1st-tier Purple tokens to 2nd Escalation.\nShocks: C +1 · E 0 · Com -1 · Budget £0",
     "artDataUrl": null,
     "sourceTable": "surges",
     "sourceData": {
@@ -3544,7 +3549,7 @@ export const BUILTIN_CARDS = [
     "number": "S4",
     "title": "AIRTIGHT POLLEN & FUME LOCK",
     "cost": "",
-    "effect": "",
+    "effect": "Spring | Purple Surge\nImmediate 3rd-Escalation Outbreak on highest Purple token; spawn a 1st-tier Purple token in every room holding a Blue token.\nShocks: C +1 · E 0 · Com -1 · Budget £0",
     "artDataUrl": null,
     "sourceTable": "surges",
     "sourceData": {
@@ -3567,7 +3572,7 @@ export const BUILTIN_CARDS = [
     "number": "S5",
     "title": "EXTREME SUMMER HEAT DOME",
     "cost": "",
-    "effect": "",
+    "effect": "Summer | Orange Surge\nImmediate 3rd-Escalation Outbreak on highest Orange token (or roll 1d6+1d12); flip all 1st-tier Orange tokens to 2nd Escalation.\nShocks: C 0 · E 0 · Com -2 · Budget £0",
     "artDataUrl": null,
     "sourceTable": "surges",
     "sourceData": {
@@ -3590,7 +3595,7 @@ export const BUILTIN_CARDS = [
     "number": "S6",
     "title": "TROPICAL HEAT-ISLAND NIGHT",
     "cost": "",
-    "effect": "",
+    "effect": "Summer | Orange Surge\nImmediate 3rd-Escalation Outbreak on highest Orange token; push Energy +1 for every Flipped Orange token on the board.\nShocks: C 0 · E +1 · Com -1 · Budget £0",
     "artDataUrl": null,
     "sourceTable": "surges",
     "sourceData": {
@@ -3613,7 +3618,7 @@ export const BUILTIN_CARDS = [
     "number": "S7",
     "title": "HUNDRED-YEAR STORM & FLOOD",
     "cost": "",
-    "effect": "",
+    "effect": "Autumn | Teal Surge\nImmediate 3rd-Escalation Outbreak on highest Teal token (or roll 1d6+1d12); flip all 1st-tier Teal tokens to 2nd Escalation.\nShocks: C 0 · E 0 · Com 0 · Budget -£1,000",
     "artDataUrl": null,
     "sourceTable": "surges",
     "sourceData": {
@@ -3636,7 +3641,7 @@ export const BUILTIN_CARDS = [
     "number": "S8",
     "title": "CONDENSATION & MOULD BLOOM",
     "cost": "",
-    "effect": "",
+    "effect": "Autumn | Teal Surge\nImmediate 3rd-Escalation Outbreak on highest Teal token; spawn a 1st-tier Teal token onto every square holding a Blue token.\nShocks: C 0 · E 0 · Com -1 · Budget -£500",
     "artDataUrl": null,
     "sourceTable": "surges",
     "sourceData": {

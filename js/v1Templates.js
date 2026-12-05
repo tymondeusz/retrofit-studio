@@ -1,4 +1,5 @@
-import { drawFormattedText, DEFAULT_CARD_STYLES } from './typography.js';
+import { drawFormattedText, drawBadgeText, DEFAULT_CARD_STYLES } from './typography.js';
+import { resolveCardDisplayContent } from './cardContent.js';
 
 const V1_BASE = 'assets/retrofit-artwork/v1';
 const FAMILIES = ['remedy', 'opportunity', 'challenge', 'weather', 'surge'];
@@ -68,8 +69,9 @@ function drawCover(ctx, img, x, y, w, h) {
   ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
 }
 
-export function normalizeManifestStyle(region) {
+export function normalizeManifestStyle(region, regionKey = '') {
   if (!region) return { ...DEFAULT_CARD_STYLES.effect };
+  const centerVert = regionKey === 'title' || regionKey === 'cost' || regionKey === 'effectHeading' || regionKey === 'number';
   return {
     font: (region.fontFamily || 'Libre Baskerville').split(',')[0].replace(/['"]/g, '').trim(),
     size: region.fontSize || 32,
@@ -78,7 +80,7 @@ export function normalizeManifestStyle(region) {
     underline: Boolean(region.underline),
     color: region.color || '#111827',
     align: region.align || 'center',
-    vAlign: region.vAlign || 'top',
+    vAlign: region.vAlign || (centerVert ? 'middle' : 'top'),
     lineHeight: region.lineHeight || 1.2,
     letterSpacing: region.letterSpacing || 0,
   };
@@ -110,7 +112,13 @@ export function renderV1Card(ctx, card, targetX, targetY, targetW, targetH, cust
   const userStyles = card.styles || {};
   let anyOverflow = false;
 
+  const hasChoices = Boolean(card.choiceA || card.choiceB);
+  const resolvedContent = resolveCardDisplayContent(card);
+
   for (const layer of m.layers || []) {
+    if (layer.enabledWhen === 'rulesLayout == choices' && !hasChoices) {
+      continue;
+    }
     if (suppressedIds.has(layer.id)) {
       // Check if a slot inserts at this layer
       (m.sharedAssetSlots || []).forEach((slot) => {
@@ -153,25 +161,27 @@ export function renderV1Card(ctx, card, targetX, targetY, targetW, targetH, cust
       ctx.restore();
     } else if (layer.kind === 'editableText') {
       const regions = m.textRegions || {};
-      const hasChoices = Boolean(card.choiceA || card.choiceB);
       Object.entries(regions).forEach(([key, reg]) => {
-        if (family === 'challenge' && !hasChoices && (key.startsWith('choice'))) return;
+        if (family === 'challenge' && !hasChoices && key.startsWith('choice')) return;
         let textVal = '';
-        if (key === 'title') textVal = (card.title || '').toUpperCase();
-        else if (key === 'cost') textVal = card.cost || '';
-        else if (key === 'number') textVal = card.number || '';
-        else if (key === 'effectHeading') textVal = card.effectHeading || (family === 'opportunity' ? 'PLAY FOR 0 AP:' : '');
-        else if (key === 'effect') textVal = card.effect || '';
+        if (key === 'title') textVal = (resolvedContent.title || '').toUpperCase();
+        else if (key === 'cost') textVal = resolvedContent.cost || '';
+        else if (key === 'number') textVal = resolvedContent.number || '';
+        else if (key === 'effectHeading') textVal = resolvedContent.effectHeading || '';
+        else if (key === 'effect') textVal = resolvedContent.effect || '';
         else if (key === 'choiceLabelA') textVal = card.choiceLabelA || 'A';
         else if (key === 'choiceLabelB') textVal = card.choiceLabelB || 'B';
         else if (key === 'choiceA') textVal = card.choiceA || '';
         else if (key === 'choiceB') textVal = card.choiceB || '';
 
         if (!textVal) return;
-        const baseStyle = normalizeManifestStyle(reg);
+        const baseStyle = normalizeManifestStyle(reg, key);
         const override = userStyles[key] || {};
         const resolvedStyle = { ...baseStyle, ...override };
-        const res = drawFormattedText(ctx, textVal, { x: reg.x, y: reg.y, w: reg.width, h: reg.height }, resolvedStyle);
+        const box = { x: reg.x, y: reg.y, w: reg.width, h: reg.height };
+        const res = key === 'number'
+          ? drawBadgeText(ctx, textVal, box, resolvedStyle)
+          : drawFormattedText(ctx, textVal, box, resolvedStyle);
         if (res.overflow) anyOverflow = true;
       });
     }

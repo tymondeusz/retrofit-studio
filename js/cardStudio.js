@@ -233,7 +233,68 @@ export function initCardStudio() {
   let explorerScrollTop = 0;
   const thumbImageCache = new Map();
 
+  let showingMasters = false;
+
+  function getMasterExamples() {
+    return ['remedy', 'opportunity', 'challenge', 'weather', 'surge'].map((fam) => {
+      const m = getV1Manifest(fam);
+      const s = m?.sampleCard || {};
+      return {
+        id: s.id || `MASTER-${fam}`,
+        template: fam,
+        theme: fam === 'opportunity' ? 'gold' : fam === 'challenge' ? 'blue' : fam === 'weather' ? 'teal' : fam === 'surge' ? 'orange' : 'blue',
+        number: s.number || s.id || '',
+        title: s.title || fam.toUpperCase(),
+        cost: s.cost || '',
+        effectHeading: s.effectHeading || '',
+        effect: s.effect || '',
+        choiceA: s.choiceA || '',
+        choiceB: s.choiceB || '',
+        artDataUrl: m?.illustration?.defaultAsset ? `assets/retrofit-artwork/v1/templates/${fam}/${m.illustration.defaultAsset}` : null,
+        _isMasterDemo: true,
+      };
+    }).filter((c) => getV1Manifest(c.template));
+  }
+
+  function populateBuiltinArtSelector() {
+    if (!builtinArtEl) return;
+    const prev = builtinArtEl.value;
+    const reg = getV1Registry();
+    const v1Illus = (reg?.assets || []).filter((a) => a.role === 'illustration' || (a.path && a.path.includes('/illustrations/')));
+    builtinArtEl.innerHTML = '<option value="">-- None / Custom Upload --</option>';
+    if (v1Illus.length > 0) {
+      const grp = document.createElement('optgroup');
+      grp.label = 'v1 Master Illustrations';
+      v1Illus.forEach((a) => {
+        const opt = document.createElement('option');
+        opt.value = `assets/retrofit-artwork/v1/${a.path}`;
+        opt.textContent = a.label || a.id;
+        grp.appendChild(opt);
+      });
+      builtinArtEl.appendChild(grp);
+    }
+    const legacy = [
+      ['assets/card-art/radiator_window.svg', 'Legacy SVG: Radiator & Window'],
+      ['assets/card-art/heat_pump.svg', 'Legacy SVG: Heat Pump'],
+      ['assets/card-art/solar_panels.svg', 'Legacy SVG: Solar PV'],
+      ['assets/card-art/thermal_curtains.svg', 'Legacy SVG: Thermal Curtains'],
+      ['assets/card-art/storm_rain.svg', 'Legacy SVG: Driving Rain'],
+      ['assets/card-art/grant_building.svg', 'Legacy SVG: Warm Homes Grant'],
+    ];
+    const lgrp = document.createElement('optgroup');
+    lgrp.label = 'Legacy Vector Placeholders';
+    legacy.forEach(([val, lbl]) => {
+      const opt = document.createElement('option');
+      opt.value = val;
+      opt.textContent = lbl;
+      lgrp.appendChild(opt);
+    });
+    builtinArtEl.appendChild(lgrp);
+    if (prev) builtinArtEl.value = prev;
+  }
+
   function getFilteredCollection() {
+    if (showingMasters) return getMasterExamples();
     const q = (expSearchEl?.value || '').toLowerCase().trim();
     const tpl = expFilterTplEl?.value || 'all';
     const thm = expFilterThemeEl?.value || 'all';
@@ -270,7 +331,8 @@ export function initCardStudio() {
       if (!entry.isIntersecting) return;
       const cvs = entry.target;
       thumbObserver.unobserve(cvs);
-      const card = catalogueCards.find((c) => c.id === cvs.dataset.cardId);
+      const pool = showingMasters ? getMasterExamples() : catalogueCards;
+      const card = pool.find((c) => c.id === cvs.dataset.cardId);
       if (!card) return;
       const tctx = cvs.getContext('2d');
       const renderThumb = (imgObj) => {
@@ -305,7 +367,7 @@ export function initCardStudio() {
       const isPortrait = c.template === 'remedy';
       const cvs = document.createElement('canvas');
       cvs.width = isPortrait ? 280 : 400;
-      cvs.height = isPortrait ? 406 : 280;
+      cvs.height = isPortrait ? 420 : 300;
       cvs.dataset.cardId = c.id;
       const meta = document.createElement('div');
       meta.className = 'explorer-card-meta';
@@ -324,6 +386,12 @@ export function initCardStudio() {
   });
   expThumbSizeEl?.addEventListener('input', () => {
     if (expGridEl) expGridEl.style.setProperty('--thumb-w', `${expThumbSizeEl.value}px`);
+  });
+
+  document.getElementById('btn-master-examples')?.addEventListener('click', (e) => {
+    showingMasters = !showingMasters;
+    e.currentTarget.textContent = showingMasters ? '← Back to 160 Cards' : '5 Master Examples';
+    renderExplorer();
   });
 
   document.getElementById('btn-back-collection')?.addEventListener('click', showExplorer);
@@ -361,6 +429,7 @@ export function initCardStudio() {
   });
 
   initV1ArtworkSystem(() => {
+    populateBuiltinArtSelector();
     syncOrnamentSlots();
     render();
     renderExplorer();
@@ -540,7 +609,9 @@ export function initCardStudio() {
   });
 
   function getCurrentCardState() {
+    const existing = catalogueCards.find((c) => c.id === activeCardId);
     return {
+      ...(existing ? { id: existing.id, sourceTable: existing.sourceTable, sourceData: existing.sourceData, artProvenance: existing.artProvenance } : {}),
       template: templateEl.value,
       theme: themeEl.value,
       number: numberEl.value,
@@ -708,7 +779,7 @@ export function initCardStudio() {
         const row = Math.floor(idx / cols);
         const isPortrait = c.template === 'remedy';
         const cw = isPortrait ? 400 : 560;
-        const ch = isPortrait ? 580 : 400;
+        const ch = isPortrait ? 600 : 420;
         const x = startX + col * (slotW + gapX) + (slotW - cw) / 2;
         const y = startY + row * (slotH + gapY) + (slotH - ch) / 2;
         drawSingleCard(ctx, c, x, y, cw, ch, c._img || null);

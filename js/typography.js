@@ -65,3 +65,28 @@ export function drawFormattedText(ctx, text, box, style) {
   ctx.restore();
   return { overflow, totalH };
 }
+
+export function drawBadgeText(ctx, text, box, style) {
+  const s = { ...DEFAULT_CARD_STYLES.number, ...style };
+  const label = String(text || '').trim();
+  if (!label) return { overflow: false, totalH: 0 };
+
+  const pad = Math.min(box.w, box.h) * 0.14;
+  const maxW = Math.max(10, box.w - pad * 2);
+  let fontSize = s.size || 76;
+
+  ctx.save();
+  ctx.fillStyle = s.color || '#fae9c3';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  while (fontSize > 14) {
+    ctx.font = `${s.italic ? 'italic ' : ''}${s.weight || '700'} ${fontSize}px "${s.font}", Georgia, serif`;
+    if (ctx.measureText(label).width <= maxW) break;
+    fontSize -= 2;
+  }
+
+  ctx.fillText(label, box.x + box.w / 2, box.y + box.h / 2 + fontSize * 0.04);
+  ctx.restore();
+  return { overflow: false, totalH: fontSize };
+}
