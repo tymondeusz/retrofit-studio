@@ -65,7 +65,6 @@ export const BUILTIN_CARDS = [
     effect: 'PLAY FOR 0 AP:\nBudget +£1,000 (+£1,500 if Solar PV is already installed on Roof).',
     artDataUrl: 'assets/card-art/solar_panels.svg',
   },
-,
 {"id": "EVT-1.1", "label": "Event 1.1: Bay Window Draught & Curtains", "template": "challenge", "theme": "blue", "number": "1.1", "title": "Bay Window Draught & Curtains", "cost": "", "effect": "Immediate: Com -1 | Escalation: Spawn 1st-tier Blue at Bay Window; E +1\nReward: Remove 1 Blue token; E -1, Com +1", "artDataUrl": "assets/card-art/thermal_curtains.svg"},
 {"id": "EVT-1.2", "label": "Event 1.2: Cold Solid Wall & Lime Lining", "template": "challenge", "theme": "blue", "number": "1.2", "title": "Cold Solid Wall & Lime Lining", "cost": "", "effect": "Immediate: E +1 | Escalation: Spawn 1st-tier Blue on Solid Wall; C +1\nReward: Remove 1 Blue token; E -1, C -1", "artDataUrl": "assets/card-art/thermal_curtains.svg"},
 {"id": "EVT-1.3", "label": "Event 1.3: Loft Heat Escape & Wool Blanket", "template": "challenge", "theme": "blue", "number": "1.3", "title": "Loft Heat Escape & Wool Blanket", "cost": "", "effect": "Immediate: C +1 | Escalation: Flip one 1st-tier Blue token; E +1\nReward: E -2, C -1", "artDataUrl": "assets/card-art/thermal_curtains.svg"},

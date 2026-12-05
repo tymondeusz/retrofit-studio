@@ -147,27 +147,74 @@ export function initCardStudio() {
   const sheetListEl = document.getElementById('sheet-list');
   const builtinArtEl = document.getElementById('card-builtin-art');
   const librarySelectEl = document.getElementById('card-library-select');
+  const catSearchEl = document.getElementById('cat-search');
+  const catFilterTplEl = document.getElementById('cat-filter-tpl');
+  const catFilterThemeEl = document.getElementById('cat-filter-theme');
+  const catCountEl = document.getElementById('cat-count');
+  const catListEl = document.getElementById('card-catalogue');
+
+  const catalogueCards = BUILTIN_CARDS.filter(Boolean);
+
+  function loadCardIntoEditor(card) {
+    if (!card) return;
+    templateEl.value = card.template || 'opportunity';
+    themeEl.value = card.theme || 'gold';
+    numberEl.value = card.number || '';
+    titleEl.value = card.title || '';
+    costEl.value = card.cost || '';
+    effectEl.value = card.effect || '';
+    cardStyles = card.styles
+      ? JSON.parse(JSON.stringify(card.styles))
+      : JSON.parse(JSON.stringify(DEFAULT_CARD_STYLES));
+    syncTypoUI();
+    if (builtinArtEl) builtinArtEl.value = card.artDataUrl || '';
+    loadArtFromSrc(card.artDataUrl || null);
+  }
+
+  function renderCatalogue() {
+    if (!catListEl) return;
+    const q = (catSearchEl?.value || '').toLowerCase().trim();
+    const tpl = catFilterTplEl?.value || 'all';
+    const thm = catFilterThemeEl?.value || 'all';
+    const filtered = catalogueCards.filter((c) => {
+      if (tpl !== 'all' && c.template !== tpl) return false;
+      if (thm !== 'all' && c.theme !== thm) return false;
+      if (q && !(c.title || '').toLowerCase().includes(q) && !(c.id || '').toLowerCase().includes(q)) return false;
+      return true;
+    });
+    if (catCountEl) catCountEl.textContent = `${filtered.length}/${catalogueCards.length}`;
+    catListEl.innerHTML = '';
+    filtered.forEach((c) => {
+      const div = document.createElement('div');
+      div.className = 'sheet-item';
+      div.style.cursor = 'pointer';
+      div.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><b>${c.id}</b> ${c.title}</span>`;
+      div.addEventListener('click', () => {
+        if (librarySelectEl) librarySelectEl.value = c.id;
+        loadCardIntoEditor(c);
+      });
+      catListEl.appendChild(div);
+    });
+  }
+
+  [catSearchEl, catFilterTplEl, catFilterThemeEl].forEach((el) => {
+    el?.addEventListener('input', renderCatalogue);
+    el?.addEventListener('change', renderCatalogue);
+  });
 
   if (librarySelectEl) {
-    BUILTIN_CARDS.forEach((c) => {
+    catalogueCards.forEach((c) => {
       const opt = document.createElement('option');
       opt.value = c.id;
-      opt.textContent = c.label;
+      opt.textContent = c.label || `${c.id}: ${c.title}`;
       librarySelectEl.appendChild(opt);
     });
     librarySelectEl.addEventListener('change', () => {
-      const card = BUILTIN_CARDS.find((c) => c.id === librarySelectEl.value);
-      if (!card) return;
-      templateEl.value = card.template;
-      themeEl.value = card.theme;
-      numberEl.value = card.number;
-      titleEl.value = card.title;
-      costEl.value = card.cost;
-      effectEl.value = card.effect;
-      if (builtinArtEl) builtinArtEl.value = card.artDataUrl || '';
-      loadArtFromSrc(card.artDataUrl || null);
+      const card = catalogueCards.find((c) => c.id === librarySelectEl.value);
+      loadCardIntoEditor(card);
     });
   }
+  renderCatalogue();
 
   let artImg = null;
   let artDataUrl = null;

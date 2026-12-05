@@ -125,6 +125,29 @@
     <section id="tab-card-studio" class="tab-panel">
       <aside class="sidebar">
         <div class="panel-section">
+          <h2>Card Catalogue (<span id="cat-count">0</span>)</h2>
+          <input type="text" id="cat-search" placeholder="Search title or ID..." style="width:100%;margin-bottom:6px;" />
+          <div class="btn-row" style="margin-bottom:6px;">
+            <select id="cat-filter-tpl" style="flex:1;">
+              <option value="all">All Families</option>
+              <option value="remedy">Remedy</option>
+              <option value="opportunity">Opportunity</option>
+              <option value="challenge">Challenge</option>
+              <option value="weather">Weather</option>
+            </select>
+            <select id="cat-filter-theme" style="flex:1;">
+              <option value="all">All Colours</option>
+              <option value="gold">Gold/Green</option>
+              <option value="blue">Blue</option>
+              <option value="teal">Teal</option>
+              <option value="orange">Orange</option>
+              <option value="purple">Purple</option>
+            </select>
+          </div>
+          <div id="card-catalogue" class="sheet-list" style="max-height:170px;"></div>
+        </div>
+
+        <div class="panel-section">
           <h2>Card Library &amp; Template</h2>
           <label class="field">
             <span>Load Built-in Card</span>
