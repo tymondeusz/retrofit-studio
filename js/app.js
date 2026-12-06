@@ -1,8 +1,6 @@
 import { initMapBuilder } from './mapBuilder.js';
 import { initCardStudio } from './cardStudio.js';
-
-const mapApi = initMapBuilder();
-const cardApi = initCardStudio();
+import { runPhase2DiagnosticMode } from './phase2Diagnostics.js';
 
 let activeTab = 'map-builder';
 
@@ -24,6 +22,14 @@ document.querySelectorAll('.tab-btn').forEach((btn) => {
 const urlTab = new URLSearchParams(window.location.search).get('tab');
 if (urlTab) {
   document.querySelector(`.tab-btn[data-tab="${urlTab}"]`)?.click();
+}
+
+const mapApi = initMapBuilder();
+const cardApi = initCardStudio();
+
+const diagMode = new URLSearchParams(window.location.search).get('diag');
+if (diagMode) {
+  runPhase2DiagnosticMode(diagMode, cardApi);
 }
 
 document.getElementById('btn-export-png').addEventListener('click', () => {

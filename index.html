@@ -26,7 +26,7 @@
     </nav>
 
     <div class="header-actions" style="display:flex;align-items:center;gap:10px;">
-      <span class="coord-badge" id="app-build-id">Build v1.1.4</span>
+      <span class="coord-badge" id="app-build-id">Build v2.0.0</span>
       <button id="btn-export-png" class="btn btn-gold">Export PNG</button>
     </div>
   </header>
@@ -122,29 +122,62 @@
       </div>
     </section>
 
-    <!-- ==================== CARD STUDIO TAB ==================== -->
+    <!-- ==================== CARD STUDIO TAB (PHASE 2 DECK MANAGER) ==================== -->
     <section id="tab-card-studio" class="tab-panel">
-      <!-- COLLECTION EXPLORER VIEW (DEFAULT) -->
-      <div id="card-explorer-view" class="explorer-view">
+      <!-- 1. DECK MANAGER LANDING VIEW (DEFAULT) -->
+      <div id="view-deck-manager" class="studio-subview">
         <div class="canvas-toolbar" style="justify-content:space-between;flex-wrap:wrap;gap:10px;">
           <div class="btn-row" style="align-items:center;">
-            <span id="exp-count" class="coord-badge">147 / 147 Cards</span>
-            <input type="text" id="exp-search" placeholder="Search title, ID, or effect..." style="width:220px;" />
+            <span id="dm-summary-badge" class="coord-badge">16 Decks · 160 Cards</span>
+            <select id="dm-group-filter">
+              <option value="all">All Deck Groups</option>
+              <option value="Landscape Events">Landscape Events (96)</option>
+              <option value="Remedies">Remedies (36)</option>
+              <option value="Seasonal Weather">Seasonal Weather (20)</option>
+              <option value="Lightning Surges">Lightning Surges (8)</option>
+              <option value="Custom Decks">Custom Decks</option>
+            </select>
+            <label class="toggle-label">
+              <input type="checkbox" id="dm-show-archived" />
+              Show Archived
+            </label>
+          </div>
+          <div class="btn-row" style="align-items:center;">
+            <button id="btn-dm-all-cards" class="btn btn-secondary btn-sm">All Cards (160)</button>
+            <button id="btn-dm-masters" class="btn btn-secondary btn-sm">5 Master Examples</button>
+            <button id="btn-dm-symbols" class="btn btn-secondary btn-sm">Symbol Glossary (51)</button>
+            <button id="btn-dm-new-template" class="btn btn-secondary btn-sm">+ Blank Template</button>
+            <label class="btn btn-secondary btn-sm file-btn">
+              Import Deck
+              <input type="file" id="input-dm-import-deck" accept=".json" hidden />
+            </label>
+            <button id="btn-dm-new-deck" class="btn btn-gold btn-sm">+ New Deck</button>
+          </div>
+        </div>
+        <div id="deck-manager-grid" class="deck-manager-scroll"></div>
+      </div>
+
+      <!-- 2. DECK COLLECTION / ALL CARDS EXPLORER VIEW -->
+      <div id="view-deck-collection" class="studio-subview" style="display:none;">
+        <div class="canvas-toolbar" style="justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <div class="btn-row" style="align-items:center;">
+            <button id="btn-col-back-dm" class="btn btn-gold btn-sm">← Deck Manager</button>
+            <span id="exp-deck-title" class="coord-badge">Deck Collection</span>
+            <span id="exp-count" class="coord-badge">0 Cards</span>
+            <input type="text" id="exp-search" placeholder="Search title, ID, tag, or text..." style="width:200px;" />
             <select id="exp-filter-tpl">
-              <option value="all">All Families</option>
+              <option value="all">All Templates</option>
               <option value="remedy">Remedy</option>
               <option value="opportunity">Opportunity</option>
               <option value="challenge">Challenge</option>
               <option value="weather">Weather</option>
               <option value="surge">Surge</option>
+              <option value="custom">Custom</option>
             </select>
-            <select id="exp-filter-theme">
-              <option value="all">All Colours</option>
-              <option value="gold">Gold/Green</option>
-              <option value="blue">Blue</option>
-              <option value="teal">Teal</option>
-              <option value="orange">Orange</option>
-              <option value="purple">Purple</option>
+            <select id="exp-filter-art">
+              <option value="all">All Art Status</option>
+              <option value="illustrated">Illustrated Only</option>
+              <option value="pending">Pending Art Only</option>
             </select>
             <select id="exp-sort">
               <option value="id">Sort: ID</option>
@@ -152,195 +185,420 @@
             </select>
           </div>
           <div class="btn-row" style="align-items:center;">
-            <label class="toggle-label">Size <input type="range" id="exp-thumb-size" min="160" max="320" value="220" style="width:90px;" /></label>
-            <button id="btn-master-examples" class="btn btn-secondary btn-sm">5 Master Examples</button>
+            <label class="toggle-label">Size <input type="range" id="exp-thumb-size" min="160" max="320" value="220" style="width:80px;" /></label>
+            <button id="btn-col-configure-deck" class="btn btn-secondary btn-sm">⚙ Configure Deck Design</button>
+            <button id="btn-col-export-deck" class="btn btn-secondary btn-sm">Export Deck</button>
             <button id="btn-new-card" class="btn btn-gold btn-sm">+ New Card</button>
           </div>
         </div>
         <div id="explorer-grid" class="explorer-grid"></div>
       </div>
 
-      <!-- INDIVIDUAL CARD EDITOR VIEW (SECONDARY) -->
-      <div id="card-editor-view" class="editor-view" style="display:none;width:100%;height:100%;">
-      <aside class="sidebar">
-        <div class="panel-section">
-          <h2>Card Catalogue (<span id="cat-count">0</span>)</h2>
-          <input type="text" id="cat-search" placeholder="Search title or ID..." style="width:100%;margin-bottom:6px;" />
-          <div class="btn-row" style="margin-bottom:6px;">
-            <select id="cat-filter-tpl" style="flex:1;">
-              <option value="all">All Families</option>
-              <option value="remedy">Remedy</option>
-              <option value="opportunity">Opportunity</option>
-              <option value="challenge">Challenge</option>
-              <option value="weather">Weather</option>
-              <option value="surge">Surge</option>
-            </select>
-            <select id="cat-filter-theme" style="flex:1;">
-              <option value="all">All Colours</option>
-              <option value="gold">Gold/Green</option>
-              <option value="blue">Blue</option>
-              <option value="teal">Teal</option>
-              <option value="orange">Orange</option>
-              <option value="purple">Purple</option>
-            </select>
-          </div>
-          <div id="card-catalogue" class="sheet-list" style="max-height:170px;"></div>
-        </div>
+      <!-- 3. DECK CONFIGURATION & VISUAL REGION EDITOR WORKSPACE -->
+      <div id="view-deck-config" class="studio-subview" style="display:none;flex-direction:row;">
+        <aside class="sidebar sidebar-wide">
+          <div class="panel-section">
+            <div class="tool-tabs" id="cfg-subtabs">
+              <button class="tool-cat-btn active" data-cfgtab="general">Deck &amp; Template</button>
+              <button class="tool-cat-btn" data-cfgtab="layers">Layers &amp; Frames</button>
+              <button class="tool-cat-btn" data-cfgtab="regions">Regions &amp; Text</button>
+            </div>
 
-        <div class="panel-section">
-          <h2>Card Library &amp; Template</h2>
-          <label class="field">
-            <span>Load Built-in Card</span>
-            <select id="card-library-select">
-              <option value="">-- Custom / Manual --</option>
-            </select>
-          </label>
-          <label class="field">
-            <span>Template Type</span>
-            <select id="card-template">
-              <option value="remedy" selected>Portrait: Tier Remedy / Retrofit</option>
-              <option value="opportunity">Landscape: Green Opportunity</option>
-              <option value="challenge">Landscape: Red Challenge</option>
-              <option value="weather">Landscape: Numbered Weather / Event</option>
-              <option value="surge">Landscape: Surge</option>
-            </select>
-          </label>
-          <label class="field">
-            <span>Theme / Border Colour</span>
-            <select id="card-theme">
-              <option value="gold">Gold / Green (Grants &amp; Finance)</option>
-              <option value="blue" selected>Blue (Insulation &amp; Thermal)</option>
-              <option value="teal">Teal (Moisture &amp; Damp)</option>
-              <option value="orange">Orange (Overheating &amp; Solar)</option>
-              <option value="purple">Purple (Air Quality &amp; Ventilation)</option>
-            </select>
-          </label>
-        </div>
-
-        <div class="panel-section">
-          <h2>Card Content</h2>
-          <label class="field" id="field-card-number">
-            <span>Card Number / Badge</span>
-            <input type="text" id="card-number" value="16" placeholder="e.g. 16 or 1.1" />
-          </label>
-          <label class="field">
-            <span>Card Title</span>
-            <input type="text" id="card-title" value="3. RADIATOR HEATFOIL &amp; SECONDARY WINDOW FILM (×3)" />
-          </label>
-          <label class="field" id="field-card-cost">
-            <span>Cost / Sliders (Remedy only)</span>
-            <textarea id="card-cost" rows="2">Cost: £250 | 1 AP
-Sliders: Energy -1, Comfort +1</textarea>
-          </label>
-          <label class="field">
-            <span>Effect / Description</span>
-            <textarea id="card-effect" rows="4">Place on an exterior wall radiator or window.
-Effect: Cuts radiative heat loss; reduces Fuel Price Hike penalties by £100.</textarea>
-          </label>
-          <label class="field">
-            <span>Built-in Artwork</span>
-            <select id="card-builtin-art">
-              <option value="">-- None / Custom Upload --</option>
-              <option value="assets/card-art/radiator_window.svg" selected>Radiator &amp; Window (WA0018)</option>
-              <option value="assets/card-art/heat_pump.svg">Air Source Heat Pump</option>
-              <option value="assets/card-art/solar_panels.svg">Solar PV Panels</option>
-              <option value="assets/card-art/thermal_curtains.svg">Thermal Curtains</option>
-              <option value="assets/card-art/storm_rain.svg">Driving Atlantic Rain</option>
-              <option value="assets/card-art/grant_building.svg">Warm Homes Grant</option>
-            </select>
-          </label>
-          <label class="field">
-            <span>Upload Custom Artwork</span>
-            <div class="btn-row">
-              <label class="btn btn-gold btn-sm file-btn">
-                Upload Artwork
-                <input type="file" id="input-card-art" accept="image/*" hidden />
+            <!-- Subtab A: Deck & Template -->
+            <div id="cfg-panel-general" class="cfg-subpanel">
+              <label class="field">
+                <span>Deck Name</span>
+                <input type="text" id="cfg-deck-name" />
               </label>
-              <button id="btn-clear-art" class="btn btn-secondary btn-sm">Clear Art</button>
-              <button id="btn-copy-preprompt" class="btn btn-secondary btn-sm">Copy artwork pre-prompt</button>
+              <label class="field">
+                <span>Deck Group</span>
+                <input type="text" id="cfg-deck-group" placeholder="e.g. Landscape Events" />
+              </label>
+              <label class="field">
+                <span>Master Template</span>
+                <select id="cfg-master-template"></select>
+              </label>
+              <div class="btn-row" style="margin-bottom:10px;">
+                <button id="btn-cfg-dup-template" class="btn btn-secondary btn-sm">Duplicate as Custom Template</button>
+                <button id="btn-cfg-blank-template" class="btn btn-secondary btn-sm">+ Blank Template</button>
+              </div>
+              <label class="field">
+                <span>Illustration Aperture (x, y, w, h, fit)</span>
+                <div class="btn-row">
+                  <input type="number" id="cfg-ap-x" style="width:62px;" title="Aperture X" />
+                  <input type="number" id="cfg-ap-y" style="width:62px;" title="Aperture Y" />
+                  <input type="number" id="cfg-ap-w" style="width:68px;" title="Aperture Width" />
+                  <input type="number" id="cfg-ap-h" style="width:68px;" title="Aperture Height" />
+                  <select id="cfg-ap-fit" style="width:74px;">
+                    <option value="cover">Cover</option>
+                    <option value="contain">Contain</option>
+                  </select>
+                </div>
+              </label>
+              <label class="field">
+                <span>Base Background Colour</span>
+                <div class="btn-row" style="align-items:center;">
+                  <input type="color" id="cfg-bg-color" value="#091c2a" style="width:40px;height:28px;border:none;padding:0;" />
+                  <button id="btn-cfg-reset-aperture" class="btn btn-secondary btn-sm">Reset Aperture/Palette</button>
+                </div>
+              </label>
+              <label class="field">
+                <span>Illustration Pre-Prompt (Deck Override)</span>
+                <textarea id="cfg-preprompt" rows="4" placeholder="Inherits master template pre-prompt..."></textarea>
+                <div class="btn-row" style="margin-top:4px;">
+                  <button id="btn-cfg-copy-preprompt" class="btn btn-secondary btn-sm">Copy Pre-Prompt</button>
+                  <button id="btn-cfg-reset-preprompt" class="btn btn-secondary btn-sm">Reset to Template</button>
+                </div>
+              </label>
+              <div class="btn-row" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);">
+                <button id="btn-cfg-export-preset" class="btn btn-gold btn-sm">Export Preset</button>
+                <label class="btn btn-secondary btn-sm file-btn">
+                  Import Preset
+                  <input type="file" id="input-cfg-import-preset" accept=".json" hidden />
+                </label>
+              </div>
             </div>
-          </label>
-          <label class="field" id="field-ornament-slot" style="display:none;">
-            <span>Ornament Slot Replacement</span>
-            <div class="btn-row">
-              <select id="v1-ornament-slot" style="flex:1;"></select>
-              <select id="v1-ornament-option" style="flex:1;"></select>
+
+            <!-- Subtab B: Layers & Custom Frames -->
+            <div id="cfg-panel-layers" class="cfg-subpanel" style="display:none;">
+              <div class="btn-row" style="margin-bottom:8px;">
+                <label class="btn btn-gold btn-sm file-btn">
+                  + Import Custom Frame / Layer (SVG/PNG/WebP)
+                  <input type="file" id="input-cfg-add-layer" accept=".svg,.png,.webp,.jpg,.jpeg,image/*" hidden />
+                </label>
+              </div>
+              <label class="field">
+                <span>Select Layer in Stack</span>
+                <select id="cfg-layer-select"></select>
+              </label>
+              <div class="btn-row" style="margin-bottom:8px;align-items:center;">
+                <label class="toggle-label"><input type="checkbox" id="cfg-layer-enabled" checked /> Enabled</label>
+                <button id="btn-cfg-layer-up" class="btn btn-secondary btn-sm">↑ Up</button>
+                <button id="btn-cfg-layer-down" class="btn btn-secondary btn-sm">↓ Down</button>
+                <button id="btn-cfg-layer-reset" class="btn btn-secondary btn-sm">Reset Layer</button>
+              </div>
+              <label class="field">
+                <span>Replace Layer Asset (Registry / Custom)</span>
+                <select id="cfg-layer-asset"></select>
+              </label>
+              <div class="btn-row" style="margin-bottom:8px;">
+                <label class="btn btn-secondary btn-sm file-btn">
+                  Upload Replacement SVG/PNG/WebP
+                  <input type="file" id="input-cfg-replace-layer" accept=".svg,.png,.webp,.jpg,.jpeg,image/*" hidden />
+                </label>
+              </div>
+              <label class="field">
+                <span>Placement Box (x, y, w, h) &amp; Fit</span>
+                <div class="btn-row">
+                  <input type="number" id="cfg-layer-x" style="width:60px;" title="X" />
+                  <input type="number" id="cfg-layer-y" style="width:60px;" title="Y" />
+                  <input type="number" id="cfg-layer-w" style="width:66px;" title="Width" />
+                  <input type="number" id="cfg-layer-h" style="width:66px;" title="Height" />
+                  <select id="cfg-layer-fit" style="width:82px;">
+                    <option value="template">Original</option>
+                    <option value="contain">Contain</option>
+                    <option value="cover">Cover</option>
+                  </select>
+                </div>
+              </label>
+              <div class="btn-row" style="margin-bottom:10px;align-items:center;">
+                <label class="field" style="margin:0;width:80px;"><span>Rot (°)</span><input type="number" id="cfg-layer-rot" value="0" step="15" /></label>
+                <label class="toggle-label"><input type="checkbox" id="cfg-layer-mx" /> Mirror X</label>
+                <label class="toggle-label"><input type="checkbox" id="cfg-layer-my" /> Mirror Y</label>
+              </div>
+
+              <div id="cfg-slot-box" style="padding-top:8px;border-top:1px solid var(--border);display:none;">
+                <label class="field">
+                  <span>Deck Ornament / Medallion Slot</span>
+                  <div class="btn-row">
+                    <select id="cfg-slot-select" style="flex:1;"></select>
+                    <select id="cfg-slot-option" style="flex:1;"></select>
+                  </div>
+                </label>
+              </div>
             </div>
-          </label>
-        </div>
 
-        <div class="panel-section">
-          <h2>Typography Toolbox</h2>
-          <label class="field">
-            <span>Text Element</span>
-            <select id="typo-target">
-              <option value="title">Card Title</option>
-              <option value="cost">Cost / Sliders Band</option>
-              <option value="effect">Gameplay Effect</option>
-              <option value="number">Number Badge</option>
-            </select>
-          </label>
-          <div class="btn-row" style="margin-bottom:6px;">
-            <select id="typo-font" style="flex:1;"></select>
-            <input type="number" id="typo-size" min="8" max="64" value="22" style="width:60px;" title="Font Size (px)" />
-          </div>
-          <div class="btn-row" style="margin-bottom:6px;">
-            <button id="typo-bold" class="btn btn-secondary btn-sm"><b>B</b></button>
-            <button id="typo-italic" class="btn btn-secondary btn-sm"><i>I</i></button>
-            <button id="typo-underline" class="btn btn-secondary btn-sm"><u>U</u></button>
-            <input type="color" id="typo-color" value="#f3dc83" style="width:32px;height:26px;padding:0;border:none;" title="Text Color" />
-            <select id="typo-align" style="flex:1;">
-              <option value="left">Left</option>
-              <option value="center" selected>Center</option>
-              <option value="right">Right</option>
-            </select>
-          </div>
-          <div class="btn-row">
-            <label class="field" style="flex:1;margin:0;"><span>Line Sp.</span><input type="number" id="typo-lh" step="0.05" min="0.8" max="2.5" value="1.2" /></label>
-            <label class="field" style="flex:1;margin:0;"><span>Letter Sp.</span><input type="number" id="typo-ls" step="0.5" min="-2" max="10" value="0" /></label>
-            <button id="typo-reset" class="btn btn-secondary btn-sm" style="align-self:flex-end;">Reset</button>
-          </div>
-          <p id="typo-overflow-warn" class="hint" style="color:#feb2b2;display:none;margin-top:6px;">⚠ Text overflows box!</p>
-        </div>
+            <!-- Subtab C: Visual Regions, Bindings & Deck Typography -->
+            <div id="cfg-panel-regions" class="cfg-subpanel" style="display:none;">
+              <p class="hint">Click, drag, or resize regions directly on the card preview, or use the controls below.</p>
+              <label class="field">
+                <span>Active Region <small id="cfg-reg-inherit-badge" style="color:var(--gold-light);"></small></span>
+                <select id="cfg-region-select"></select>
+              </label>
+              <div class="btn-row" style="margin-bottom:8px;">
+                <button id="btn-cfg-reg-add" class="btn btn-gold btn-sm">+ Region</button>
+                <button id="btn-cfg-reg-dup" class="btn btn-secondary btn-sm">Duplicate</button>
+                <button id="btn-cfg-reg-del" class="btn btn-secondary btn-sm">Delete</button>
+                <button id="btn-cfg-reg-reset" class="btn btn-secondary btn-sm">Reset</button>
+              </div>
+              <label class="toggle-label" style="margin-bottom:8px;">
+                <input type="checkbox" id="cfg-reg-enabled" checked /> Region Visible
+              </label>
+              <label class="field">
+                <span>Content Binding</span>
+                <select id="cfg-reg-binding-preset"></select>
+                <input type="text" id="cfg-reg-binding" placeholder="auto, field:Solution_Tag, template:{AP_Cost}..." style="margin-top:4px;" />
+              </label>
+              <label class="field">
+                <span>Geometry in Template Units (x, y, w, h)</span>
+                <div class="btn-row">
+                  <input type="number" id="cfg-reg-x" style="width:68px;" title="X" />
+                  <input type="number" id="cfg-reg-y" style="width:68px;" title="Y" />
+                  <input type="number" id="cfg-reg-w" style="width:74px;" title="Width" />
+                  <input type="number" id="cfg-reg-h" style="width:74px;" title="Height" />
+                </div>
+              </label>
+              <div class="btn-row" style="margin-bottom:8px;">
+                <label class="field" style="flex:1;margin:0;">
+                  <span>Fitting Policy</span>
+                  <select id="cfg-reg-fitmode">
+                    <option value="multiline-autofit">Multiline Auto-Fit</option>
+                    <option value="single-line-autofit">Single-Line Auto-Fit</option>
+                    <option value="fixed">Fixed Size (Warn Overflow)</option>
+                  </select>
+                </label>
+                <label class="field" style="width:78px;margin:0;">
+                  <span>Min px</span>
+                  <input type="number" id="cfg-reg-minsize" min="8" max="96" value="20" />
+                </label>
+              </div>
+              <div class="btn-row" style="margin-bottom:8px;">
+                <label class="field" style="flex:1;margin:0;"><span>Padding</span><input type="number" id="cfg-reg-pad" min="0" max="80" value="0" /></label>
+                <label class="field" style="flex:1;margin:0;"><span>Para Sp.</span><input type="number" id="cfg-reg-parasp" min="0" max="60" value="0" /></label>
+              </div>
 
-        <div class="panel-section">
-          <h2>Print Sheet / Deck</h2>
-          <div class="btn-row">
-            <button id="btn-add-to-sheet" class="btn btn-gold btn-sm">+ Add to Sheet</button>
-            <button id="btn-clear-sheet" class="btn btn-secondary btn-sm">Clear Sheet</button>
+              <div style="padding-top:8px;border-top:1px solid var(--border);">
+                <span style="font-size:0.76rem;color:var(--gold-light);font-weight:600;display:block;margin-bottom:6px;">Deck Region Typography</span>
+                <div class="btn-row" style="margin-bottom:6px;">
+                  <select id="cfg-typo-font" style="flex:1;"></select>
+                  <input type="number" id="cfg-typo-size" min="8" max="140" value="40" style="width:68px;" title="Preferred Font Size" />
+                </div>
+                <div class="btn-row" style="margin-bottom:6px;">
+                  <button id="cfg-typo-bold" class="btn btn-secondary btn-sm"><b>B</b></button>
+                  <button id="cfg-typo-italic" class="btn btn-secondary btn-sm"><i>I</i></button>
+                  <button id="cfg-typo-underline" class="btn btn-secondary btn-sm"><u>U</u></button>
+                  <input type="color" id="cfg-typo-color" value="#fae9c3" style="width:32px;height:26px;padding:0;border:none;" />
+                  <select id="cfg-typo-align" style="width:78px;">
+                    <option value="left">Left</option>
+                    <option value="center">Center</option>
+                    <option value="right">Right</option>
+                  </select>
+                  <select id="cfg-typo-valign" style="width:78px;">
+                    <option value="top">Top</option>
+                    <option value="middle">Middle</option>
+                    <option value="bottom">Bottom</option>
+                  </select>
+                </div>
+                <div class="btn-row">
+                  <label class="field" style="flex:1;margin:0;"><span>Line H.</span><input type="number" id="cfg-typo-lh" step="0.05" min="0.8" max="2.5" value="1.15" /></label>
+                  <label class="field" style="flex:1;margin:0;"><span>Letter Sp.</span><input type="number" id="cfg-typo-ls" step="0.5" min="-2" max="20" value="0" /></label>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="btn-row" style="margin-top:6px;">
-            <button id="btn-card-save-json" class="btn btn-secondary btn-sm">Save Deck JSON</button>
-            <label class="btn btn-secondary btn-sm file-btn">
-              Load JSON
-              <input type="file" id="input-card-load-json" accept=".json" hidden />
-            </label>
-            <label class="btn btn-secondary btn-sm file-btn">
-              Import CSV
-              <input type="file" id="input-card-load-csv" accept=".csv,.txt" hidden />
-            </label>
-          </div>
-          <div id="sheet-list" class="sheet-list"></div>
-        </div>
-      </aside>
+        </aside>
 
-      <div class="workspace">
-        <div class="canvas-toolbar" style="justify-content:space-between;">
-          <div class="btn-row" style="align-items:center;">
-            <button id="btn-back-collection" class="btn btn-gold btn-sm">← Back to Collection</button>
-            <button id="btn-prev-card" class="btn btn-secondary btn-sm">‹ Prev</button>
-            <button id="btn-next-card" class="btn btn-secondary btn-sm">Next ›</button>
-            <button id="btn-save-card" class="btn btn-secondary btn-sm">Save Changes</button>
+        <div class="workspace">
+          <div class="canvas-toolbar" style="justify-content:space-between;flex-wrap:wrap;gap:10px;">
+            <div class="btn-row" style="align-items:center;">
+              <button id="btn-cfg-back-deck" class="btn btn-gold btn-sm">← Back to Deck Cards</button>
+              <button id="btn-cfg-back-dm" class="btn btn-secondary btn-sm">Deck Manager</button>
+              <label class="toggle-label" style="margin-left:8px;">
+                Sample Card:
+                <select id="cfg-sample-card" style="max-width:240px;"></select>
+              </label>
+            </div>
+            <div class="btn-row" style="align-items:center;">
+              <label class="toggle-label">
+                <input type="checkbox" id="cfg-show-handles" checked />
+                Visual Region Handles
+              </label>
+              <span id="cfg-region-coord" class="coord-badge">Region: --</span>
+              <span id="cfg-overflow-badge" class="coord-badge" style="display:none;color:#feb2b2;border-color:#e53e3e;">⚠ Overflow</span>
+            </div>
           </div>
-          <label class="toggle-label">
-            <input type="checkbox" id="toggle-sheet-mode" />
-            Preview Full Print Sheet
-          </label>
-        </div>
-        <div class="canvas-stage">
-          <canvas id="card-canvas" width="600" height="420"></canvas>
+          <div class="canvas-stage">
+            <canvas id="deck-config-canvas" width="720" height="540"></canvas>
+          </div>
         </div>
       </div>
+
+      <!-- 4. SIMPLIFIED INDIVIDUAL CARD EDITOR VIEW -->
+      <div id="view-card-editor" class="studio-subview" style="display:none;flex-direction:row;">
+        <aside class="sidebar sidebar-wide">
+          <div class="panel-section">
+            <h2>1. Card Identity &amp; Deck</h2>
+            <div class="btn-row" style="margin-bottom:8px;">
+              <label class="field" style="flex:2;margin:0;">
+                <span>Card Title</span>
+                <input type="text" id="card-title" />
+              </label>
+              <label class="field" style="width:76px;margin:0;">
+                <span>Badge #</span>
+                <input type="text" id="card-number" placeholder="e.g. 1.1" />
+              </label>
+              <label class="field" style="width:58px;margin:0;">
+                <span>Qty</span>
+                <input type="number" id="card-qty" min="1" max="99" value="1" />
+              </label>
+            </div>
+            <label class="field" style="margin-bottom:0;">
+              <span>Belongs to Deck</span>
+              <select id="card-deck-select"></select>
+            </label>
+          </div>
+
+          <div class="panel-section">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;border-bottom:1px solid var(--border);padding-bottom:6px;">
+              <h2 style="margin:0;border:none;padding:0;">2. Structured Gameplay Content</h2>
+              <button id="btn-card-add-custom-field" class="btn btn-secondary btn-sm">+ Field</button>
+            </div>
+            <div id="card-structured-fields"></div>
+            <div class="btn-row" style="margin-top:6px;align-items:center;">
+              <select id="card-insert-symbol" style="flex:1;">
+                <option value="">Insert Gameplay Symbol / Tag...</option>
+              </select>
+              <button id="btn-card-insert-sym" class="btn btn-secondary btn-sm">Insert</button>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <h2>3. Illustration &amp; Symbols</h2>
+            <div class="btn-row" style="margin-bottom:8px;">
+              <button id="btn-copy-preprompt" class="btn btn-gold btn-sm">Copy artwork pre-prompt</button>
+              <label class="btn btn-secondary btn-sm file-btn">
+                Upload Art
+                <input type="file" id="input-card-art" accept="image/*" hidden />
+              </label>
+              <button id="btn-clear-art" class="btn btn-secondary btn-sm">Clear</button>
+            </div>
+            <label class="field">
+              <span>Built-in / Registry Illustration</span>
+              <select id="card-builtin-art">
+                <option value="">-- Pending / Custom Upload --</option>
+              </select>
+            </label>
+            <label class="field" id="field-ornament-slot" style="display:none;">
+              <span>Medallion / Ornament Slot</span>
+              <div class="btn-row">
+                <select id="v1-ornament-slot" style="flex:1;"></select>
+                <select id="v1-ornament-option" style="flex:1;"></select>
+              </div>
+            </label>
+            <label class="field" id="field-surge-variant" style="display:none;">
+              <span>Surge Hazard Emblem</span>
+              <select id="card-surge-variant">
+                <option value="">Auto (from Hazard Colour)</option>
+                <option value="cold">Cold / Snowflake</option>
+                <option value="heat">Heat / Solar</option>
+                <option value="moisture">Moisture / Flood</option>
+                <option value="air">Air Pollution</option>
+              </select>
+            </label>
+          </div>
+
+          <details class="panel-section advanced-details">
+            <summary>Advanced Individual Card Overrides <small id="card-override-indicator" style="color:var(--text-muted);">(Inherited)</small></summary>
+            <div style="margin-top:10px;">
+              <label class="field">
+                <span>Override Visual Template (Card Only)</span>
+                <select id="card-template">
+                  <option value="">Inherit from Deck</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Region Typography Override</span>
+                <select id="typo-target">
+                  <option value="title">Card Title</option>
+                  <option value="cost">Cost / Sliders Band</option>
+                  <option value="effectHeading">Effect Heading</option>
+                  <option value="effect">Gameplay Effect</option>
+                  <option value="number">Number Badge</option>
+                </select>
+              </label>
+              <div class="btn-row" style="margin-bottom:6px;">
+                <select id="typo-font" style="flex:1;"></select>
+                <input type="number" id="typo-size" min="8" max="140" value="40" style="width:64px;" />
+              </div>
+              <div class="btn-row" style="margin-bottom:6px;">
+                <button id="typo-bold" class="btn btn-secondary btn-sm"><b>B</b></button>
+                <button id="typo-italic" class="btn btn-secondary btn-sm"><i>I</i></button>
+                <button id="typo-underline" class="btn btn-secondary btn-sm"><u>U</u></button>
+                <input type="color" id="typo-color" value="#f3dc83" style="width:32px;height:26px;padding:0;border:none;" />
+                <select id="typo-align" style="flex:1;">
+                  <option value="left">Left</option>
+                  <option value="center">Center</option>
+                  <option value="right">Right</option>
+                </select>
+              </div>
+              <div class="btn-row">
+                <label class="field" style="flex:1;margin:0;"><span>Line Sp.</span><input type="number" id="typo-lh" step="0.05" min="0.8" max="2.5" value="1.15" /></label>
+                <label class="field" style="flex:1;margin:0;"><span>Letter Sp.</span><input type="number" id="typo-ls" step="0.5" min="-2" max="15" value="0" /></label>
+                <button id="typo-reset" class="btn btn-secondary btn-sm" style="align-self:flex-end;">Reset to Deck</button>
+              </div>
+            </div>
+          </details>
+
+          <div class="panel-section">
+            <h2>Print Sheet Queue (<span id="sheet-count-badge">0</span>)</h2>
+            <div class="btn-row">
+              <button id="btn-add-to-sheet" class="btn btn-gold btn-sm">+ Add Card</button>
+              <button id="btn-add-deck-to-sheet" class="btn btn-secondary btn-sm">+ Add Deck</button>
+              <button id="btn-clear-sheet" class="btn btn-secondary btn-sm">Clear</button>
+            </div>
+            <div class="btn-row" style="margin-top:6px;">
+              <button id="btn-sheet-prev" class="btn btn-secondary btn-sm">‹ Sheet Page</button>
+              <span id="sheet-page-label" class="coord-badge">1 / 1</span>
+              <button id="btn-sheet-next" class="btn btn-secondary btn-sm">Next Page ›</button>
+            </div>
+            <div id="sheet-list" class="sheet-list"></div>
+          </div>
+        </aside>
+
+        <div class="workspace">
+          <div class="canvas-toolbar" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <div class="btn-row" style="align-items:center;">
+              <button id="btn-back-collection" class="btn btn-gold btn-sm">← Back to Deck</button>
+              <button id="btn-editor-to-dm" class="btn btn-secondary btn-sm">Deck Manager</button>
+              <button id="btn-prev-card" class="btn btn-secondary btn-sm">‹ Prev</button>
+              <button id="btn-next-card" class="btn btn-secondary btn-sm">Next ›</button>
+              <span id="editor-card-id-badge" class="coord-badge">--</span>
+            </div>
+            <div class="btn-row" style="align-items:center;">
+              <span id="typo-overflow-warn" class="coord-badge" style="color:#feb2b2;border-color:#e53e3e;display:none;">⚠ Overflow: Layout Adjustment Needed</span>
+              <button id="btn-dup-card" class="btn btn-secondary btn-sm">Duplicate Card</button>
+              <button id="btn-del-card" class="btn btn-secondary btn-sm" style="display:none;color:#feb2b2;">Delete</button>
+              <label class="toggle-label">
+                <input type="checkbox" id="toggle-sheet-mode" />
+                Print Sheet Preview
+              </label>
+            </div>
+          </div>
+          <div class="canvas-stage">
+            <canvas id="card-canvas" width="720" height="540"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. SEMANTIC SYMBOL DICTIONARY & GLOSSARY VIEW -->
+      <div id="view-symbol-glossary" class="studio-subview" style="display:none;">
+        <div class="canvas-toolbar" style="justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <div class="btn-row" style="align-items:center;">
+            <button id="btn-sym-back-dm" class="btn btn-gold btn-sm">← Deck Manager</button>
+            <span class="coord-badge">Semantic Gameplay Symbol Dictionary (51 Symbols)</span>
+            <select id="sym-filter-cat">
+              <option value="all">All Categories (51)</option>
+              <option value="solution-tag">Solution Tags (36)</option>
+              <option value="role">Player Roles (6)</option>
+              <option value="hazard">Hazards (4)</option>
+              <option value="slider">Gameplay Sliders (4)</option>
+              <option value="resource">Action Points (1)</option>
+            </select>
+            <input type="text" id="sym-search" placeholder="Search symbol or token..." style="width:200px;" />
+          </div>
+          <span class="hint" style="margin:0;">Assign an SVG/PNG icon to any semantic symbol to render it inline across all inheriting cards; unassigned symbols render via text fallback.</span>
+        </div>
+        <div id="symbol-glossary-grid" class="symbol-glossary-grid"></div>
       </div>
     </section>
   </main>
