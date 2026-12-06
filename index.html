@@ -26,98 +26,186 @@
     </nav>
 
     <div class="header-actions" style="display:flex;align-items:center;gap:10px;">
-      <span class="coord-badge" id="app-build-id">Build v2.1.0</span>
+      <span class="coord-badge" id="app-build-id">Build v3.0.0</span>
       <button id="btn-export-png" class="btn btn-gold">Export PNG</button>
     </div>
   </header>
 
   <main class="app-main">
-    <!-- ==================== MAP BUILDER TAB ==================== -->
+    <!-- ==================== MAP BUILDER TAB (PHASE 3 MAP MANAGER & ARCHITECTURAL EDITOR) ==================== -->
     <section id="tab-map-builder" class="tab-panel active">
-      <aside class="sidebar">
-        <div class="panel-section">
-          <h2>Board Settings</h2>
-          <label class="field">
-            <span>Board Title</span>
-            <input type="text" id="map-title" value="1880s Victorian Mid-Terrace House" />
-          </label>
-          <label class="field">
-            <span>Load Chronological Preset</span>
-            <select id="map-preset-select">
-              <option value="">-- Custom / Blank --</option>
+      <!-- 1. GRAPHICAL MAP MANAGER LANDING VIEW (DEFAULT) -->
+      <div id="view-map-manager" class="studio-subview">
+        <div class="canvas-toolbar" style="justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <div class="btn-row" style="align-items:center;">
+            <span id="mm-summary-badge" class="coord-badge">10 Factory Floorplans · 0 Projects</span>
+            <input type="text" id="mm-search-input" placeholder="Search floorplans, eras, or FP IDs..." style="width:240px;" />
+            <select id="mm-filter-select">
+              <option value="all">All Maps</option>
+              <option value="projects">Edited &amp; Custom Projects</option>
+              <option value="factory">Factory Floorplans (10)</option>
+              <option value="archived">Archived Projects</option>
             </select>
-          </label>
-          <div class="btn-row">
-            <button id="btn-map-clear" class="btn btn-secondary btn-sm">Clear Grid</button>
-            <button id="btn-map-save-json" class="btn btn-secondary btn-sm">Save JSON</button>
-            <label class="btn btn-secondary btn-sm file-btn">
-              Load JSON
-              <input type="file" id="input-map-load-json" accept=".json" hidden />
+            <label class="toggle-label">
+              <input type="checkbox" id="mm-show-archived" />
+              Show Archived
             </label>
           </div>
+          <div class="btn-row" style="align-items:center;">
+            <button id="btn-mm-migration-report" class="btn btn-secondary btn-sm">Migration Diagnostics</button>
+            <label class="btn btn-secondary btn-sm file-btn">
+              Import Map JSON
+              <input type="file" id="input-mm-import-json" accept=".json" hidden />
+            </label>
+            <button id="btn-mm-new-blank" class="btn btn-gold btn-sm">+ New Blank Map</button>
+          </div>
         </div>
 
-        <div class="panel-section">
-          <h2>Building Blocks &amp; Objects</h2>
-          <p class="hint">Use <b>Select</b> to move/rotate/resize objects. Hold <b>Alt</b> to bypass snapping.</p>
-          <div class="tool-tabs">
-            <button class="tool-cat-btn active" data-cat="select">Select</button>
-            <button class="tool-cat-btn" data-cat="objects">Objects</button>
-            <button class="tool-cat-btn" data-cat="terrain">Terrain</button>
-            <button class="tool-cat-btn" data-cat="structure">Walls</button>
-            <button class="tool-cat-btn" data-cat="fixtures">Fixtures</button>
-            <button class="tool-cat-btn" data-cat="hazards">Hazards</button>
+        <div id="mm-migration-panel" class="mm-migration-drawer" hidden>
+          <div class="mm-migration-header">
+            <h3>Deterministic v1 → v2 Floorplan Migration Report (FP01–FP10)</h3>
+            <button id="btn-mm-close-report" class="btn btn-secondary btn-sm">Close</button>
           </div>
-          <div id="map-palette" class="palette-grid"></div>
+          <div id="mm-migration-body" class="mm-migration-body"></div>
         </div>
 
-        <div class="panel-section">
-          <h2>Snapping &amp; Selection</h2>
-          <label class="field">
-            <span>Grid Snapping</span>
-            <select id="snap-mode">
-              <option value="0.5" selected>Half-Tile (0.5)</option>
-              <option value="1">Full-Tile (1.0)</option>
-              <option value="0.25">Quarter-Tile (0.25)</option>
-              <option value="0.125">Eighth-Tile (0.125)</option>
-              <option value="0">Free Placement</option>
-            </select>
-          </label>
-          <div class="btn-row">
-            <button id="btn-rotate-block" class="btn btn-secondary btn-sm">Rotate (R): <span id="rotate-angle">0°</span></button>
-            <button id="btn-rotate-fine" class="btn btn-secondary btn-sm">+15°</button>
-            <button id="btn-rotate-45" class="btn btn-secondary btn-sm">+45°</button>
-          </div>
-          <div class="btn-row" style="margin-top:6px;">
-            <button id="btn-obj-forward" class="btn btn-secondary btn-sm">Forward</button>
-            <button id="btn-obj-backward" class="btn btn-secondary btn-sm">Backward</button>
-            <button id="btn-obj-dup" class="btn btn-secondary btn-sm">Duplicate</button>
-            <button id="btn-obj-del" class="btn btn-secondary btn-sm">Delete</button>
-          </div>
-          <label class="field" style="margin-top:8px;">
-            <span>Cell / Room Label</span>
-            <div class="inline-input">
-              <input type="text" id="cell-label-input" placeholder="e.g. Living Room" />
-              <button id="btn-apply-label" class="btn btn-gold btn-sm">Set</button>
+        <div id="map-manager-grid" class="deck-manager-scroll"></div>
+      </div>
+
+      <!-- 2. ARCHITECTURAL MAP EDITOR WORKSPACE -->
+      <div id="view-map-editor" class="studio-subview" style="display:none;">
+        <!-- Permanent Top Editor Toolbar -->
+        <div id="map-editor-toolbar" class="me-toolbar-stack">
+          <!-- Primary Row: Navigation, Title, Persistence, Undo/Redo, Camera & Overlays -->
+          <div class="me-toolbar-row">
+            <div class="me-toolbar-cluster">
+              <button id="btn-me-back" class="btn btn-secondary btn-sm">← Map Manager</button>
+              <input type="text" id="map-title" class="me-title-input" value="1880s Victorian Mid-Terrace House" aria-label="Map Title" />
+              <span id="me-save-status" class="me-save-pill">Saved · Auto-draft</span>
             </div>
-          </label>
-        </div>
-      </aside>
 
-      <div class="workspace">
-        <div class="canvas-toolbar">
-          <span id="map-hover-coord" class="coord-badge">Hover: --</span>
-          <label class="toggle-label">
-            <input type="checkbox" id="toggle-hazard-overlay" checked />
-            Show Hazard Zones
-          </label>
-          <label class="toggle-label">
-            <input type="checkbox" id="toggle-grid-lines" checked />
-            Show Grid Lines
-          </label>
+            <div class="me-toolbar-cluster">
+              <button id="btn-me-undo" class="btn btn-secondary btn-sm" title="Undo (Ctrl+Z)" disabled>↶ Undo</button>
+              <button id="btn-me-redo" class="btn btn-secondary btn-sm" title="Redo (Ctrl+Y / Ctrl+Shift+Z)" disabled>↷ Redo</button>
+            </div>
+
+            <div class="me-toolbar-cluster">
+              <span class="me-cluster-label">View</span>
+              <button id="btn-zoom-out" class="btn btn-secondary btn-sm" title="Zoom Out">−</button>
+              <button id="btn-zoom-reset" class="btn btn-secondary btn-sm" title="Reset Zoom (100%)">100%</button>
+              <button id="btn-zoom-in" class="btn btn-secondary btn-sm" title="Zoom In">+</button>
+              <button id="btn-zoom-fit" class="btn btn-secondary btn-sm" title="Fit Board to Workspace">Fit</button>
+              <button id="btn-zoom-focus" class="btn btn-secondary btn-sm" title="Focus Selected Element">Focus</button>
+            </div>
+
+            <div class="me-toolbar-cluster">
+              <label class="toggle-label">
+                <input type="checkbox" id="toggle-hazard-overlay" checked />
+                Hazards
+              </label>
+              <label class="toggle-label">
+                <input type="checkbox" id="toggle-grid-lines" checked />
+                Grid
+              </label>
+              <button id="btn-map-save-json" class="btn btn-secondary btn-sm" title="Export .map.json">Export JSON</button>
+              <label class="btn btn-secondary btn-sm file-btn" title="Import .map.json or legacy v1 JSON">
+                Import JSON
+                <input type="file" id="input-map-load-json" accept=".json" hidden />
+              </label>
+            </div>
+          </div>
+
+          <!-- Secondary Row: Permanent Spatial Snapping, Angular Constraints, Contextual Snap & Effective Rotation -->
+          <div class="me-toolbar-row me-toolbar-controls">
+            <div class="me-toolbar-cluster" id="spatial-snap-group" role="group" aria-label="Spatial Grid Snapping">
+              <span class="me-cluster-label" title="Tap Ctrl to cycle; hold Alt to bypass temporarily">Grid Snap</span>
+              <button type="button" class="snap-icon-btn" data-snap="1" title="Full Tile (1.0)">
+                <svg viewBox="0 0 18 18" width="15" height="15" aria-hidden="true"><rect x="2" y="2" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+                <span>1</span>
+              </button>
+              <button type="button" class="snap-icon-btn" data-snap="0.5" title="Half Tile (0.5)">
+                <svg viewBox="0 0 18 18" width="15" height="15" aria-hidden="true"><rect x="2" y="2" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="9" y1="2" x2="9" y2="16" stroke="currentColor" stroke-width="1.3"/><line x1="2" y1="9" x2="16" y2="9" stroke="currentColor" stroke-width="1.3"/></svg>
+                <span>½</span>
+              </button>
+              <button type="button" class="snap-icon-btn active" data-snap="0.25" title="Quarter Tile (0.25) — Architectural Default">
+                <svg viewBox="0 0 18 18" width="15" height="15" aria-hidden="true"><rect x="2" y="2" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 2v14M9 2v14M12.5 2v14M2 5.5h14M2 9h14M2 12.5h14" stroke="currentColor" stroke-width="0.9"/></svg>
+                <span>¼</span>
+              </button>
+              <button type="button" class="snap-icon-btn" data-snap="0.125" title="Eighth Tile (0.125) — Fine Grid">
+                <svg viewBox="0 0 18 18" width="15" height="15" aria-hidden="true"><rect x="2" y="2" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4.3 2v14M6.7 2v14M9 2v14M11.3 2v14M13.7 2v14M2 4.3h14M2 6.7h14M2 9h14M2 11.3h14M2 13.7h14" stroke="currentColor" stroke-width="0.65"/></svg>
+                <span>⅛</span>
+              </button>
+              <button type="button" class="snap-icon-btn" data-snap="0" title="Free Placement (Unrestricted)">
+                <svg viewBox="0 0 18 18" width="15" height="15" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.5 2"/><circle cx="9" cy="9" r="1.6" fill="currentColor"/></svg>
+                <span>Free</span>
+              </button>
+            </div>
+
+            <div class="me-toolbar-cluster" id="angle-snap-group" role="group" aria-label="Angular Constraint">
+              <span class="me-cluster-label">Angle</span>
+              <button type="button" class="angle-btn" data-angle="90" title="Orthogonal 90°">90°</button>
+              <button type="button" class="angle-btn active" data-angle="45" title="Architectural 45° (Default)">45°</button>
+              <button type="button" class="angle-btn" data-angle="15" title="Fine 15° Increments">15°</button>
+              <button type="button" class="angle-btn" data-angle="0" title="Unrestricted Free Angle">Free</button>
+            </div>
+
+            <div class="me-toolbar-cluster">
+              <button type="button" id="btn-contextual-snap" class="snap-toggle-btn active" title="Contextual Wall Alignment &amp; Endpoint Joining">
+                ⛓ Wall &amp; Endpoint Snap: ON
+              </button>
+            </div>
+
+            <div class="me-toolbar-cluster">
+              <span class="me-cluster-label">Rotation</span>
+              <span id="rotate-angle" class="coord-badge" title="Effective Rotation">0°</span>
+              <button type="button" id="btn-rot-m45" class="btn btn-secondary btn-sm" title="Rotate -45°">−45°</button>
+              <button type="button" id="btn-rotate-fine" class="btn btn-secondary btn-sm" title="Rotate +15° (Shift+R)">+15°</button>
+              <button type="button" id="btn-rotate-45" class="btn btn-secondary btn-sm" title="Rotate +45°">+45°</button>
+              <button type="button" id="btn-rotate-block" class="btn btn-secondary btn-sm" title="Rotate Step (R)">Rotate (R)</button>
+              <button type="button" id="btn-flip-elem" class="btn btn-secondary btn-sm" title="Flip Door Hinge/Swing or Bay Projection (F)">Flip (F)</button>
+            </div>
+
+            <div class="me-toolbar-cluster" style="margin-left:auto;">
+              <span id="map-hover-coord" class="coord-badge">Cell: --</span>
+            </div>
+          </div>
+
+          <!-- Contextual Selection & Active Tool Inspector Bar -->
+          <div id="me-context-inspector" class="me-context-bar"></div>
         </div>
-        <div class="canvas-stage">
+
+        <!-- Main Unobscured Map Canvas Stage -->
+        <div id="map-canvas-stage" class="me-canvas-stage">
           <canvas id="map-canvas" width="1280" height="720"></canvas>
+        </div>
+
+        <!-- Sims-Style Bottom Graphical Asset Catalogue Dock (No Select Category!) -->
+        <div id="map-catalogue-dock" class="me-catalogue-dock">
+          <div class="me-catalogue-header">
+            <div class="me-cat-tabs" role="tablist" aria-label="Asset Catalogue Categories">
+              <button type="button" class="me-cat-tab active" data-cat="furniture">Furniture</button>
+              <button type="button" class="me-cat-tab" data-cat="architecture">Architecture</button>
+              <button type="button" class="me-cat-tab" data-cat="hvac">Heating &amp; Vent.</button>
+              <button type="button" class="me-cat-tab" data-cat="appliances">Appliances</button>
+              <button type="button" class="me-cat-tab" data-cat="kitchen_bath">Kitchen &amp; Bath</button>
+              <button type="button" class="me-cat-tab" data-cat="exterior">Exterior</button>
+              <button type="button" class="me-cat-tab" data-cat="surfaces">Surfaces</button>
+              <button type="button" class="me-cat-tab" data-cat="gameplay">Gameplay</button>
+            </div>
+
+            <div class="me-cat-tools">
+              <span id="me-active-mode-pill" class="me-mode-pill">Direct Select &amp; Move</span>
+              <button type="button" id="btn-cancel-tool" class="btn btn-secondary btn-sm" hidden>Cancel Tool (Esc)</button>
+              <input type="text" id="cat-search-input" placeholder="Filter catalogue..." style="width:148px;padding:4px 8px;font-size:0.76rem;" />
+              <label class="me-size-control" title="Catalogue Thumbnail Size">
+                <span>Size</span>
+                <input type="range" id="cat-thumb-size" min="84" max="156" step="18" value="108" />
+              </label>
+              <button type="button" id="btn-toggle-dock" class="btn btn-secondary btn-sm" title="Collapse or Expand Asset Dock">▾ Hide Dock</button>
+            </div>
+          </div>
+
+          <div id="map-palette" class="me-catalogue-tray"></div>
         </div>
       </div>
     </section>
