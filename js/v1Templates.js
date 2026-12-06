@@ -20,6 +20,8 @@ export async function initV1ArtworkSystem(onAssetLoaded) {
     })
   );
 
+  if (onAssetLoaded) onAssetLoaded();
+
   // Preload default template layers
   for (const [fam, m] of manifests.entries()) {
     const base = `${V1_BASE}/templates/${fam}`;
@@ -69,9 +71,13 @@ function drawCover(ctx, img, x, y, w, h) {
   ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
 }
 
-export function normalizeManifestStyle(region, regionKey = '') {
+export function normalizeManifestStyle(region, regionKey = '', family = '') {
   if (!region) return { ...DEFAULT_CARD_STYLES.effect };
   const centerVert = regionKey === 'title' || regionKey === 'cost' || regionKey === 'effectHeading' || regionKey === 'number';
+  const defaultFitMode = (regionKey === 'title' && family !== 'remedy')
+    ? 'single-line-autofit'
+    : (regionKey === 'number' ? 'single-line-autofit' : 'multiline-autofit');
+  const defaultMinSize = regionKey === 'title' ? 24 : 20;
   return {
     font: (region.fontFamily || 'Libre Baskerville').split(',')[0].replace(/['"]/g, '').trim(),
     size: region.fontSize || 32,
@@ -83,6 +89,8 @@ export function normalizeManifestStyle(region, regionKey = '') {
     vAlign: region.vAlign || (centerVert ? 'middle' : 'top'),
     lineHeight: region.lineHeight || 1.2,
     letterSpacing: region.letterSpacing || 0,
+    fitMode: region.fitMode || defaultFitMode,
+    minSize: region.minSize || defaultMinSize,
   };
 }
 
@@ -175,7 +183,7 @@ export function renderV1Card(ctx, card, targetX, targetY, targetW, targetH, cust
         else if (key === 'choiceB') textVal = card.choiceB || '';
 
         if (!textVal) return;
-        const baseStyle = normalizeManifestStyle(reg, key);
+        const baseStyle = normalizeManifestStyle(reg, key, family);
         const override = userStyles[key] || {};
         const resolvedStyle = { ...baseStyle, ...override };
         const box = { x: reg.x, y: reg.y, w: reg.width, h: reg.height };

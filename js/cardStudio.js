@@ -430,19 +430,18 @@ export function initCardStudio() {
 
   initV1ArtworkSystem(() => {
     populateBuiltinArtSelector();
+    if (activeCardId) {
+      const cur = catalogueCards.find((c) => c.id === activeCardId);
+      if (cur && builtinArtEl) builtinArtEl.value = cur.artDataUrl || '';
+    }
     syncOrnamentSlots();
+    syncTypoUI();
     render();
     renderExplorer();
   });
 
   renderCatalogue();
   renderExplorer();
-
-  const urlCardId = new URLSearchParams(window.location.search).get('card');
-  if (urlCardId) {
-    const targetCard = catalogueCards.find((c) => c.id === urlCardId);
-    if (targetCard) openCardInEditor(targetCard);
-  }
 
   let artImg = null;
   let artDataUrl = null;
@@ -474,7 +473,7 @@ export function initCardStudio() {
 
   function getEffectiveRegionStyle(key) {
     const m = getV1Manifest(templateEl.value);
-    const base = m?.textRegions?.[key] ? normalizeManifestStyle(m.textRegions[key]) : (DEFAULT_CARD_STYLES[key] || DEFAULT_CARD_STYLES.effect);
+    const base = m?.textRegions?.[key] ? normalizeManifestStyle(m.textRegions[key], key, templateEl.value) : (DEFAULT_CARD_STYLES[key] || DEFAULT_CARD_STYLES.effect);
     return { ...base, ...(cardStyles[key] || {}) };
   }
 
@@ -925,10 +924,17 @@ export function initCardStudio() {
 
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
-      loadArtFromSrc(builtinArtEl ? builtinArtEl.value : null);
+      if (!activeCardId) loadArtFromSrc(builtinArtEl ? builtinArtEl.value : null);
+      else render();
     });
   } else {
-    loadArtFromSrc(builtinArtEl ? builtinArtEl.value : null);
+    if (!activeCardId) loadArtFromSrc(builtinArtEl ? builtinArtEl.value : null);
+  }
+
+  const urlCardId = new URLSearchParams(window.location.search).get('card');
+  if (urlCardId) {
+    const targetCard = catalogueCards.find((c) => c.id === urlCardId);
+    if (targetCard) openCardInEditor(targetCard);
   }
 
   return {
