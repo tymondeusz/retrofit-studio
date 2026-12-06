@@ -4,10 +4,12 @@ import {
   WALL_MATERIALS,
   GAMEPLAY_ELEMENTS,
   preloadAssets,
+  getSceneAssetById,
   getWallMaterial,
 } from './assets.js';
 import {
   MIN_WALL_LENGTH,
+  nextMapEntityId,
   getWallMetrics,
   createCanonicalWall,
   resolveArchitecturalVertex,
@@ -26,10 +28,13 @@ import {
   updateBayWindowAssembly,
   ungroupBayWindowAssembly,
   deleteBayWindowAssembly,
+  resolveFurniturePlacement,
+  computeRotatedLocalResize,
   hitTestOpening,
   hitTestWallEndpoint,
   hitTestWall,
-  projectPointToSegment,
+  hitTestSceneObject,
+  hitTestObjectResizeHandle,
   snapScalar,
 } from './mapGeometry.js';
 import { getMigrationDiagnosticsReport, formatCoordString } from './mapMigration.js';
@@ -38,6 +43,8 @@ import {
   BOARD_W,
   BOARD_H,
   ROW_LABELS,
+  worldToBoardPx,
+  canvasPxToWorld,
   eventToWorld,
   renderMapToCanvas,
   renderMapThumbnail,
@@ -50,6 +57,20 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 }
+
+export const KEYBOARD_SHORTCUTS_REFERENCE = [
+  { keys: 'Click / Drag', action: 'Select and move walls, openings, bay prefabs, or furniture directly' },
+  { keys: 'R / Shift+R', action: 'Rotate active placement or selected object (+step / +15° fine)' },
+  { keys: 'Ctrl (tap)', action: 'Cycle spatial snapping (1 → ½ → ¼ → ⅛ → Free)' },
+  { keys: 'Alt (hold)', action: 'Temporarily bypass spatial, angular, and wall snapping (or detach wall corner)' },
+  { keys: 'F', action: 'Flip door hinge/swing, window sill, bay projection, or flip object 180°' },
+  { keys: 'Enter', action: 'Finish active Connected Wall Pencil chain' },
+  { keys: 'Escape / Right-Click', action: 'Cancel unfinished chain segment, cancel active placement tool, or deselect' },
+  { keys: 'Delete / Backspace', action: 'Targeted deletion of selected element only (preserves terrain & gameplay grid)' },
+  { keys: 'Space + Drag / Middle-Drag', action: 'Pan map canvas' },
+  { keys: 'Mouse Wheel', action: 'Smooth object rotation during placement (or Alt+Wheel on selected object); otherwise cursor-centred canvas zoom' },
+  { keys: 'Ctrl+Z / Ctrl+Y (Ctrl+Shift+Z)', action: 'Undo / Redo completed editing gesture' },
+];
 
 const ARCHITECTURE_CATALOGUE_TOOLS = [
   {
@@ -122,6 +143,22 @@ const ARCHITECTURE_CATALOGUE_TOOLS = [
   },
 ];
 
+function createSurfaceSwatchSvg(mat) {
+  if (mat.pattern === 'kitchen') {
+    return `<svg viewBox="0 0 56 38" width="56" height="38"><rect width="56" height="38" rx="3" fill="${mat.color}"/><path d="M14 0v38M28 0v38M42 0v38M0 12.6h56M0 25.3h56" stroke="rgba(44,122,123,0.32)" stroke-width="1.1"/></svg>`;
+  }
+  if (mat.pattern === 'hall') {
+    return `<svg viewBox="0 0 56 38" width="56" height="38"><rect width="56" height="38" rx="3" fill="${mat.color}"/><rect x="5" y="4" width="46" height="30" fill="none" stroke="rgba(140,98,57,0.4)" stroke-width="1.2"/><polygon points="28,6 48,19 28,32 8,19" fill="none" stroke="rgba(140,98,57,0.4)" stroke-width="1.2"/></svg>`;
+  }
+  if (mat.pattern === 'wood') {
+    return `<svg viewBox="0 0 56 38" width="56" height="38"><rect width="56" height="38" rx="3" fill="${mat.color}"/><path d="M0 9.5h56M0 19h56M0 28.5h56" stroke="rgba(140,98,57,0.24)" stroke-width="1.1"/></svg>`;
+  }
+  if (mat.pattern === 'garden' || mat.pattern === 'hedge') {
+    return `<svg viewBox="0 0 56 38" width="56" height="38"><rect width="56" height="38" rx="3" fill="${mat.color}"/><circle cx="17" cy="14" r="6" fill="rgba(47,133,90,0.28)"/><circle cx="38" cy="24" r="8" fill="rgba(47,133,90,0.28)"/></svg>`;
+  }
+  return `<svg viewBox="0 0 56 38" width="56" height="38"><rect width="56" height="38" rx="3" fill="${mat.color}" stroke="rgba(255,255,255,0.24)"/></svg>`;
+}
+
 export function initMapBuilder() {
   const viewManager = document.getElementById('view-map-manager');
   const viewEditor = document.getElementById('view-map-editor');
@@ -139,6 +176,11 @@ export function initMapBuilder() {
   const saveStatusEl = document.getElementById('me-save-status');
   const btnUndo = document.getElementById('btn-me-undo');
   const btnRedo = document.getElementById('btn-me-redo');
+  const btnZoomOut = document.getElementById('btn-zoom-out');
+  const btnZoomReset = document.getElementById('btn-zoom-reset');
+  const btnZoomIn = document.getElementById('btn-zoom-in');
+  const btnZoomFit = document.getElementById('btn-zoom-fit');
+  const btnZoomFocus = document.getElementById('btn-zoom-focus');
   const toggleHazardEl = document.getElementById('toggle-hazard-overlay');
   const toggleGridEl = document.getElementById('toggle-grid-lines');
   const hoverCoordEl = document.getElementById('map-hover-coord');
@@ -153,7 +195,7 @@ export function initMapBuilder() {
   const btnToggleDock = document.getElementById('btn-toggle-dock');
   const btnContextualSnap = document.getElementById('btn-contextual-snap');
 
-  // State
+  // Editor State (declared before all helpers — zero TDZ)
   const history = new MapHistory(80);
   let activeView = 'manager';
   let currentMap = mapStore.getFactoryMaps()[0];
@@ -162,22 +204,34 @@ export function initMapBuilder() {
   let angleSnap = 45;
   let contextualSnap = true;
   let activeCat = 'furniture';
-  let activeTool = null;
+  let activeTool = null; // No preselected placement tool on editor open!
   let toolRotation = 0;
+  let effectivePreviewRotation = null;
   let doorHingeSide = 'start';
   let doorOpenDir = 1;
   let bayOutwardDir = 1;
   let bayToolConfig = { width: 1.5, depth: 0.375, shoulderAngle: 45, glazing: 'all' };
+  let roomLabelStampText = 'Living Room';
 
   let selection = null; // { kind: 'wall'|'opening'|'assembly'|'object', id }
+  let selectedCell = { r: 0, c: 0 };
   let hoverWorld = null;
   let statusBannerMsg = '';
 
-  // Construction & Drag States
-  let wallPencilDrag = null; // { start, current, wallType }
-  let wallChainState = null; // { vertices: [{x,y}], current: {x,y}, wallType, segmentsAdded: number }
-  let rectRoomDrag = null;   // { start, current, wallType }
-  let archEditDrag = null;   // { kind: 'wall_endpoint'|'wall_move'|'opening_slide', ... }
+  // Gesture & Navigation States
+  let spacePanningHeld = false;
+  let ctrlTapCandidate = false;
+  let wheelAccum = 0;
+  let lastWheelDir = 0;
+  let lastWheelTime = 0;
+
+  let panDrag = null;          // { startClientX, startClientY, origPanX, origPanY }
+  let wallPencilDrag = null;   // { start, current, wallType }
+  let wallChainState = null;   // { vertices, current, wallType, segmentsAdded }
+  let rectRoomDrag = null;     // { start, current, wallType }
+  let archEditDrag = null;     // { kind: 'wall_endpoint'|'wall_move'|'opening_slide', ... }
+  let objectDrag = null;       // { kind: 'move'|'resize', objId, offsetX, offsetY }
+  let cellBrushDrag = null;    // { toolKind: 'surface'|'hazard', ... }
 
   preloadAssets(() => {
     if (activeView === 'manager') refreshManagerThumbnails();
@@ -207,6 +261,12 @@ export function initMapBuilder() {
     if (btnRedo) btnRedo.disabled = !history.canRedo();
   }
 
+  function updateZoomReadout() {
+    if (btnZoomReset) {
+      btnZoomReset.textContent = `${Math.round((camera.zoom || 1) * 100)}%`;
+    }
+  }
+
   function syncToolbarConstraintButtons() {
     document.querySelectorAll('#spatial-snap-group .snap-icon-btn').forEach((btn) => {
       btn.classList.toggle('active', Number(btn.dataset.snap) === spatialSnap);
@@ -223,18 +283,28 @@ export function initMapBuilder() {
   function updateRotationReadout() {
     if (!rotateAngleEl || !currentMap) return;
     let deg = toolRotation;
-    if (selection?.kind === 'wall') {
+    if (typeof effectivePreviewRotation === 'number') {
+      deg = effectivePreviewRotation;
+    } else if (selection?.kind === 'object') {
+      const o = currentMap.sceneObjects.find((item) => item.id === selection.id);
+      if (o) deg = o.rotation || 0;
+    } else if (selection?.kind === 'wall') {
       const w = currentMap.walls.find((item) => item.id === selection.id);
       if (w) deg = getWallMetrics(w).angleDeg;
     } else if (selection?.kind === 'opening') {
       const op = currentMap.openings.find((item) => item.id === selection.id);
       const w = op ? currentMap.walls.find((item) => item.id === op.wallId) : null;
       if (w) deg = getWallMetrics(w).angleDeg;
-    } else if (selection?.kind === 'object') {
-      const o = currentMap.sceneObjects.find((item) => item.id === selection.id);
-      if (o) deg = o.rotation || 0;
     }
     rotateAngleEl.textContent = `${Math.round(((deg % 360) + 360) % 360)}°`;
+  }
+
+  function updateCanvasCursor() {
+    if (!canvas) return;
+    if (panDrag) canvas.style.cursor = 'grabbing';
+    else if (spacePanningHeld) canvas.style.cursor = 'grab';
+    else if (activeTool) canvas.style.cursor = 'crosshair';
+    else canvas.style.cursor = 'default';
   }
 
   function persistCurrentMap(reason = 'Saved · Auto-draft') {
@@ -251,6 +321,59 @@ export function initMapBuilder() {
   }
 
   mapStore.subscribe(() => updateSaveStatusUI());
+
+  // ==================== CAMERA NAVIGATION (ZOOM, PAN, FIT, FOCUS) ====================
+
+  function zoomAroundCanvasPoint(newZoom, canvasX = BOARD_W / 2, canvasY = BOARD_H / 2) {
+    const clamped = Math.max(0.45, Math.min(4.0, newZoom));
+    const oldZoom = camera.zoom || 1;
+    const bx = (canvasX - BOARD_W / 2 - camera.panX) / oldZoom + BOARD_W / 2;
+    const by = (canvasY - BOARD_H / 2 - camera.panY) / oldZoom + BOARD_H / 2;
+    camera.zoom = clamped;
+    camera.panX = canvasX - BOARD_W / 2 - (bx - BOARD_W / 2) * clamped;
+    camera.panY = canvasY - BOARD_H / 2 - (by - BOARD_H / 2) * clamped;
+    updateZoomReadout();
+    drawEditor();
+  }
+
+  function resetCameraView() {
+    camera = { zoom: 1, panX: 0, panY: 0 };
+    updateZoomReadout();
+    drawEditor();
+  }
+
+  function focusSelectedElement() {
+    if (!selection || !currentMap) {
+      resetCameraView();
+      return;
+    }
+    let targetWorld = null;
+    if (selection.kind === 'object') {
+      const o = currentMap.sceneObjects.find((it) => it.id === selection.id);
+      if (o) targetWorld = { x: o.x, y: o.y };
+    } else if (selection.kind === 'wall') {
+      const w = currentMap.walls.find((it) => it.id === selection.id);
+      if (w) targetWorld = { x: (w.x1 + w.x2) / 2, y: (w.y1 + w.y2) / 2 };
+    } else if (selection.kind === 'opening') {
+      const op = currentMap.openings.find((it) => it.id === selection.id);
+      const w = op ? currentMap.walls.find((it) => it.id === op.wallId) : null;
+      if (op && w) {
+        const m = getWallMetrics(w);
+        targetWorld = { x: w.x1 + m.ux * op.offset, y: w.y1 + m.uy * op.offset };
+      }
+    } else if (selection.kind === 'assembly') {
+      const asm = (currentMap.assemblies || []).find((it) => it.id === selection.id);
+      if (asm) targetWorld = { x: asm.cx, y: asm.cy };
+    }
+    if (!targetWorld) return;
+    const bp = worldToBoardPx(targetWorld.x, targetWorld.y);
+    const z = Math.max(camera.zoom || 1, 1.85);
+    camera.zoom = z;
+    camera.panX = -(bp.x - BOARD_W / 2) * z;
+    camera.panY = -(bp.y - BOARD_H / 2) * z;
+    updateZoomReadout();
+    drawEditor();
+  }
 
   // ==================== GRAPHICAL MAP MANAGER ====================
 
@@ -519,14 +642,18 @@ export function initMapBuilder() {
     currentMap = doc;
     history.clear();
     camera = { zoom: 1, panX: 0, panY: 0 };
-    activeCat = 'furniture';
-    activeTool = null; // Default: Furniture catalogue visible, NO active placement tool!
+    activeCat = 'furniture'; // Furniture catalogue visible by default!
+    activeTool = null;       // CRITICAL: No preselected placement tool on editor open!
+    effectivePreviewRotation = null;
     selection = null;
+    selectedCell = { r: 0, c: 0 };
     statusBannerMsg = '';
     wallPencilDrag = null;
     wallChainState = null;
     rectRoomDrag = null;
     archEditDrag = null;
+    objectDrag = null;
+    cellBrushDrag = null;
 
     if (titleInput) titleInput.value = currentMap.name;
     if (toggleHazardEl) toggleHazardEl.checked = currentMap.presentation?.showHazardOverlay ?? true;
@@ -536,6 +663,7 @@ export function initMapBuilder() {
     if (viewManager) viewManager.style.display = 'none';
     if (viewEditor) viewEditor.style.display = 'flex';
 
+    updateZoomReadout();
     syncToolbarConstraintButtons();
     syncCatalogueCategoryTabs();
     renderCatalogue();
@@ -543,6 +671,7 @@ export function initMapBuilder() {
     updateHistoryButtonsUI();
     updateRotationReadout();
     updateContextInspector();
+    updateCanvasCursor();
     drawEditor();
   }
 
@@ -573,7 +702,7 @@ export function initMapBuilder() {
     reader.readAsText(file);
   }
 
-  // ==================== ARCHITECTURAL CATALOGUE & INSPECTOR ====================
+  // ==================== GRAPHICAL ASSET CATALOGUE & TRANSFORMATIONS ====================
 
   function syncCatalogueCategoryTabs() {
     document.querySelectorAll('.me-cat-tab').forEach((btn) => {
@@ -584,16 +713,18 @@ export function initMapBuilder() {
   function setActiveTool(tool) {
     cancelActiveConstructionOnly();
     activeTool = tool;
+    effectivePreviewRotation = null;
     statusBannerMsg = '';
     if (tool) selection = null;
     if (activeModePill) {
-      activeModePill.textContent = tool ? `Tool: ${tool.name}` : 'Direct Select & Move';
+      activeModePill.textContent = tool ? `Placing: ${tool.name}` : 'Direct Select & Move';
       activeModePill.classList.toggle('placing', Boolean(tool));
     }
     if (btnCancelTool) btnCancelTool.hidden = !tool;
     renderCatalogue();
     updateRotationReadout();
     updateContextInspector();
+    updateCanvasCursor();
     drawEditor();
   }
 
@@ -612,7 +743,7 @@ export function initMapBuilder() {
         toolKind: 'scene_asset',
         id: a.id,
         name: a.name,
-        sub: `${a.w}×${a.h} tiles`,
+        sub: `${a.w}×${a.h}t${a.attachment === 'wall-align' ? ' · Wall-align' : ''}`,
         asset: a,
         thumbHtml: `<img src="${a.src}" alt="${escapeHtml(a.name)}" />`,
       }));
@@ -637,17 +768,17 @@ export function initMapBuilder() {
         toolKind: 'surface',
         id: mat.id,
         name: mat.name,
-        sub: 'Cell terrain',
+        sub: 'Drag to paint',
         surfaceId: mat.id,
         color: mat.color,
-        thumbHtml: `<div style="width:100%;height:100%;border-radius:3px;background:${mat.color};border:1px solid rgba(255,255,255,0.28);"></div>`,
+        thumbHtml: createSurfaceSwatchSvg(mat),
       }));
     } else if (activeCat === 'gameplay') {
       items = GAMEPLAY_ELEMENTS.map((g) => ({
         toolKind: 'gameplay',
         id: g.id,
         name: g.name,
-        sub: g.kind === 'start_pawn' ? 'Board origin' : '6×12 Grid property',
+        sub: g.kind === 'start_pawn' ? 'Board origin' : '6×12 Grid cell',
         gameplay: g,
         thumbHtml: `<div style="width:36px;height:36px;border-radius:50%;background:${g.color};border:2px solid #f5f0e1;display:grid;place-items:center;color:#081019;font-weight:800;font-size:0.65rem;">${escapeHtml(g.badge || '◆')}</div>`,
       }));
@@ -676,6 +807,24 @@ export function initMapBuilder() {
     });
   }
 
+  function rotateSelectedOrActiveTool(deltaDeg) {
+    if (selection?.kind === 'object' && currentMap) {
+      history.pushSnapshotBeforeChange(currentMap, 'Rotate object', (doc) => {
+        const obj = doc.sceneObjects.find((o) => o.id === selection.id);
+        if (obj) obj.rotation = (((obj.rotation || 0) + deltaDeg) % 360 + 360) % 360;
+      });
+      persistCurrentMap('Rotated object');
+      updateRotationReadout();
+      updateContextInspector();
+      drawEditor();
+      return;
+    }
+    toolRotation = (((toolRotation + deltaDeg) % 360) + 360) % 360;
+    effectivePreviewRotation = null;
+    updateRotationReadout();
+    drawEditor();
+  }
+
   function deleteSelectedElement() {
     if (!selection || !currentMap) return false;
     if (selection.kind === 'wall') {
@@ -684,6 +833,7 @@ export function initMapBuilder() {
       });
       selection = null;
       persistCurrentMap('Deleted wall segment');
+      updateRotationReadout();
       updateContextInspector();
       drawEditor();
       return true;
@@ -694,6 +844,7 @@ export function initMapBuilder() {
       });
       selection = null;
       persistCurrentMap('Deleted opening');
+      updateRotationReadout();
       updateContextInspector();
       drawEditor();
       return true;
@@ -704,16 +855,18 @@ export function initMapBuilder() {
       });
       selection = null;
       persistCurrentMap('Deleted bay window');
+      updateRotationReadout();
       updateContextInspector();
       drawEditor();
       return true;
     }
     if (selection.kind === 'object') {
-      history.pushSnapshotBeforeChange(currentMap, 'Delete object', (doc) => {
+      history.pushSnapshotBeforeChange(currentMap, 'Delete furniture object', (doc) => {
         doc.sceneObjects = doc.sceneObjects.filter((o) => o.id !== selection.id);
       });
       selection = null;
       persistCurrentMap('Deleted object');
+      updateRotationReadout();
       updateContextInspector();
       drawEditor();
       return true;
@@ -724,7 +877,6 @@ export function initMapBuilder() {
   function flipActiveOrSelected() {
     if (activeTool?.toolKind === 'opening') {
       if (activeTool.openingType === 'door') {
-        // Cycle through all 4 hinge/swing combinations cleanly
         if (doorHingeSide === 'start' && doorOpenDir === 1) doorHingeSide = 'end';
         else if (doorHingeSide === 'end' && doorOpenDir === 1) { doorHingeSide = 'start'; doorOpenDir = -1; }
         else if (doorHingeSide === 'start' && doorOpenDir === -1) doorHingeSide = 'end';
@@ -740,6 +892,10 @@ export function initMapBuilder() {
       bayOutwardDir = bayOutwardDir === 1 ? -1 : 1;
       updateContextInspector();
       drawEditor();
+      return;
+    }
+    if (activeTool?.toolKind === 'scene_asset') {
+      rotateSelectedOrActiveTool(180);
       return;
     }
     if (selection?.kind === 'opening' && currentMap) {
@@ -768,6 +924,10 @@ export function initMapBuilder() {
       persistCurrentMap('Flipped bay projection');
       updateContextInspector();
       drawEditor();
+      return;
+    }
+    if (selection?.kind === 'object') {
+      rotateSelectedOrActiveTool(180);
     }
   }
 
@@ -780,22 +940,22 @@ export function initMapBuilder() {
     // 1. Active Tool Inspector
     if (activeTool) {
       if (activeTool.toolKind === 'wall_pencil') {
-        contextInspectorEl.innerHTML = `<span><b>${escapeHtml(activeTool.name)}:</b> Click &amp; drag between two vertices · Hold <b>Alt</b> to bypass snapping · <b>Esc</b> cancels.</span>${warnHtml}`;
+        contextInspectorEl.innerHTML = `<span><b>${escapeHtml(activeTool.name)}:</b> Click &amp; drag between vertices · Hold <b>Alt</b> to bypass snapping · <b>Esc</b> cancels.</span>${warnHtml}`;
         return;
       }
       if (activeTool.toolKind === 'wall_chain') {
         const count = wallChainState?.vertices?.length || 0;
-        contextInspectorEl.innerHTML = `<span><b>Connected Wall Pencil:</b> Click successive vertices (${count} active) · Snap to start or press <b>Enter</b> to finish · <b>Esc</b> cancels unfinished segment.</span>${warnHtml}`;
+        contextInspectorEl.innerHTML = `<span><b>Connected Wall Pencil:</b> Click vertices (${count} active) · Snap to start or press <b>Enter</b> to finish · <b>Esc</b> cancels unfinished segment only.</span>${warnHtml}`;
         return;
       }
       if (activeTool.toolKind === 'rect_room') {
-        contextInspectorEl.innerHTML = `<span><b>Rectangular Room Builder:</b> Click &amp; drag opposite corners to preview and commit 4 connected walls.</span>${warnHtml}`;
+        contextInspectorEl.innerHTML = `<span><b>Rectangular Room Builder:</b> Click &amp; drag opposite corners to preview and construct 4 connected walls.</span>${warnHtml}`;
         return;
       }
       if (activeTool.toolKind === 'opening') {
         const isDoor = activeTool.openingType === 'door';
         contextInspectorEl.innerHTML = `
-          <span><b>${escapeHtml(activeTool.name)}:</b> Hover any horizontal, vertical, or diagonal wall to attach.</span>
+          <span><b>${escapeHtml(activeTool.name)}:</b> Hover any horizontal, vertical, or diagonal wall to attach &amp; interrupt wall.</span>
           ${isDoor ? `
             <button type="button" id="ctx-door-hinge" class="btn btn-secondary btn-sm">Hinge: ${doorHingeSide === 'start' ? 'Left' : 'Right'}</button>
             <button type="button" id="ctx-door-swing" class="btn btn-secondary btn-sm">Swing: ${doorOpenDir > 0 ? 'Inward (+)' : 'Outward (−)'}</button>
@@ -816,7 +976,7 @@ export function initMapBuilder() {
       }
       if (activeTool.toolKind === 'bay_window') {
         contextInspectorEl.innerHTML = `
-          <span><b>Victorian Bay Prefab:</b> Hover host wall to attach &amp; interrupt wall</span>
+          <span><b>Victorian Bay Prefab:</b> Hover host wall to attach</span>
           <label style="display:inline-flex;align-items:center;gap:4px;">W
             <input type="number" id="ctx-bay-tool-w" min="0.75" max="3.5" step="0.25" value="${bayToolConfig.width}" style="width:58px;padding:2px 5px;" />
           </label>
@@ -848,11 +1008,116 @@ export function initMapBuilder() {
         document.getElementById('ctx-bay-tool-flip')?.addEventListener('click', () => flipActiveOrSelected());
         return;
       }
-      contextInspectorEl.innerHTML = `<span>Active Tool: <b>${escapeHtml(activeTool.name)}</b> · Click map to apply · <b>Esc</b> cancels.</span>${warnHtml}`;
+      if (activeTool.toolKind === 'scene_asset') {
+        contextInspectorEl.innerHTML = `<span><b>Placing ${escapeHtml(activeTool.name)}:</b> Click map to place · Mouse wheel or <b>R</b> rotates · Auto-aligns to diagonal &amp; straight walls when Wall Snap is ON · <b>Esc</b> cancels.</span>${warnHtml}`;
+        return;
+      }
+      if (activeTool.toolKind === 'gameplay' && activeTool.gameplay?.kind === 'room_label') {
+        contextInspectorEl.innerHTML = `
+          <span><b>Room Label Stamp:</b> Click any cell to apply label (leave blank to clear cell label)</span>
+          <input type="text" id="ctx-label-stamp-input" value="${escapeHtml(roomLabelStampText)}" placeholder="e.g. Living Room" style="width:160px;padding:2px 7px;" />
+          ${warnHtml}
+        `;
+        document.getElementById('ctx-label-stamp-input')?.addEventListener('input', (e) => {
+          roomLabelStampText = e.target.value;
+        });
+        return;
+      }
+      if (activeTool.toolKind === 'gameplay') {
+        contextInspectorEl.innerHTML = `
+          <span><b>Gameplay Grid Tool (${escapeHtml(activeTool.name)}):</b> Click or drag across 6×12 cells.</span>
+          <button type="button" id="ctx-clear-all-gameplay" class="btn btn-secondary btn-sm" style="color:#fc8181;">Clear All Hazards &amp; Labels</button>
+          ${warnHtml}
+        `;
+        document.getElementById('ctx-clear-all-gameplay')?.addEventListener('click', () => {
+          if (!window.confirm('Clear all hazard overlays and room labels from the 6×12 gameplay grid? Architecture and furniture will remain untouched.')) return;
+          history.pushSnapshotBeforeChange(currentMap, 'Clear gameplay hazards and labels', (doc) => {
+            doc.grid.forEach((row) => row.forEach((cell) => {
+              cell.hazard = null;
+              cell.label = '';
+            }));
+          });
+          persistCurrentMap('Cleared gameplay overlays');
+          drawEditor();
+        });
+        return;
+      }
+      contextInspectorEl.innerHTML = `<span>Active Tool: <b>${escapeHtml(activeTool.name)}</b> · Click or drag on map · <b>Esc</b> cancels.</span>${warnHtml}`;
       return;
     }
 
-    // 2. Selected Wall Inspector
+    // 2. Selected Furniture / Scene Object Inspector
+    if (selection?.kind === 'object') {
+      const obj = currentMap.sceneObjects.find((o) => o.id === selection.id);
+      if (obj) {
+        const asset = getSceneAssetById(obj.assetId);
+        contextInspectorEl.innerHTML = `
+          <span><b>${escapeHtml(asset?.name || obj.assetId)}:</b> ${obj.w.toFixed(2)}×${obj.h.toFixed(2)}t · ${Math.round(obj.rotation || 0)}°</span>
+          <button type="button" id="ctx-obj-forward" class="btn btn-secondary btn-sm">Forward</button>
+          <button type="button" id="ctx-obj-backward" class="btn btn-secondary btn-sm">Backward</button>
+          <button type="button" id="ctx-obj-dup" class="btn btn-secondary btn-sm">Duplicate</button>
+          <button type="button" id="ctx-obj-reset-size" class="btn btn-secondary btn-sm">Reset Size</button>
+          <button type="button" id="ctx-obj-del" class="btn btn-secondary btn-sm" style="color:#fc8181;">Delete Object</button>
+          <span style="font-size:0.7rem;">Tip: Drag corner handle to resize in local rotated axes; <b>Alt+Wheel</b> rotates smoothly.</span>
+          ${warnHtml}
+        `;
+        document.getElementById('ctx-obj-forward')?.addEventListener('click', () => {
+          const idx = currentMap.sceneObjects.findIndex((o) => o.id === obj.id);
+          if (idx >= 0 && idx < currentMap.sceneObjects.length - 1) {
+            history.pushSnapshotBeforeChange(currentMap, 'Bring object forward', (doc) => {
+              const [it] = doc.sceneObjects.splice(idx, 1);
+              doc.sceneObjects.splice(idx + 1, 0, it);
+            });
+            persistCurrentMap('Reordered object layer');
+            drawEditor();
+          }
+        });
+        document.getElementById('ctx-obj-backward')?.addEventListener('click', () => {
+          const idx = currentMap.sceneObjects.findIndex((o) => o.id === obj.id);
+          if (idx > 0) {
+            history.pushSnapshotBeforeChange(currentMap, 'Send object backward', (doc) => {
+              const [it] = doc.sceneObjects.splice(idx, 1);
+              doc.sceneObjects.splice(idx - 1, 0, it);
+            });
+            persistCurrentMap('Reordered object layer');
+            drawEditor();
+          }
+        });
+        document.getElementById('ctx-obj-dup')?.addEventListener('click', () => {
+          let dupId = null;
+          history.pushSnapshotBeforeChange(currentMap, 'Duplicate object', (doc) => {
+            const src = doc.sceneObjects.find((o) => o.id === obj.id);
+            if (!src) return;
+            const copy = { ...src, id: nextMapEntityId('obj'), x: src.x + 0.25, y: src.y + 0.25 };
+            doc.sceneObjects.push(copy);
+            dupId = copy.id;
+          });
+          if (dupId) {
+            selection = { kind: 'object', id: dupId };
+            persistCurrentMap('Duplicated object');
+            updateContextInspector();
+            drawEditor();
+          }
+        });
+        document.getElementById('ctx-obj-reset-size')?.addEventListener('click', () => {
+          if (!asset) return;
+          history.pushSnapshotBeforeChange(currentMap, 'Reset object footprint', (doc) => {
+            const target = doc.sceneObjects.find((o) => o.id === obj.id);
+            if (target) {
+              target.w = asset.w;
+              target.h = asset.h;
+            }
+          });
+          persistCurrentMap('Reset object size');
+          updateContextInspector();
+          drawEditor();
+        });
+        document.getElementById('ctx-obj-del')?.addEventListener('click', () => deleteSelectedElement());
+        return;
+      }
+    }
+
+    // 3. Selected Wall Inspector
     if (selection?.kind === 'wall') {
       const wall = currentMap.walls.find((w) => w.id === selection.id);
       if (wall) {
@@ -868,7 +1133,7 @@ export function initMapBuilder() {
           </label>
           <button type="button" id="ctx-wall-split" class="btn btn-secondary btn-sm">Split Midpoint</button>
           <button type="button" id="ctx-wall-del" class="btn btn-secondary btn-sm" style="color:#fc8181;">Delete Wall</button>
-          <span style="font-size:0.7rem;">Tip: Drag endpoints or wall body (hold <b>Alt</b> to detach from neighbours).</span>
+          <span style="font-size:0.7rem;">Tip: Drag endpoints or wall body (hold <b>Alt</b> to detach corner).</span>
           ${warnHtml}
         `;
         document.getElementById('ctx-wall-type')?.addEventListener('change', (e) => {
@@ -914,7 +1179,7 @@ export function initMapBuilder() {
       }
     }
 
-    // 3. Selected Opening Inspector
+    // 4. Selected Opening Inspector
     if (selection?.kind === 'opening') {
       const op = currentMap.openings.find((o) => o.id === selection.id);
       if (op) {
@@ -975,7 +1240,7 @@ export function initMapBuilder() {
       }
     }
 
-    // 4. Selected Bay Window Prefab Inspector
+    // 5. Selected Bay Window Prefab Inspector
     if (selection?.kind === 'assembly') {
       const asm = (currentMap.assemblies || []).find((a) => a.id === selection.id);
       if (asm) {
@@ -1043,7 +1308,28 @@ export function initMapBuilder() {
       }
     }
 
-    contextInspectorEl.innerHTML = `<span><b>Direct Manipulation:</b> Click any furniture, wall, door, window, or bay assembly to select &amp; edit, or choose an item from the catalogue below.</span>${warnHtml}`;
+    // 6. Idle Direct Manipulation Mode + Quick Cell Label Editor
+    const cell = currentMap.grid?.[selectedCell.r]?.[selectedCell.c];
+    const cellCoord = `${ROW_LABELS[selectedCell.r] || 'A'}${selectedCell.c + 1}`;
+    contextInspectorEl.innerHTML = `
+      <span><b>Direct Select &amp; Move:</b> Click any furniture, wall, door, window, or bay to edit · Wheel zooms · <b>Space+Drag</b> pans.</span>
+      <span style="margin-left:auto;display:inline-flex;align-items:center;gap:5px;">
+        Cell <b>${cellCoord}</b> Label:
+        <input type="text" id="cell-label-input" value="${escapeHtml(cell?.label || '')}" placeholder="Room label..." style="width:128px;padding:2px 6px;" />
+        <button type="button" id="btn-apply-label" class="btn btn-secondary btn-sm">Set</button>
+      </span>
+      ${warnHtml}
+    `;
+    document.getElementById('btn-apply-label')?.addEventListener('click', () => {
+      const input = document.getElementById('cell-label-input');
+      if (!input || !currentMap.grid?.[selectedCell.r]?.[selectedCell.c]) return;
+      const nextLbl = input.value.trim();
+      history.pushSnapshotBeforeChange(currentMap, `Set label on ${cellCoord}`, (doc) => {
+        doc.grid[selectedCell.r][selectedCell.c].label = nextLbl;
+      });
+      persistCurrentMap(`Updated ${cellCoord} label`);
+      drawEditor();
+    });
   }
 
   // ==================== GHOST PREVIEW & RENDER ====================
@@ -1051,11 +1337,13 @@ export function initMapBuilder() {
   function buildCurrentOverlay() {
     let ghost = null;
     let snapIndicator = null;
+    effectivePreviewRotation = null;
 
     if (wallPencilDrag) {
       const { start, current, wallType } = wallPencilDrag;
       const seg = createCanonicalWall({ id: 'ghost-pencil', x1: start.x, y1: start.y, x2: current.x, y2: current.y, type: wallType });
       const m = getWallMetrics(seg);
+      effectivePreviewRotation = m.angleDeg;
       ghost = {
         kind: 'walls',
         segments: [seg],
@@ -1068,6 +1356,7 @@ export function initMapBuilder() {
       const cur = wallChainState.current;
       const seg = createCanonicalWall({ id: 'ghost-chain', x1: last.x, y1: last.y, x2: cur.x, y2: cur.y, type: wallChainState.wallType });
       const m = getWallMetrics(seg);
+      effectivePreviewRotation = m.angleDeg;
       ghost = {
         kind: 'walls',
         segments: [seg],
@@ -1103,6 +1392,7 @@ export function initMapBuilder() {
           altBypass: Boolean(hoverWorld.altKey),
         });
         if (res) {
+          effectivePreviewRotation = res.angleDeg;
           ghost = { kind: 'opening', opening: res.opening, hostWall: res.hostWall, invalid: !res.valid };
         }
       } else if (activeTool.toolKind === 'bay_window') {
@@ -1113,10 +1403,47 @@ export function initMapBuilder() {
           altBypass: Boolean(hoverWorld.altKey),
         });
         if (res) {
+          effectivePreviewRotation = res.angleDeg;
           ghost = { kind: 'bay_window', geom: res.geom, invalid: !res.valid };
+        }
+      } else if (activeTool.toolKind === 'scene_asset' && activeTool.asset) {
+        const resolved = resolveFurniturePlacement(
+          currentMap,
+          activeTool.asset,
+          hoverWorld.tx,
+          hoverWorld.ty,
+          toolRotation,
+          {
+            spatialSnap,
+            contextualSnap,
+            altBypass: Boolean(hoverWorld.altKey),
+          }
+        );
+        effectivePreviewRotation = resolved.rotation;
+        ghost = {
+          kind: 'object',
+          asset: activeTool.asset,
+          x: resolved.x,
+          y: resolved.y,
+          w: activeTool.asset.w,
+          h: activeTool.asset.h,
+          rotation: resolved.rotation,
+          wallSnapped: resolved.wallSnapped,
+        };
+      } else if (activeTool.toolKind === 'surface' || activeTool.toolKind === 'gameplay') {
+        const r = Math.floor(hoverWorld.ty);
+        const c = Math.floor(hoverWorld.tx);
+        if (r >= 0 && r < currentMap.rows && c >= 0 && c < currentMap.cols) {
+          ghost = {
+            kind: 'cell',
+            cell: { r, c },
+            color: activeTool.color || activeTool.gameplay?.fill || 'rgba(212, 175, 55, 0.3)',
+          };
         }
       }
     }
+
+    updateRotationReadout();
 
     return {
       selection,
@@ -1138,14 +1465,84 @@ export function initMapBuilder() {
     });
   }
 
-  // ==================== ARCHITECTURAL CANVAS POINTER & KEYBOARD INTERACTION ====================
+  function applyCellBrushAt(r, c) {
+    if (!currentMap || r < 0 || r >= currentMap.rows || c < 0 || c >= currentMap.cols) return;
+    const cell = currentMap.grid[r][c];
+    if (activeTool?.toolKind === 'surface') {
+      cell.terrain = activeTool.surfaceId;
+    } else if (activeTool?.toolKind === 'gameplay') {
+      const g = activeTool.gameplay;
+      if (g.kind === 'hazard') {
+        cell.hazard = g.hazardId;
+      } else if (g.kind === 'start_pawn') {
+        currentMap.startCoord = { r, c };
+      } else if (g.kind === 'room_label') {
+        cell.label = roomLabelStampText.trim();
+      }
+    }
+  }
+
+  // ==================== POINTER, WHEEL & KEYBOARD INTERACTION ====================
 
   canvas?.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  canvas?.addEventListener('wheel', (e) => {
+    if (!currentMap) return;
+    ctrlTapCandidate = false;
+    e.preventDefault();
+
+    const shouldRotateObject =
+      !e.ctrlKey &&
+      (activeTool?.toolKind === 'scene_asset' ||
+        Boolean(objectDrag) ||
+        (e.altKey && selection?.kind === 'object'));
+
+    if (shouldRotateObject) {
+      const now = performance.now();
+      if (now - lastWheelTime > 250) wheelAccum = 0;
+      lastWheelTime = now;
+      const mult = e.deltaMode === 1 ? 16 : (e.deltaMode === 2 ? 400 : 1);
+      const dy = e.deltaY * mult;
+      const dir = dy > 0 ? 1 : -1;
+      if (dir !== lastWheelDir) {
+        wheelAccum = 0;
+        lastWheelDir = dir;
+      }
+      wheelAccum += Math.abs(dy);
+      if (wheelAccum >= 55) {
+        wheelAccum = 0;
+        const step = e.shiftKey ? 5 : 15;
+        rotateSelectedOrActiveTool(dir * step);
+      }
+      return;
+    }
+
+    // Contextual Map Navigation: smooth cursor-centred canvas zoom!
+    const pt = eventToWorld(e, canvas, camera);
+    const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+    zoomAroundCanvasPoint((camera.zoom || 1) * factor, pt.canvasX, pt.canvasY);
+  }, { passive: false });
 
   canvas?.addEventListener('mousedown', (e) => {
     if (!currentMap) return;
     const pt = eventToWorld(e, canvas, camera);
     hoverWorld = { ...pt, altKey: e.altKey };
+
+    // Middle-mouse button OR Space + Left-click starts smooth canvas panning
+    if (e.button === 1 || (e.button === 0 && spacePanningHeld)) {
+      e.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      panDrag = {
+        startClientX: e.clientX,
+        startClientY: e.clientY,
+        scaleX: canvas.width / Math.max(1, rect.width),
+        scaleY: canvas.height / Math.max(1, rect.height),
+        origPanX: camera.panX,
+        origPanY: camera.panY,
+      };
+      updateCanvasCursor();
+      return;
+    }
 
     // Right-click cancels active construction or placement tool without deleting any data!
     if (e.button === 2) {
@@ -1238,7 +1635,7 @@ export function initMapBuilder() {
       return;
     }
 
-    // 4. Wall-Attached Windows & Doors
+    // 4. Wall-Attached Openings
     if (activeTool?.toolKind === 'opening') {
       const res = resolveOpeningPlacement(currentMap, pt.tx, pt.ty, {
         type: activeTool.openingType,
@@ -1250,7 +1647,7 @@ export function initMapBuilder() {
         altBypass: e.altKey,
       });
       if (!res || !res.valid) {
-        statusBannerMsg = res?.reason || 'Move cursor onto an eligible wall segment to attach opening.';
+        statusBannerMsg = res?.reason || 'Hover an eligible wall segment to attach opening.';
         updateContextInspector();
         drawEditor();
         return;
@@ -1305,76 +1702,161 @@ export function initMapBuilder() {
       return;
     }
 
-    // 6. Direct Selection & Editing of Existing Architecture (when no placement tool is active)
-    if (!activeTool) {
-      // Check endpoint handle of currently selected wall first
-      if (selection?.kind === 'wall') {
-        const selWall = currentMap.walls.find((w) => w.id === selection.id);
-        const epEnd = hitTestWallEndpoint(selWall, pt.tx, pt.ty, 0.22);
-        if (selWall && epEnd && !selWall.assemblyId) {
-          history.beginGesture(currentMap, 'Move wall endpoint');
-          archEditDrag = {
-            kind: 'wall_endpoint',
-            wallId: selWall.id,
-            endIndex: epEnd,
-            anchor: epEnd === 1 ? { x: selWall.x2, y: selWall.y2 } : { x: selWall.x1, y: selWall.y1 },
-          };
-          return;
-        }
-      }
-
-      // Hit test openings (windows & doors)
-      const hitOp = hitTestOpening(currentMap, pt.tx, pt.ty);
-      if (hitOp) {
-        if (hitOp.assemblyId) {
-          selection = { kind: 'assembly', id: hitOp.assemblyId };
+    // 6. Furniture / Scene Object Placement
+    if (activeTool?.toolKind === 'scene_asset' && activeTool.asset) {
+      const asset = activeTool.asset;
+      const resolved = resolveFurniturePlacement(currentMap, asset, pt.tx, pt.ty, toolRotation, {
+        spatialSnap,
+        contextualSnap,
+        altBypass: e.altKey,
+      });
+      let createdId = null;
+      history.pushSnapshotBeforeChange(currentMap, `Place ${asset.name}`, (doc) => {
+        const obj = {
+          id: nextMapEntityId('obj'),
+          assetId: asset.id,
+          x: resolved.x,
+          y: resolved.y,
+          w: asset.w,
+          h: asset.h,
+          rotation: resolved.rotation,
+        };
+        if (asset.defaultLayerRole === 'underlay') {
+          doc.sceneObjects.unshift(obj);
         } else {
-          selection = { kind: 'opening', id: hitOp.id };
-          history.beginGesture(currentMap, 'Slide opening along wall');
-          archEditDrag = { kind: 'opening_slide', openingId: hitOp.id, wallId: hitOp.wallId };
+          doc.sceneObjects.push(obj);
         }
+        createdId = obj.id;
+      });
+      if (createdId) {
         statusBannerMsg = '';
-        updateRotationReadout();
-        updateContextInspector();
+        persistCurrentMap(`Placed ${asset.name}`);
+      }
+      drawEditor();
+      return;
+    }
+
+    // 7. Surface Materials & Gameplay Grid Brush Tools
+    if (activeTool?.toolKind === 'surface' || activeTool?.toolKind === 'gameplay') {
+      const r = Math.floor(pt.ty);
+      const c = Math.floor(pt.tx);
+      if (r >= 0 && r < currentMap.rows && c >= 0 && c < currentMap.cols) {
+        selectedCell = { r, c };
+        history.beginGesture(currentMap, `Paint ${activeTool.name}`);
+        cellBrushDrag = { active: true };
+        applyCellBrushAt(r, c);
         drawEditor();
+      }
+      return;
+    }
+
+    // 8. DIRECT MANIPULATION MODE (`activeTool === null`) — Available regardless of visible catalogue tab!
+    // 8a. Check active selection transform handles first (object local resize handle or wall endpoint handle)
+    if (selection?.kind === 'object') {
+      const selObj = currentMap.sceneObjects.find((o) => o.id === selection.id);
+      if (selObj && hitTestObjectResizeHandle(selObj, pt.tx, pt.ty)) {
+        history.beginGesture(currentMap, 'Resize object');
+        objectDrag = { kind: 'resize', objId: selObj.id };
         return;
       }
-
-      // Hit test walls (or bay assemblies)
-      const hitW = hitTestWall(currentMap, pt.tx, pt.ty);
-      if (hitW) {
-        if (hitW.wall.assemblyId) {
-          selection = { kind: 'assembly', id: hitW.wall.assemblyId };
-        } else {
-          selection = { kind: 'wall', id: hitW.wall.id };
-          history.beginGesture(currentMap, 'Move wall segment');
-          archEditDrag = {
-            kind: 'wall_move',
-            wallId: hitW.wall.id,
-            lastSnapped: {
-              x: snapScalar(pt.tx, e.altKey ? 0 : spatialSnap),
-              y: snapScalar(pt.ty, e.altKey ? 0 : spatialSnap),
-            },
-          };
-        }
-        statusBannerMsg = '';
-        updateRotationReadout();
-        updateContextInspector();
-        drawEditor();
+    }
+    if (selection?.kind === 'wall') {
+      const selWall = currentMap.walls.find((w) => w.id === selection.id);
+      const epEnd = hitTestWallEndpoint(selWall, pt.tx, pt.ty, 0.22);
+      if (selWall && epEnd && !selWall.assemblyId) {
+        history.beginGesture(currentMap, 'Move wall endpoint');
+        archEditDrag = {
+          kind: 'wall_endpoint',
+          wallId: selWall.id,
+          endIndex: epEnd,
+          anchor: epEnd === 1 ? { x: selWall.x2, y: selWall.y2 } : { x: selWall.x1, y: selWall.y1 },
+        };
         return;
       }
+    }
 
-      // Empty canvas click deselects
-      selection = null;
+    // 8b. Hit-test wall-attached openings
+    const hitOp = hitTestOpening(currentMap, pt.tx, pt.ty);
+    if (hitOp) {
+      if (hitOp.assemblyId) {
+        selection = { kind: 'assembly', id: hitOp.assemblyId };
+      } else {
+        selection = { kind: 'opening', id: hitOp.id };
+        history.beginGesture(currentMap, 'Slide opening along wall');
+        archEditDrag = { kind: 'opening_slide', openingId: hitOp.id, wallId: hitOp.wallId };
+      }
       statusBannerMsg = '';
       updateRotationReadout();
       updateContextInspector();
       drawEditor();
+      return;
     }
+
+    // 8c. Hit-test furniture & scene objects (top-most first)
+    const hitObj = hitTestSceneObject(currentMap, pt.tx, pt.ty);
+    if (hitObj) {
+      selection = { kind: 'object', id: hitObj.id };
+      history.beginGesture(currentMap, 'Move furniture');
+      objectDrag = {
+        kind: 'move',
+        objId: hitObj.id,
+        offsetX: pt.tx - hitObj.x,
+        offsetY: pt.ty - hitObj.y,
+      };
+      statusBannerMsg = '';
+      updateRotationReadout();
+      updateContextInspector();
+      drawEditor();
+      return;
+    }
+
+    // 8d. Hit-test vector walls & bay window assemblies
+    const hitW = hitTestWall(currentMap, pt.tx, pt.ty);
+    if (hitW) {
+      if (hitW.wall.assemblyId) {
+        selection = { kind: 'assembly', id: hitW.wall.assemblyId };
+      } else {
+        selection = { kind: 'wall', id: hitW.wall.id };
+        history.beginGesture(currentMap, 'Move wall segment');
+        archEditDrag = {
+          kind: 'wall_move',
+          wallId: hitW.wall.id,
+          lastSnapped: {
+            x: snapScalar(pt.tx, e.altKey ? 0 : spatialSnap),
+            y: snapScalar(pt.ty, e.altKey ? 0 : spatialSnap),
+          },
+        };
+      }
+      statusBannerMsg = '';
+      updateRotationReadout();
+      updateContextInspector();
+      drawEditor();
+      return;
+    }
+
+    // 8e. Clicking empty floor deselects current element and focuses that cell for optional Room Label editing
+    selection = null;
+    statusBannerMsg = '';
+    const r = Math.floor(pt.ty);
+    const c = Math.floor(pt.tx);
+    if (r >= 0 && r < currentMap.rows && c >= 0 && c < currentMap.cols) {
+      selectedCell = { r, c };
+    }
+    updateRotationReadout();
+    updateContextInspector();
+    drawEditor();
   });
 
   canvas?.addEventListener('mousemove', (e) => {
     if (!currentMap) return;
+
+    if (panDrag) {
+      camera.panX = panDrag.origPanX + (e.clientX - panDrag.startClientX) * panDrag.scaleX;
+      camera.panY = panDrag.origPanY + (e.clientY - panDrag.startClientY) * panDrag.scaleY;
+      drawEditor();
+      return;
+    }
+
     const pt = eventToWorld(e, canvas, camera);
     hoverWorld = { ...pt, altKey: e.altKey };
 
@@ -1385,6 +1867,52 @@ export function initMapBuilder() {
         hoverCoordEl.textContent = `Cell: ${ROW_LABELS[r]}${c + 1} (${pt.tx.toFixed(2)}, ${pt.ty.toFixed(2)})`;
       } else {
         hoverCoordEl.textContent = `Pos: (${pt.tx.toFixed(2)}, ${pt.ty.toFixed(2)})`;
+      }
+    }
+
+    if (cellBrushDrag?.active) {
+      if (r >= 0 && r < currentMap.rows && c >= 0 && c < currentMap.cols) {
+        applyCellBrushAt(r, c);
+        drawEditor();
+      }
+      return;
+    }
+
+    if (objectDrag) {
+      const obj = currentMap.sceneObjects.find((o) => o.id === objectDrag.objId);
+      if (obj) {
+        const asset = getSceneAssetById(obj.assetId) || {};
+        if (objectDrag.kind === 'resize') {
+          const resized = computeRotatedLocalResize(obj, pt.tx, pt.ty, asset.placementConstraints || {});
+          obj.w = resized.w;
+          obj.h = resized.h;
+          drawEditor();
+          return;
+        }
+        if (objectDrag.kind === 'move') {
+          // CRITICAL: Use actual current `(obj.w, obj.h)` rather than default asset footprint!
+          const actualSpec = { ...asset, w: obj.w, h: obj.h };
+          const resolved = resolveFurniturePlacement(
+            currentMap,
+            actualSpec,
+            pt.tx - objectDrag.offsetX,
+            pt.ty - objectDrag.offsetY,
+            obj.rotation || 0,
+            {
+              spatialSnap,
+              contextualSnap,
+              altBypass: e.altKey,
+            }
+          );
+          obj.x = resolved.x;
+          obj.y = resolved.y;
+          if (resolved.wallSnapped) {
+            obj.rotation = resolved.rotation;
+          }
+          updateRotationReadout();
+          drawEditor();
+          return;
+        }
       }
     }
 
@@ -1495,7 +2023,30 @@ export function initMapBuilder() {
   });
 
   window.addEventListener('mouseup', () => {
+    if (panDrag) {
+      panDrag = null;
+      updateCanvasCursor();
+      return;
+    }
     if (!currentMap) return;
+
+    if (cellBrushDrag) {
+      cellBrushDrag = null;
+      if (history.commitGesture(currentMap)) {
+        persistCurrentMap('Updated board cells');
+        updateContextInspector();
+      }
+      drawEditor();
+    }
+
+    if (objectDrag) {
+      objectDrag = null;
+      if (history.commitGesture(currentMap)) {
+        persistCurrentMap('Updated furniture');
+        updateContextInspector();
+      }
+      drawEditor();
+    }
 
     if (wallPencilDrag) {
       const { start, current, wallType } = wallPencilDrag;
@@ -1531,11 +2082,39 @@ export function initMapBuilder() {
     }
   });
 
+  window.addEventListener('blur', () => {
+    ctrlTapCandidate = false;
+    spacePanningHeld = false;
+    panDrag = null;
+    wheelAccum = 0;
+    updateCanvasCursor();
+  });
+
   window.addEventListener('keydown', (e) => {
     if (!isMapEditorActive()) return;
     const tag = document.activeElement?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
 
+    if (e.key === ' ') {
+      e.preventDefault();
+      spacePanningHeld = true;
+      updateCanvasCursor();
+      return;
+    }
+
+    if (e.key === 'Control' && !e.repeat) {
+      ctrlTapCandidate = true;
+      return;
+    }
+    ctrlTapCandidate = false;
+
+    if (e.key === 'Alt' && hoverWorld) {
+      hoverWorld.altKey = true;
+      drawEditor();
+      return;
+    }
+
+    // Undo / Redo shortcuts (never intercept other Ctrl+Key browser shortcuts like Ctrl+R, Ctrl+C, Ctrl+L!)
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
       e.preventDefault();
       if (e.shiftKey) btnRedo?.click();
@@ -1548,17 +2127,29 @@ export function initMapBuilder() {
       return;
     }
     if (e.ctrlKey || e.metaKey) return;
+    if (e.repeat) return;
 
-    if (e.key === 'Enter' && wallChainState) {
+    if (e.key.toLowerCase() === 'r') {
+      const defaultStep =
+        activeTool?.toolKind === 'scene_asset'
+          ? (activeTool.asset?.rotStep || 45)
+          : (angleSnap > 0 ? angleSnap : 45);
+      const step = e.shiftKey ? 15 : defaultStep;
+      rotateSelectedOrActiveTool(step);
+    } else if (e.key.toLowerCase() === 'f') {
+      flipActiveOrSelected();
+    } else if (e.key === 'Enter' && wallChainState) {
       e.preventDefault();
       cancelActiveConstructionOnly();
       updateContextInspector();
       drawEditor();
     } else if (e.key === 'Escape') {
       if (!cancelActiveConstructionOnly()) {
-        if (activeTool) setActiveTool(null);
-        else {
+        if (activeTool) {
+          setActiveTool(null); // Leaves catalogue visible!
+        } else if (selection) {
           selection = null;
+          updateRotationReadout();
           updateContextInspector();
           drawEditor();
         }
@@ -1571,12 +2162,31 @@ export function initMapBuilder() {
         e.preventDefault();
         deleteSelectedElement();
       }
-    } else if (e.key.toLowerCase() === 'f') {
-      flipActiveOrSelected();
     }
   });
 
-  // ==================== TOOLBAR CONTROLS ====================
+  window.addEventListener('keyup', (e) => {
+    if (e.key === ' ') {
+      spacePanningHeld = false;
+      updateCanvasCursor();
+      return;
+    }
+    if (e.key === 'Alt' && hoverWorld) {
+      hoverWorld.altKey = false;
+      drawEditor();
+      return;
+    }
+    if (e.key === 'Control' && ctrlTapCandidate && isMapEditorActive()) {
+      ctrlTapCandidate = false;
+      const order = [1, 0.5, 0.25, 0.125, 0];
+      const idx = order.indexOf(spatialSnap);
+      spatialSnap = order[(idx + 1) % order.length];
+      syncToolbarConstraintButtons();
+      drawEditor();
+    }
+  });
+
+  // ==================== TOOLBAR BUTTON LISTENERS ====================
 
   document.querySelectorAll('#spatial-snap-group .snap-icon-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -1600,7 +2210,20 @@ export function initMapBuilder() {
     drawEditor();
   });
 
+  document.getElementById('btn-rot-m45')?.addEventListener('click', () => rotateSelectedOrActiveTool(-45));
+  document.getElementById('btn-rotate-fine')?.addEventListener('click', () => rotateSelectedOrActiveTool(15));
+  document.getElementById('btn-rotate-45')?.addEventListener('click', () => rotateSelectedOrActiveTool(45));
+  document.getElementById('btn-rotate-block')?.addEventListener('click', () => {
+    const step = angleSnap > 0 ? angleSnap : 45;
+    rotateSelectedOrActiveTool(step);
+  });
   document.getElementById('btn-flip-elem')?.addEventListener('click', () => flipActiveOrSelected());
+
+  btnZoomOut?.addEventListener('click', () => zoomAroundCanvasPoint((camera.zoom || 1) / 1.2));
+  btnZoomIn?.addEventListener('click', () => zoomAroundCanvasPoint((camera.zoom || 1) * 1.2));
+  btnZoomReset?.addEventListener('click', () => resetCameraView());
+  btnZoomFit?.addEventListener('click', () => resetCameraView());
+  btnZoomFocus?.addEventListener('click', () => focusSelectedElement());
 
   mmSearchInput?.addEventListener('input', () => renderMapManager());
   mmFilterSelect?.addEventListener('change', () => renderMapManager());
@@ -1646,6 +2269,7 @@ export function initMapBuilder() {
       if (titleInput) titleInput.value = currentMap.name;
       selection = null;
       persistCurrentMap(`Undid: ${undone}`);
+      updateRotationReadout();
       updateContextInspector();
       drawEditor();
     }
@@ -1658,6 +2282,7 @@ export function initMapBuilder() {
       if (titleInput) titleInput.value = currentMap.name;
       selection = null;
       persistCurrentMap(`Redid: ${redone}`);
+      updateRotationReadout();
       updateContextInspector();
       drawEditor();
     }
@@ -1702,10 +2327,13 @@ export function initMapBuilder() {
 
   canvas?.addEventListener('mouseleave', () => {
     hoverWorld = null;
+    effectivePreviewRotation = null;
     if (hoverCoordEl) hoverCoordEl.textContent = 'Cell: --';
+    updateRotationReadout();
     drawEditor();
   });
 
+  // Initialize landing page: Graphical Map Manager
   showMapManager();
 
   return {
@@ -1725,12 +2353,36 @@ export function initMapBuilder() {
       a.download = `${slug || 'retrofit-map'}.png`;
       a.click();
     },
+    renderExportDataUrl: () => {
+      if (!currentMap) return null;
+      const off = document.createElement('canvas');
+      off.width = BOARD_W;
+      off.height = BOARD_H;
+      renderMapToCanvas(off, currentMap, { isExport: true });
+      return off.toDataURL('image/png');
+    },
     showMapManager,
     openMapInEditor,
     getActiveMap: () => currentMap,
     getStore: () => mapStore,
     getHistory: () => history,
     getActiveView: () => activeView,
+    getActiveTool: () => activeTool,
+    getSelection: () => selection,
+    getCamera: () => ({ ...camera }),
+    setCamera: (nextCam) => {
+      camera = { ...camera, ...nextCam };
+      updateZoomReadout();
+      drawEditor();
+    },
+    canvasPxToWorld: (cx, cy) => canvasPxToWorld(cx, cy, camera),
+    setConstraints: ({ spatial, angle, contextual } = {}) => {
+      if (spatial !== undefined) spatialSnap = Number(spatial);
+      if (angle !== undefined) angleSnap = Number(angle);
+      if (contextual !== undefined) contextualSnap = Boolean(contextual);
+      syncToolbarConstraintButtons();
+      drawEditor();
+    },
     setActiveCategory: (cat) => {
       activeCat = cat;
       syncCatalogueCategoryTabs();
@@ -1743,6 +2395,15 @@ export function initMapBuilder() {
       updateContextInspector();
       drawEditor();
     },
+    setHoverWorldForPreview: (hw) => {
+      hoverWorld = hw;
+      drawEditor();
+    },
+    setWallPencilPreviewForDiag: (drag) => {
+      wallPencilDrag = drag;
+      drawEditor();
+    },
+    deleteSelectedElement,
     drawEditor,
   };
 }

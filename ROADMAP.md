@@ -20,9 +20,9 @@
 | **Stage F (Core)** | Deterministic Migration of `FP01`–`FP10` & Shared Undo/Redo History Stack | **Completed (Stage 1)** | Shared-edge deduplication, collinear wall merging, orphan-opening host wall synthesis with diagnostic ambiguity report, legacy `bay_window` → parametric Victorian Bay Prefab conversion, and gesture-based `MapHistory`. |
 | **Stage C** | Vector Wall Geometry, Simultaneous Spatial/Angular Snapping, 3 Construction Tools & Wall Editing | **Completed (Stage 2)** | Simultaneous spatial (`1`, `1/2`, `1/4`, `1/8`, `Free`) + angular (`90°`, `45°`, `15°`, `Free`) + endpoint-join solver; Wall Pencil, Connected Wall Pencil (`Enter`/`Esc`/polygon close), Rectangular Room Builder, connected endpoint/segment dragging, and wall splitting with opening migration. |
 | **Stage D** | Wall-Attached Windows & Doors + Configurable Projecting Victorian Bay Window Prefab | **Completed (Stage 2)** | Nearest-wall cursor projection on horizontal, vertical, 45°, and freehand walls; solid-wall gap interruption; independent door hinge side & opening direction (`Flip [F]`); configurable Victorian Bay Window prefab (width, depth, shoulder angle, glazing, flip, ungroup). |
-| **Stage B** | Direct Manipulation UX, Removal of `Select` Category, Visual Catalogue & Permanent Toolbar + Zoom/Pan | **In Progress (Next: Stage 3)** | `Select` category removed, visual bottom dock & permanent toolbar active; full direct furniture/surface/gameplay manipulation, zoom/pan camera navigation, and contextual mouse-wheel rotation vs zoom scheduled next. |
-| **Stage E** | Unified Rotation System, Diagonal/Rotated Contextual Furniture Snapping & Local-Space Resizing | **In Progress (Next: Stage 3)** | Pure rotated wall-alignment & local-coordinate resize solvers implemented in `js/mapGeometry.js`; full interactive furniture placement/dragging/resizing & rotation toolbar controls scheduled in Stage 3. |
-| **Stage G** | Automated Geometry/Migration Test Suite & 20 Browser Acceptance Workflows + Visual Screenshots | **Pending (Stage 4)** | Scheduled after Stage 3 completion. |
+| **Stage B** | Direct Manipulation UX, Removal of `Select` Category, Visual Catalogue & Permanent Toolbar + Zoom/Pan | **Completed (Stage 3)** | `Select` category removed; default Furniture dock opens with `activeTool = null`; permanent graphical spatial/angular/contextual snapping & rotation toolbar; cursor-pinned wheel zoom vs placement rotation; `Space+Drag` / Middle-drag pan; `Fit` & `Focus`. |
+| **Stage E** | Unified Rotation System, Diagonal/Rotated Contextual Furniture Snapping & Local-Space Resizing | **Completed (Stage 3)** | Wall-aligned assets snap parallel & offset by true rotated half-extent against horizontal, vertical, and 45°/diagonal walls while preserving resized `(w, h)`; corner resize operates in local rotated axes. |
+| **Stage G** | Automated Geometry/Migration Test Suite & 20 Browser Acceptance Workflows + Visual Screenshots | **In Progress (Next: Stage 4)** | Executing automated test suite and headless Firefox visual verification next. |
 
 ---
 
@@ -32,3 +32,24 @@
 2. **Universal Asset Pack Manager & Licence Compliance Auditing**: Existing bundled SVG assets carry explicit `provenance: 'unverified'` and `licence: 'unverified'` metadata until audited by the upcoming Asset Pack Manager.
 3. **Gameplay Movement & Hazard Rules**: The 6×12 gameplay grid (`Row A–F`, `Col 1–12`), hazard zones, and start coordinates remain strictly separated from fractional/diagonal architectural geometry until official tabletop movement rules are finalised.
 4. **Additional Structural Prefabs**: The parametric assembly architecture (`assemblies[]`) introduced for the Victorian Bay Window will be extended in future milestones to porches, alcoves, and chimney breasts.
+
+
+---
+
+## Map Editor Keyboard & Pointer Shortcuts Reference
+
+All single-key shortcuts are automatically disabled while typing in `<input>`, `<textarea>`, or `<select>` controls, and standard browser shortcuts (`Ctrl+R`, `Ctrl+C`, `Ctrl+V`, `Ctrl+L`, `Ctrl+T`) are never intercepted.
+
+| Shortcut / Gesture | Behaviour |
+| --- | --- |
+| **Left-Click / Drag (No Active Tool)** | Select and directly drag furniture, vector walls, wall endpoints, doors/windows, or bay window prefabs |
+| **`R` / `Shift + R`** | Rotate active placement ghost or selected furniture (`+step` / `+15°` fine increment) |
+| **`Ctrl` (standalone tap)** | Cycle spatial grid snapping (`1` → `1/2` → `1/4` → `1/8` → `Free`) |
+| **`Alt` (hold)** | Temporarily bypass spatial, angular, and contextual wall snapping (or detach shared wall endpoint) |
+| **`F`** | Flip door hinge/swing orientation, window exterior sill side, bay window projection side, or object `180°` |
+| **`Enter`** | Complete active Connected Wall Pencil chain |
+| **`Escape` / Right-Click** | Cancel unfinished chain segment (preserving committed segments), cancel active placement tool (keeping catalogue visible), or deselect |
+| **`Delete` / `Backspace`** | Targeted deletion of selected element only (preserves underlying terrain, hazards, start position, and room labels) |
+| **`Space + Drag` / Middle-Mouse Drag** | Smoothly pan map canvas |
+| **Mouse Wheel** | Smooth rotation (`15°`, `5°` with `Shift`) while placing an object or holding `Alt` over selected furniture; cursor-centred canvas zoom when browsing |
+| **`Ctrl + Z` / `Ctrl + Y` (`Ctrl + Shift + Z`)** | Undo / Redo completed logical user gesture |
