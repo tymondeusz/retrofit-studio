@@ -1,5 +1,5 @@
 import { BUILTIN_CARDS } from './cardPresets.js';
-import { exportSymbolDefinitions, importSymbolDefinitions } from './symbols.js';
+import { exportSymbolDefinitions, importSymbolDefinitions, resetSymbolDefinitionsToFactory } from './symbols.js';
 
 const STORAGE_KEY = 'retrofitStudio.phase2.v2';
 const V1_BASE = 'assets/retrofit-artwork/v1';
@@ -732,7 +732,7 @@ export function createDeckStore() {
       cards: deckCards,
       customTemplate: master && !master.isFactory ? master : null,
       customAssets: Object.values(referencedAssets),
-      symbols: exportSymbolDefinitions().filter((s) => s.customSrc || s.assetId),
+      symbols: exportSymbolDefinitions().filter((s) => s.customSrc || (s.assetId !== s.factoryTileAssetId && (s.assetId || s.factoryTileAssetId))),
     };
   }
 
@@ -858,7 +858,7 @@ export function createDeckStore() {
         customTemplates: nonFactoryTemplates,
         decks,
         cards,
-        symbols: exportSymbolDefinitions().filter((s) => s.customSrc || s.assetId),
+        symbols: exportSymbolDefinitions().filter((s) => s.customSrc || (s.assetId !== s.factoryTileAssetId && (s.assetId || s.factoryTileAssetId))),
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch (err) {
@@ -897,6 +897,7 @@ export function createDeckStore() {
 
   function resetAllToFactory() {
     localStorage.removeItem(STORAGE_KEY);
+    resetSymbolDefinitionsToFactory();
     customAssets.clear();
     for (const [k, v] of masterTemplates.entries()) {
       if (!v.isFactory) masterTemplates.delete(k);

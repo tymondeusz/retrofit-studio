@@ -1,0 +1,896 @@
+[
+  {
+    "cardId": "1.1",
+    "applicationId": "EVT-1.1",
+    "title": "Bay Window Draught & Curtains",
+    "raw": "[Draught-Seal] / [Bay-Shield] / DIY Champ",
+    "solutionSymbolIds": [
+      "solution.draught-seal",
+      "solution.bay-shield"
+    ]
+  },
+  {
+    "cardId": "1.2",
+    "applicationId": "EVT-1.2",
+    "title": "Cold Solid Wall & Lime Lining",
+    "raw": "[Wall-Core] / [Breathable-Wall] / 2 Players",
+    "solutionSymbolIds": [
+      "solution.wall-core",
+      "solution.breathable-wall"
+    ]
+  },
+  {
+    "cardId": "1.3",
+    "applicationId": "EVT-1.3",
+    "title": "Loft Heat Escape & Wool Blanket",
+    "raw": "[Loft-Core] / [Smart-Habit] / 2 Players",
+    "solutionSymbolIds": [
+      "solution.loft-core",
+      "solution.smart-habit"
+    ]
+  },
+  {
+    "cardId": "1.4",
+    "applicationId": "EVT-1.4",
+    "title": "Letterbox Gale & Door Brush",
+    "raw": "[Draught-Seal] / [Perimeter-Seal] / DIY Champ",
+    "solutionSymbolIds": [
+      "solution.draught-seal",
+      "solution.perimeter-seal"
+    ]
+  },
+  {
+    "cardId": "1.5",
+    "applicationId": "EVT-1.5",
+    "title": "Radiator Wall Heat Sink",
+    "raw": "[Heat-Reflect] / [Zone-Control] / DIY Champ",
+    "solutionSymbolIds": [
+      "solution.heat-reflect",
+      "solution.zone-control"
+    ]
+  },
+  {
+    "cardId": "1.6",
+    "applicationId": "EVT-1.6",
+    "title": "Single-Glazed Condensation Chill",
+    "raw": "[Glazing-Core] / [Damp-Routine] / Damp Spec",
+    "solutionSymbolIds": [
+      "solution.glazing-core",
+      "solution.damp-routine"
+    ]
+  },
+  {
+    "cardId": "1.7",
+    "applicationId": "EVT-1.7",
+    "title": "Thermal Bridge Corner Mould",
+    "raw": "[Wall-Core] / [Breathable-Wall] / Damp Spec",
+    "solutionSymbolIds": [
+      "solution.wall-core",
+      "solution.breathable-wall"
+    ]
+  },
+  {
+    "cardId": "1.8",
+    "applicationId": "EVT-1.8",
+    "title": "Uninsulated Floorboard Draught",
+    "raw": "[Perimeter-Seal] / [Smart-Habit] / DIY Champ",
+    "solutionSymbolIds": [
+      "solution.perimeter-seal",
+      "solution.smart-habit"
+    ]
+  },
+  {
+    "cardId": "1.9",
+    "applicationId": "EVT-1.9",
+    "title": "Party Wall Heat Bleed",
+    "raw": "[Wall-Core] / [Thermal-Habit] / 2 Players",
+    "solutionSymbolIds": [
+      "solution.wall-core",
+      "solution.thermal-habit"
+    ]
+  },
+  {
+    "cardId": "1.10",
+    "applicationId": "EVT-1.10",
+    "title": "Porch Airlock Failure",
+    "raw": "[Draught-Seal] / [Perimeter-Seal] / Grant Coord",
+    "solutionSymbolIds": [
+      "solution.draught-seal",
+      "solution.perimeter-seal"
+    ]
+  },
+  {
+    "cardId": "1.11",
+    "applicationId": "EVT-1.11",
+    "title": "Unlagged Hot-Water Cylinder",
+    "raw": "[Pipe-Core] / [Load-Shift] / Renewables Eng",
+    "solutionSymbolIds": [
+      "solution.pipe-core",
+      "solution.load-shift"
+    ]
+  },
+  {
+    "cardId": "1.12",
+    "applicationId": "EVT-1.12",
+    "title": "Sash Frame Rattle & Sealant",
+    "raw": "[Perimeter-Seal] / [Glazing-Core] / DIY Champ",
+    "solutionSymbolIds": [
+      "solution.perimeter-seal",
+      "solution.glazing-core"
+    ]
+  },
+  {
+    "cardId": "2.1",
+    "applicationId": "EVT-2.1",
+    "title": "Airtight Room CO2 Buildup",
+    "raw": "[Trickle-Air] / [MVHR-Core] / Energy Expert",
+    "solutionSymbolIds": [
+      "solution.trickle-air",
+      "solution.mvhr-core"
+    ]
+  },
+  {
+    "cardId": "2.2",
+    "applicationId": "EVT-2.2",
+    "title": "Gas Hob Cooking Fumes",
+    "raw": "[Moisture-Habit] / [Active-Extract] / Damp Spec",
+    "solutionSymbolIds": [
+      "solution.moisture-habit",
+      "solution.active-extract"
+    ]
+  },
+  {
+    "cardId": "2.3",
+    "applicationId": "EVT-2.3",
+    "title": "Rush-Hour Street Smog",
+    "raw": "[Street-Buffer] / [HEPA-Clean] / Env Designer",
+    "solutionSymbolIds": [
+      "solution.street-buffer",
+      "solution.hepa-clean"
+    ]
+  },
+  {
+    "cardId": "2.4",
+    "applicationId": "EVT-2.4",
+    "title": "Stagnant Hallway Air",
+    "raw": "[PIV-Pressure] / [MVHR-Core] / 2 Players",
+    "solutionSymbolIds": [
+      "solution.piv-pressure",
+      "solution.mvhr-core"
+    ]
+  },
+  {
+    "cardId": "2.5",
+    "applicationId": "EVT-2.5",
+    "title": "Sealed-Window VOC Trap",
+    "raw": "[Trickle-Air] / [Bio-Filter] / Energy Expert",
+    "solutionSymbolIds": [
+      "solution.trickle-air",
+      "solution.bio-filter"
+    ]
+  },
+  {
+    "cardId": "2.6",
+    "applicationId": "EVT-2.6",
+    "title": "Old Boiler Flue Backdraught",
+    "raw": "[Heat-Core] / [PIV-Pressure] / Renewables Eng",
+    "solutionSymbolIds": [
+      "solution.heat-core",
+      "solution.piv-pressure"
+    ]
+  },
+  {
+    "cardId": "2.7",
+    "applicationId": "EVT-2.7",
+    "title": "High Pollen & Dust Cloud",
+    "raw": "[HEPA-Clean] / [Bio-Filter] / Env Designer",
+    "solutionSymbolIds": [
+      "solution.hepa-clean",
+      "solution.bio-filter"
+    ]
+  },
+  {
+    "cardId": "2.8",
+    "applicationId": "EVT-2.8",
+    "title": "Wood-Burner / Smoke Inversion",
+    "raw": "[MVHR-Core] / [HEPA-Clean] / 2 Players",
+    "solutionSymbolIds": [
+      "solution.mvhr-core",
+      "solution.hepa-clean"
+    ]
+  },
+  {
+    "cardId": "2.9",
+    "applicationId": "EVT-2.9",
+    "title": "Blocked Trickle Vents",
+    "raw": "[Trickle-Air] / [Damp-Routine] / DIY Champ",
+    "solutionSymbolIds": [
+      "solution.trickle-air",
+      "solution.damp-routine"
+    ]
+  },
+  {
+    "cardId": "2.10",
+    "applicationId": "EVT-2.10",
+    "title": "Underfloor Radon & Damp Gas",
+    "raw": "[PIV-Pressure] / [Damp-Core] / Damp Spec",
+    "solutionSymbolIds": [
+      "solution.piv-pressure",
+      "solution.damp-core"
+    ]
+  },
+  {
+    "cardId": "2.11",
+    "applicationId": "EVT-2.11",
+    "title": "Night-Time Bedroom Stuffiness",
+    "raw": "[Night-Purge] / [Air-Move] / Env Designer",
+    "solutionSymbolIds": [
+      "solution.night-purge",
+      "solution.air-move"
+    ]
+  },
+  {
+    "cardId": "2.12",
+    "applicationId": "EVT-2.12",
+    "title": "Urban Particulate Spike",
+    "raw": "[Street-Buffer] / [HEPA-Clean] / Energy Expert",
+    "solutionSymbolIds": [
+      "solution.street-buffer",
+      "solution.hepa-clean"
+    ]
+  },
+  {
+    "cardId": "3.1",
+    "applicationId": "EVT-3.1",
+    "title": "Bathroom Steam & Extractor",
+    "raw": "[Active-Extract] / [Damp-Routine] / Damp Spec",
+    "solutionSymbolIds": [
+      "solution.active-extract",
+      "solution.damp-routine"
+    ]
+  },
+  {
+    "cardId": "3.2",
+    "applicationId": "EVT-3.2",
+    "title": "Cold-Wall Black Mould Spot",
+    "raw": "[Breathable-Wall] / [Damp-Core] / Damp Spec",
+    "solutionSymbolIds": [
+      "solution.breathable-wall",
+      "solution.damp-core"
+    ]
+  },
+  {
+    "cardId": "3.3",
+    "applicationId": "EVT-3.3",
+    "title": "Overflowing Gutter Downspout",
+    "raw": "[Drain-Prep] / [Water-Core] / DIY Champ",
+    "solutionSymbolIds": [
+      "solution.drain-prep",
+      "solution.water-core"
+    ]
+  },
+  {
+    "cardId": "3.4",
+    "applicationId": "EVT-3.4",
+    "title": "Burst Cold-Water Pipe",
+    "raw": "[Pipe-Core] / [Drain-Prep] / Renewables Eng",
+    "solutionSymbolIds": [
+      "solution.pipe-core",
+      "solution.drain-prep"
+    ]
+  },
+  {
+    "cardId": "3.5",
+    "applicationId": "EVT-3.5",
+    "title": "Concrete Yard Flash Flood",
+    "raw": "[Front-Drain] / [Water-Core] / Env Designer",
+    "solutionSymbolIds": [
+      "solution.front-drain",
+      "solution.water-core"
+    ]
+  },
+  {
+    "cardId": "3.6",
+    "applicationId": "EVT-3.6",
+    "title": "Indoor Laundry Drying Humidity",
+    "raw": "[Moisture-Habit] / [Active-Extract] / Damp Spec",
+    "solutionSymbolIds": [
+      "solution.moisture-habit",
+      "solution.active-extract"
+    ]
+  },
+  {
+    "cardId": "3.7",
+    "applicationId": "EVT-3.7",
+    "title": "Rising Damp at Base Wall",
+    "raw": "[Damp-Core] / [Breathable-Wall] / Damp Spec",
+    "solutionSymbolIds": [
+      "solution.damp-core",
+      "solution.breathable-wall"
+    ]
+  },
+  {
+    "cardId": "3.8",
+    "applicationId": "EVT-3.8",
+    "title": "Slipped Slate Roof Tile",
+    "raw": "[Roof-Core] / [Drain-Prep] / DIY Champ",
+    "solutionSymbolIds": [
+      "solution.roof-core",
+      "solution.drain-prep"
+    ]
+  },
+  {
+    "cardId": "3.9",
+    "applicationId": "EVT-3.9",
+    "title": "Leaking Radiator Valve",
+    "raw": "[Pipe-Core] / [Zone-Control] / Renewables Eng",
+    "solutionSymbolIds": [
+      "solution.pipe-core",
+      "solution.zone-control"
+    ]
+  },
+  {
+    "cardId": "3.10",
+    "applicationId": "EVT-3.10",
+    "title": "Patio Surface Runoff",
+    "raw": "[Water-Core] / [Front-Drain] / Env Designer",
+    "solutionSymbolIds": [
+      "solution.water-core",
+      "solution.front-drain"
+    ]
+  },
+  {
+    "cardId": "3.11",
+    "applicationId": "EVT-3.11",
+    "title": "Window Sill Condensation Pool",
+    "raw": "[Damp-Routine] / [Glazing-Core] / Damp Spec",
+    "solutionSymbolIds": [
+      "solution.damp-routine",
+      "solution.glazing-core"
+    ]
+  },
+  {
+    "cardId": "3.12",
+    "applicationId": "EVT-3.12",
+    "title": "Damp Survey & Lime Remediation",
+    "raw": "[Breathable-Wall] / [Damp-Core] / Damp Spec + 1P",
+    "solutionSymbolIds": [
+      "solution.breathable-wall",
+      "solution.damp-core"
+    ]
+  },
+  {
+    "cardId": "4.1",
+    "applicationId": "EVT-4.1",
+    "title": "South Bedroom Afternoon Glare",
+    "raw": "[Solar-Hack] / [Solar-Film] / Env Designer",
+    "solutionSymbolIds": [
+      "solution.solar-hack",
+      "solution.solar-film"
+    ]
+  },
+  {
+    "cardId": "4.2",
+    "applicationId": "EVT-4.2",
+    "title": "Summer Heat Dome Peak",
+    "raw": "[Night-Purge] / [Air-Move] / Env Designer",
+    "solutionSymbolIds": [
+      "solution.night-purge",
+      "solution.air-move"
+    ]
+  },
+  {
+    "cardId": "4.3",
+    "applicationId": "EVT-4.3",
+    "title": "Hot Loft Radiant Heat",
+    "raw": "[Roof-Core] / [Loft-Core] / 2 Players",
+    "solutionSymbolIds": [
+      "solution.roof-core",
+      "solution.loft-core"
+    ]
+  },
+  {
+    "cardId": "4.4",
+    "applicationId": "EVT-4.4",
+    "title": "Sun-Baked Brick Back Wall",
+    "raw": "[Green-Facade] / [Shade-Core] / Env Designer",
+    "solutionSymbolIds": [
+      "solution.green-facade",
+      "solution.shade-core"
+    ]
+  },
+  {
+    "cardId": "4.5",
+    "applicationId": "EVT-4.5",
+    "title": "Urban Heat Island Night",
+    "raw": "[Night-Purge] / [Mass-Core] / Env Designer",
+    "solutionSymbolIds": [
+      "solution.night-purge",
+      "solution.mass-core"
+    ]
+  },
+  {
+    "cardId": "4.6",
+    "applicationId": "EVT-4.6",
+    "title": "Conservatory / Patio Heat Trap",
+    "raw": "[Shade-Core] / [Solar-Film] / Env Designer",
+    "solutionSymbolIds": [
+      "solution.shade-core",
+      "solution.solar-film"
+    ]
+  },
+  {
+    "cardId": "4.7",
+    "applicationId": "EVT-4.7",
+    "title": "Portable AC Energy Spike",
+    "raw": "[Solar-Core] / [Air-Move] / Energy Expert",
+    "solutionSymbolIds": [
+      "solution.solar-core",
+      "solution.air-move"
+    ]
+  },
+  {
+    "cardId": "4.8",
+    "applicationId": "EVT-4.8",
+    "title": "Humid Tropical Thunderstorm",
+    "raw": "[Night-Purge] / [Active-Extract] / 2 Players",
+    "solutionSymbolIds": [
+      "solution.night-purge",
+      "solution.active-extract"
+    ]
+  },
+  {
+    "cardId": "4.9",
+    "applicationId": "EVT-4.9",
+    "title": "Roof Tile Thermal Expansion",
+    "raw": "[Roof-Core] / [Drain-Prep] / DIY Champ",
+    "solutionSymbolIds": [
+      "solution.roof-core",
+      "solution.drain-prep"
+    ]
+  },
+  {
+    "cardId": "4.10",
+    "applicationId": "EVT-4.10",
+    "title": "South Window Greenhouse Effect",
+    "raw": "[Solar-Film] / [Shade-Core] / Env Designer",
+    "solutionSymbolIds": [
+      "solution.solar-film",
+      "solution.shade-core"
+    ]
+  },
+  {
+    "cardId": "4.11",
+    "applicationId": "EVT-4.11",
+    "title": "Overheated Utility / Plant Room",
+    "raw": "[Mass-Core] / [PIV-Pressure] / Renewables Eng",
+    "solutionSymbolIds": [
+      "solution.mass-core",
+      "solution.piv-pressure"
+    ]
+  },
+  {
+    "cardId": "4.12",
+    "applicationId": "EVT-4.12",
+    "title": "Garden Drought & Dry Soil",
+    "raw": "[Water-Core] / [Green-Facade] / Env Designer",
+    "solutionSymbolIds": [
+      "solution.water-core",
+      "solution.green-facade"
+    ]
+  },
+  {
+    "cardId": "5.1",
+    "applicationId": "EVT-5.1",
+    "title": "Gas Boiler Pilot / Valve Fault",
+    "raw": "[Heat-Core] / [Smart-Habit] / Renewables Eng",
+    "solutionSymbolIds": [
+      "solution.heat-core",
+      "solution.smart-habit"
+    ]
+  },
+  {
+    "cardId": "5.2",
+    "applicationId": "EVT-5.2",
+    "title": "Air-Locked Unbalanced Radiators",
+    "raw": "[Zone-Control] / [Heat-Reflect] / DIY Champ",
+    "solutionSymbolIds": [
+      "solution.zone-control",
+      "solution.heat-reflect"
+    ]
+  },
+  {
+    "cardId": "5.3",
+    "applicationId": "EVT-5.3",
+    "title": "High Boiler Flow Temperature",
+    "raw": "[Smart-Habit] / [Heat-Core] / Renewables Eng",
+    "solutionSymbolIds": [
+      "solution.smart-habit",
+      "solution.heat-core"
+    ]
+  },
+  {
+    "cardId": "5.4",
+    "applicationId": "EVT-5.4",
+    "title": "Cold-Pipe Heat Loss",
+    "raw": "[Pipe-Core] / [Heat-Reflect] / Renewables Eng",
+    "solutionSymbolIds": [
+      "solution.pipe-core",
+      "solution.heat-reflect"
+    ]
+  },
+  {
+    "cardId": "5.5",
+    "applicationId": "EVT-5.5",
+    "title": "Sunny Noon Solar Surplus",
+    "raw": "[Solar-Core] / [Load-Shift] / Energy Expert",
+    "solutionSymbolIds": [
+      "solution.solar-core",
+      "solution.load-shift"
+    ]
+  },
+  {
+    "cardId": "5.6",
+    "applicationId": "EVT-5.6",
+    "title": "Heat Pump Weather Compensation",
+    "raw": "[Heat-Core] + any Blue Tier 2/3",
+    "solutionSymbolIds": [
+      "solution.heat-core"
+    ]
+  },
+  {
+    "cardId": "5.7",
+    "applicationId": "EVT-5.7",
+    "title": "Immersion Heater Left On",
+    "raw": "[Load-Shift] / [Pipe-Core] / Energy Expert",
+    "solutionSymbolIds": [
+      "solution.load-shift",
+      "solution.pipe-core"
+    ]
+  },
+  {
+    "cardId": "5.8",
+    "applicationId": "EVT-5.8",
+    "title": "Annual Boiler Safety Service",
+    "raw": "[Heat-Core] / [PIV-Pressure] / Renewables Eng",
+    "solutionSymbolIds": [
+      "solution.heat-core",
+      "solution.piv-pressure"
+    ]
+  },
+  {
+    "cardId": "5.9",
+    "applicationId": "EVT-5.9",
+    "title": "Zone Heating Schedule Clash",
+    "raw": "[Zone-Control] / [Thermal-Habit] / Energy Expert",
+    "solutionSymbolIds": [
+      "solution.zone-control",
+      "solution.thermal-habit"
+    ]
+  },
+  {
+    "cardId": "5.10",
+    "applicationId": "EVT-5.10",
+    "title": "Greywater Heat Waste",
+    "raw": "[Pipe-Core] / [Moisture-Habit] / Renewables Eng",
+    "solutionSymbolIds": [
+      "solution.pipe-core",
+      "solution.moisture-habit"
+    ]
+  },
+  {
+    "cardId": "5.11",
+    "applicationId": "EVT-5.11",
+    "title": "Battery Inverter Optimization",
+    "raw": "[Solar-Core] / [Load-Shift] / Energy Expert",
+    "solutionSymbolIds": [
+      "solution.solar-core",
+      "solution.load-shift"
+    ]
+  },
+  {
+    "cardId": "5.12",
+    "applicationId": "EVT-5.12",
+    "title": "Hybrid Heating Switchover",
+    "raw": "[Heat-Core] / [Solar-Core] / Renewables + Energy",
+    "solutionSymbolIds": [
+      "solution.heat-core",
+      "solution.solar-core"
+    ]
+  },
+  {
+    "cardId": "6.1",
+    "applicationId": "EVT-6.1",
+    "title": "Ofgem Price Cap Jump",
+    "raw": "[Smart-Habit] / [Zone-Control] / Energy Expert",
+    "solutionSymbolIds": [
+      "solution.smart-habit",
+      "solution.zone-control"
+    ]
+  },
+  {
+    "cardId": "6.2",
+    "applicationId": "EVT-6.2",
+    "title": "Agile Smart Export Window",
+    "raw": "[Solar-Core] / [Load-Shift] / Energy Expert",
+    "solutionSymbolIds": [
+      "solution.solar-core",
+      "solution.load-shift"
+    ]
+  },
+  {
+    "cardId": "6.3",
+    "applicationId": "EVT-6.3",
+    "title": "Peak-Hour Fossil Grid Spike",
+    "raw": "[Load-Shift] / [Solar-Core] / Energy Expert",
+    "solutionSymbolIds": [
+      "solution.load-shift",
+      "solution.solar-core"
+    ]
+  },
+  {
+    "cardId": "6.4",
+    "applicationId": "EVT-6.4",
+    "title": "Standing Charge Increase",
+    "raw": "[Smart-Habit] / Energy Expert or Grant Coord",
+    "solutionSymbolIds": [
+      "solution.smart-habit"
+    ]
+  },
+  {
+    "cardId": "6.5",
+    "applicationId": "EVT-6.5",
+    "title": "Vampire Standby Phantom Load",
+    "raw": "[Smart-Habit] / [Load-Shift] / Energy Expert",
+    "solutionSymbolIds": [
+      "solution.smart-habit",
+      "solution.load-shift"
+    ]
+  },
+  {
+    "cardId": "6.6",
+    "applicationId": "EVT-6.6",
+    "title": "Smart Meter Tariff Audit",
+    "raw": "[Zone-Control] / Energy Expert at Meter",
+    "solutionSymbolIds": [
+      "solution.zone-control"
+    ]
+  },
+  {
+    "cardId": "6.7",
+    "applicationId": "EVT-6.7",
+    "title": "100% Renewable Tariff Switch",
+    "raw": "[Solar-Core] / [Load-Shift] / Energy Expert",
+    "solutionSymbolIds": [
+      "solution.solar-core",
+      "solution.load-shift"
+    ]
+  },
+  {
+    "cardId": "6.8",
+    "applicationId": "EVT-6.8",
+    "title": "Winter Fuel Rationing Alert",
+    "raw": "[Smart-Habit] / [Heat-Reflect] / DIY Champ",
+    "solutionSymbolIds": [
+      "solution.smart-habit",
+      "solution.heat-reflect"
+    ]
+  },
+  {
+    "cardId": "6.9",
+    "applicationId": "EVT-6.9",
+    "title": "Overnight Plunge Pricing",
+    "raw": "[Load-Shift] / [Solar-Core] / Energy Expert",
+    "solutionSymbolIds": [
+      "solution.load-shift",
+      "solution.solar-core"
+    ]
+  },
+  {
+    "cardId": "6.10",
+    "applicationId": "EVT-6.10",
+    "title": "Estimated Bill Overcharge",
+    "raw": "Energy Expert at Meter (1 AP)",
+    "solutionSymbolIds": []
+  },
+  {
+    "cardId": "6.11",
+    "applicationId": "EVT-6.11",
+    "title": "Demand-Flexibility Grid Session",
+    "raw": "Team lowers E by 1 this round",
+    "solutionSymbolIds": []
+  },
+  {
+    "cardId": "6.12",
+    "applicationId": "EVT-6.12",
+    "title": "Time-of-Use Heating Rebate",
+    "raw": "[Zone-Control] / [Thermal-Habit] / Energy Expert",
+    "solutionSymbolIds": [
+      "solution.zone-control",
+      "solution.thermal-habit"
+    ]
+  },
+  {
+    "cardId": "7.1",
+    "applicationId": "EVT-7.1",
+    "title": "Boiler Upgrade Scheme Window",
+    "raw": "[Heat-Core] / Grant Coord or Renewables Eng",
+    "solutionSymbolIds": [
+      "solution.heat-core"
+    ]
+  },
+  {
+    "cardId": "7.2",
+    "applicationId": "EVT-7.2",
+    "title": "Great British Insulation Grant",
+    "raw": "[Wall-Core] / [Loft-Core] / Grant Coord",
+    "solutionSymbolIds": [
+      "solution.wall-core",
+      "solution.loft-core"
+    ]
+  },
+  {
+    "cardId": "7.3",
+    "applicationId": "EVT-7.3",
+    "title": "Local Council Warm Homes Fund",
+    "raw": "[Draught-Seal] / Grant Coord or 2 Players",
+    "solutionSymbolIds": [
+      "solution.draught-seal"
+    ]
+  },
+  {
+    "cardId": "7.4",
+    "applicationId": "EVT-7.4",
+    "title": "0% Green Retrofit Loan",
+    "raw": "Grant Coord (1 AP)",
+    "solutionSymbolIds": []
+  },
+  {
+    "cardId": "7.5",
+    "applicationId": "EVT-7.5",
+    "title": "Clean Air Zone Home Rebate",
+    "raw": "[HEPA-Clean] / [Street-Buffer] / Grant Coord",
+    "solutionSymbolIds": [
+      "solution.hepa-clean",
+      "solution.street-buffer"
+    ]
+  },
+  {
+    "cardId": "7.6",
+    "applicationId": "EVT-7.6",
+    "title": "Green Mortgage Cashback",
+    "raw": "3+ Remedies built / Grant Coord",
+    "solutionSymbolIds": []
+  },
+  {
+    "cardId": "7.7",
+    "applicationId": "EVT-7.7",
+    "title": "Conservation Area Planning Hold",
+    "raw": "[Breathable-Wall] / Grant Coord + Env Designer",
+    "solutionSymbolIds": [
+      "solution.breathable-wall"
+    ]
+  },
+  {
+    "cardId": "7.8",
+    "applicationId": "EVT-7.8",
+    "title": "Flood Resilience & SuDS Grant",
+    "raw": "[Front-Drain] / [Water-Core] / Env Designer",
+    "solutionSymbolIds": [
+      "solution.front-drain",
+      "solution.water-core"
+    ]
+  },
+  {
+    "cardId": "7.9",
+    "applicationId": "EVT-7.9",
+    "title": "Energy Company Obligation (ECO)",
+    "raw": "Grant Coord (1 AP)",
+    "solutionSymbolIds": []
+  },
+  {
+    "cardId": "7.10",
+    "applicationId": "EVT-7.10",
+    "title": "VAT-Free Energy Saving Materials",
+    "raw": "2 Players build Remedies this round",
+    "solutionSymbolIds": []
+  },
+  {
+    "cardId": "7.11",
+    "applicationId": "EVT-7.11",
+    "title": "Community Energy Share Offer",
+    "raw": "2 Players spend 1 AP each",
+    "solutionSymbolIds": []
+  },
+  {
+    "cardId": "7.12",
+    "applicationId": "EVT-7.12",
+    "title": "EPC Rating Upgrade Bonus",
+    "raw": "If C <= 5, Grant Coord (0 AP)",
+    "solutionSymbolIds": []
+  },
+  {
+    "cardId": "8.1",
+    "applicationId": "EVT-8.1",
+    "title": "Street Bulk-Buy Retrofit Co-op",
+    "raw": "2+ Players co-build a Remedy this round",
+    "solutionSymbolIds": []
+  },
+  {
+    "cardId": "8.2",
+    "applicationId": "EVT-8.2",
+    "title": "Library of Things Tool Loan",
+    "raw": "DIY Champ or Grant Coord (1 AP)",
+    "solutionSymbolIds": []
+  },
+  {
+    "cardId": "8.3",
+    "applicationId": "EVT-8.3",
+    "title": "Thermal Imaging Camera Borrow",
+    "raw": "Energy Expert or DIY Champ (1 AP)",
+    "solutionSymbolIds": []
+  },
+  {
+    "cardId": "8.4",
+    "applicationId": "EVT-8.4",
+    "title": "Neighbourhood Draught-Busting Party",
+    "raw": "2+ Players in Blue Zone (1 AP total)",
+    "solutionSymbolIds": []
+  },
+  {
+    "cardId": "8.5",
+    "applicationId": "EVT-8.5",
+    "title": "Local Repair Cafe Volunteer",
+    "raw": "1 Player (1 AP)",
+    "solutionSymbolIds": []
+  },
+  {
+    "cardId": "8.6",
+    "applicationId": "EVT-8.6",
+    "title": "Street Tree & Hedge Planting Day",
+    "raw": "Env Designer + 1 Teammate (1 AP)",
+    "solutionSymbolIds": []
+  },
+  {
+    "cardId": "8.7",
+    "applicationId": "EVT-8.7",
+    "title": "Skill-Share Workshop Night",
+    "raw": "Any Player (1 AP)",
+    "solutionSymbolIds": []
+  },
+  {
+    "cardId": "8.8",
+    "applicationId": "EVT-8.8",
+    "title": "Community Solar Microgrid",
+    "raw": "Renewables Eng + Energy Expert (1 AP)",
+    "solutionSymbolIds": []
+  },
+  {
+    "cardId": "8.9",
+    "applicationId": "EVT-8.9",
+    "title": "Shared Scaffolding & Roof Check",
+    "raw": "2 Players on exterior walls (1 AP)",
+    "solutionSymbolIds": []
+  },
+  {
+    "cardId": "8.10",
+    "applicationId": "EVT-8.10",
+    "title": "Neighbour Heat-Wave Check-In",
+    "raw": "Env Designer or Grant Coord (1 AP)",
+    "solutionSymbolIds": []
+  },
+  {
+    "cardId": "8.11",
+    "applicationId": "EVT-8.11",
+    "title": "Tool-Swap & Material Freecycle",
+    "raw": "1 Player (1 AP)",
+    "solutionSymbolIds": []
+  },
+  {
+    "cardId": "8.12",
+    "applicationId": "EVT-8.12",
+    "title": "Open Eco-Home Showcase Tour",
+    "raw": "If Com >= +1, Grant Coord (0 AP)",
+    "solutionSymbolIds": []
+  }
+]

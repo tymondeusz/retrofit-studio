@@ -1,3 +1,4 @@
+import { GAMEPLAY_SYMBOL_ARTWORK } from './gameplaySymbolArtwork.js';
 // Semantic Gameplay Symbol Dictionary & Inline Mixed-Content Tokenizer
 // Prepares Retrofit Studio for functional gameplay symbol artwork ingestion
 // while providing accessible textual fallbacks and mixed text+icon measurement.
@@ -66,7 +67,18 @@ export const INITIAL_RETROFIT_SYMBOLS = [
 ];
 
 const symbolDict = new Map();
-INITIAL_RETROFIT_SYMBOLS.forEach((s) => symbolDict.set(s.id, { ...s, alternatives: [] }));
+export function resetSymbolDefinitionsToFactory() {
+  symbolDict.clear();
+  INITIAL_RETROFIT_SYMBOLS.forEach((s) => {
+    const art = GAMEPLAY_SYMBOL_ARTWORK[s.id];
+    symbolDict.set(s.id, {
+      ...s,
+      ...(art ? { assetId: art.tile, color: art.color, factoryTileAssetId: art.tile, factoryInkAssetId: art.ink, sourceArtworkId: art.sourceArtworkId } : {}),
+      alternatives: art ? [{ assetId: art.ink, label: 'Dark ink' }] : [],
+    });
+  });
+}
+resetSymbolDefinitionsToFactory();
 
 const symbolImageCache = new Map();
 

@@ -1958,6 +1958,7 @@ export function initCardStudio() {
             Assign SVG/PNG
             <input type="file" accept=".svg,.png,.webp,image/*" hidden />
           </label>
+          ${sym.factoryTileAssetId ? '<button type="button" class="btn btn-secondary btn-sm act-tile-sym">Review tile</button><button type="button" class="btn btn-secondary btn-sm act-ink-sym">Review ink</button>' : ''}
           ${iconUrl ? '<button type="button" class="btn btn-secondary btn-sm act-clr-sym">Use Text Fallback</button>' : ''}
         </div>
       `;
@@ -1973,6 +1974,13 @@ export function initCardStudio() {
           alert(err.message);
         }
       });
+      const selectFactoryVariant = (assetId) => {
+        updateSymbolDefinition(sym.id, { assetId, customSrc: null }, () => refreshActiveView());
+        store.saveState();
+        renderSymbolGlossary();
+      };
+      box.querySelector('.act-tile-sym')?.addEventListener('click', () => selectFactoryVariant(sym.factoryTileAssetId));
+      box.querySelector('.act-ink-sym')?.addEventListener('click', () => selectFactoryVariant(sym.factoryInkAssetId));
       box.querySelector('.act-clr-sym')?.addEventListener('click', () => {
         updateSymbolDefinition(sym.id, { assetId: null, customSrc: null });
         store.saveState();
