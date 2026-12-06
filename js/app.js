@@ -1,6 +1,7 @@
 import { initMapBuilder } from './mapBuilder.js';
 import { initCardStudio } from './cardStudio.js';
 import { runPhase2DiagnosticMode } from './phase2Diagnostics.js';
+import { runPhase3DiagnosticMode } from './phase3Diagnostics.js';
 
 let activeTab = 'map-builder';
 
@@ -30,6 +31,11 @@ const cardApi = initCardStudio();
 const diagMode = new URLSearchParams(window.location.search).get('diag');
 if (diagMode) {
   runPhase2DiagnosticMode(diagMode, cardApi);
+}
+
+const mapDiagMode = new URLSearchParams(window.location.search).get('mapdiag');
+if (mapDiagMode) {
+  runPhase3DiagnosticMode(mapDiagMode, mapApi, cardApi);
 }
 
 document.getElementById('btn-export-png').addEventListener('click', () => {

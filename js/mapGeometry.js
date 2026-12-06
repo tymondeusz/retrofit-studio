@@ -1181,7 +1181,7 @@ export function attachBayWindowToWall(mapDoc, {
   const wRight = createCanonicalWall({
     id: `${id}-w-right`,
     x1: geom.v2.x,
-    y2: geom.v2.y,
+    y1: geom.v2.y,
     x2: geom.v3.x,
     y2: geom.v3.y,
     type,

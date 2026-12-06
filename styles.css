@@ -1101,3 +1101,7 @@ canvas {
   opacity: 0.42;
   cursor: not-allowed;
 }
+
+[hidden] {
+  display: none !important;
+}
