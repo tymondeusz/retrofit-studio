@@ -143,31 +143,41 @@ export function tokenizeMixedParagraph(para, options = {}) {
   if (!para) return [];
   const { byToken } = buildTokenizerInfo();
 
+  let working = para;
+  const units = [];
+
+  // Extract leading structured field label (e.g. "Immediate:", "Escalation:", "Match:", "Reward:", "Trade-off:")
+  const leadMatch = /^(Immediate:|Escalation:|Match:|Reward:|Trade-off:|Effect:|Hazard:|Shocks:)\s*/.exec(working);
+  if (leadMatch) {
+    units.push({ isSpace: false, atoms: [{ type: 'label', text: leadMatch[1] }] });
+    working = working.slice(leadMatch[0].length);
+    if (working.length > 0) {
+      units.push({ isSpace: true, atoms: [{ type: 'text', text: ' ' }] });
+    }
+  }
+
   // Pattern matches:
   // 1. Explicit semantic symbol embed syntax {{sym:id}}
   // 2. Bracketed tags like [Draught-Seal] or [B]
   // 3. Slider + signed value pairs: (C|E|Com)\s+[+\-−]?\d+ or £\s+[+\-−]?£?[\d,]+
   // 4. Number + AP pairs: \d+\s+AP
-  // 5. Role names (DIY Champ, Damp Spec, Energy Expert, Env Designer, Grant Coord, Renewables Eng)
-  const pattern = /(\{\{sym:[a-z0-9.\-_]+\}\}|\[[A-Za-z0-9\-]+\]|\b(?:Com|C|E)\s+[+\-−]?\d+|£\s+[+\-−]?£?[\d,]+|\b\d+\s+AP\b|\b(?:DIY Champ|Damp Spec|Energy Expert|Env Designer|Grant Coord|Renewables Eng)\b)/g;
+  // 5. Inline pipe-separated field labels like "| Escalation:"
+  // 6. Role names (DIY Champ, Damp Spec, Energy Expert, Env Designer, Grant Coord, Renewables Eng)
+  const pattern = /(\{\{sym:[a-z0-9.\-_]+\}\}|\[[A-Za-z0-9\-]+\]|\b(?:Com|C|E)\s+[+\-−]?\d+|£\s+[+\-−]?£?[\d,]+|\b\d+\s+AP\b|\b(?:Escalation:|Immediate:|Reward:|Match:)|\b(?:DIY Champ|Damp Spec|Energy Expert|Env Designer|Grant Coord|Renewables Eng)\b)/g;
 
   const segments = [];
   let lastIdx = 0;
   let match;
-  while ((match = pattern.exec(para)) !== null) {
+  while ((match = pattern.exec(working)) !== null) {
     if (match.index > lastIdx) {
-      segments.push({ raw: para.slice(lastIdx, match.index), special: false });
+      segments.push({ raw: working.slice(lastIdx, match.index), special: false });
     }
     segments.push({ raw: match[0], special: true });
     lastIdx = pattern.lastIndex;
   }
-  if (lastIdx < para.length) {
-    segments.push({ raw: para.slice(lastIdx), special: false });
+  if (lastIdx < working.length) {
+    segments.push({ raw: working.slice(lastIdx), special: false });
   }
-
-  // Convert into word-level wrapping units, where each unit is an array of inline atoms:
-  // { type: 'text', text } or { type: 'symbol', symbol, suffixText, prefixText }
-  const units = [];
 
   const pushTextWords = (str) => {
     const parts = str.split(/(\s+)/);
@@ -192,6 +202,11 @@ export function tokenizeMixedParagraph(para, options = {}) {
       return;
     }
     const raw = seg.raw;
+    // 0. Inline field label
+    if (/^(Escalation:|Immediate:|Reward:|Match:)$/.test(raw)) {
+      units.push({ isSpace: false, atoms: [{ type: 'label', text: raw }] });
+      return;
+    }
     // 1. Explicit {{sym:id}}
     if (raw.startsWith('{{sym:') && raw.endsWith('}}')) {
       const id = raw.slice(6, -2);
@@ -213,8 +228,8 @@ export function tokenizeMixedParagraph(para, options = {}) {
       units.push({
         isSpace: false,
         atoms: [
-          { type: 'symbol', symbol: sym },
-          { type: 'text', text: `\u00A0${sliderMatch[2]}` },
+          { type: 'symbol', symbol: sym, boldFallback: true },
+          { type: 'value', text: `\u00A0${sliderMatch[2]}` },
         ],
       });
       return;
@@ -225,8 +240,8 @@ export function tokenizeMixedParagraph(para, options = {}) {
       units.push({
         isSpace: false,
         atoms: [
-          { type: 'text', text: `${apMatch[1]}\u00A0` },
-          { type: 'symbol', symbol: byToken.get('AP') },
+          { type: 'value', text: `${apMatch[1]}\u00A0` },
+          { type: 'symbol', symbol: byToken.get('AP'), boldFallback: true },
         ],
       });
       return;

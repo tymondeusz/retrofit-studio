@@ -1,7 +1,7 @@
 import { BUILTIN_CARDS } from './cardPresets.js';
 import { exportSymbolDefinitions, importSymbolDefinitions } from './symbols.js';
 
-const STORAGE_KEY = 'retrofitStudio.phase2.v1';
+const STORAGE_KEY = 'retrofitStudio.phase2.v2';
 const V1_BASE = 'assets/retrofit-artwork/v1';
 
 // Deterministic fast hash for asset deduplication
@@ -87,12 +87,12 @@ export function sanitizeSvgMarkup(svgText, fallbackWidth = 1440, fallbackHeight 
   };
 }
 
-function createEmptyPreset() {
+function createEmptyPreset(slotReplacements = {}) {
   return {
     layerOverrides: {}, // { [layerId]: { enabled, assetId, customSrc, x, y, width, height, fit, rotation, mirrorX, mirrorY } }
     addedLayers: [],    // [{ id, label, kind, assetId, customSrc, placementRect, fit, rotation, mirrorX, mirrorY, enabled, insertBeforeText }]
     layerOrder: null,   // optional array of layer IDs
-    slotReplacements: {},
+    slotReplacements: { ...slotReplacements },
     variantSelections: {},
     paletteOverrides: {},
     apertureOverride: null,
@@ -106,15 +106,15 @@ function createEmptyPreset() {
 
 function buildInitialRetrofitDecksAndCards(sourceCards) {
   const decks = [
-    // 8 Landscape Event Category Subdecks (96 cards total)
-    { id: 'deck-evt-1', name: '1. Insulation & Thermal Envelope', group: 'Landscape Events', sourceCategory: 'Insulation & Thermal Envelope', sourceTable: 'events', masterTemplateId: 'challenge-red-deco-v1', archived: false, designPreset: createEmptyPreset() },
-    { id: 'deck-evt-2', name: '2. Ventilation & Indoor Air Quality', group: 'Landscape Events', sourceCategory: 'Ventilation & Indoor Air Quality', sourceTable: 'events', masterTemplateId: 'challenge-red-deco-v1', archived: false, designPreset: createEmptyPreset() },
-    { id: 'deck-evt-3', name: '3. Moisture, Damp & Drainage', group: 'Landscape Events', sourceCategory: 'Moisture, Damp & Drainage', sourceTable: 'events', masterTemplateId: 'challenge-red-deco-v1', archived: false, designPreset: createEmptyPreset() },
-    { id: 'deck-evt-4', name: '4. Overheating & Solar Gain', group: 'Landscape Events', sourceCategory: 'Overheating & Solar Gain', sourceTable: 'events', masterTemplateId: 'challenge-red-deco-v1', archived: false, designPreset: createEmptyPreset() },
-    { id: 'deck-evt-5', name: '5. Heating & Renewable Systems', group: 'Landscape Events', sourceCategory: 'Heating & Renewable Systems', sourceTable: 'events', masterTemplateId: 'challenge-red-deco-v1', archived: false, designPreset: createEmptyPreset() },
-    { id: 'deck-evt-6', name: '6. Energy Tariffs & Smart Controls', group: 'Landscape Events', sourceCategory: 'Energy Tariffs & Smart Controls', sourceTable: 'events', masterTemplateId: 'opportunity-green-deco-v1', archived: false, designPreset: createEmptyPreset() },
-    { id: 'deck-evt-7', name: '7. Grants, Loans & Household Budget', group: 'Landscape Events', sourceCategory: 'Grants, Loans & Household Budget', sourceTable: 'events', masterTemplateId: 'opportunity-green-deco-v1', archived: false, designPreset: createEmptyPreset() },
-    { id: 'deck-evt-8', name: '8. Community, Neighbours & Co-op Action', group: 'Landscape Events', sourceCategory: 'Community, Neighbours & Co-op Action', sourceTable: 'events', masterTemplateId: 'opportunity-green-deco-v1', archived: false, designPreset: createEmptyPreset() },
+    // 8 Landscape Event Category Subdecks (96 cards total — category-matched medallions)
+    { id: 'deck-evt-1', name: '1. Insulation & Thermal Envelope', group: 'Landscape Events', sourceCategory: 'Insulation & Thermal Envelope', sourceTable: 'events', masterTemplateId: 'challenge-red-deco-v1', archived: false, designPreset: createEmptyPreset({ hazardBadge: 'raster.challenge.medallion-cold' }) },
+    { id: 'deck-evt-2', name: '2. Ventilation & Indoor Air Quality', group: 'Landscape Events', sourceCategory: 'Ventilation & Indoor Air Quality', sourceTable: 'events', masterTemplateId: 'challenge-red-deco-v1', archived: false, designPreset: createEmptyPreset({ hazardBadge: 'raster.challenge.medallion-wind' }) },
+    { id: 'deck-evt-3', name: '3. Moisture, Damp & Drainage', group: 'Landscape Events', sourceCategory: 'Moisture, Damp & Drainage', sourceTable: 'events', masterTemplateId: 'challenge-red-deco-v1', archived: false, designPreset: createEmptyPreset({ hazardBadge: 'raster.challenge.medallion-moisture' }) },
+    { id: 'deck-evt-4', name: '4. Overheating & Solar Gain', group: 'Landscape Events', sourceCategory: 'Overheating & Solar Gain', sourceTable: 'events', masterTemplateId: 'challenge-red-deco-v1', archived: false, designPreset: createEmptyPreset({ hazardBadge: 'raster.challenge.medallion-heat' }) },
+    { id: 'deck-evt-5', name: '5. Heating & Renewable Systems', group: 'Landscape Events', sourceCategory: 'Heating & Renewable Systems', sourceTable: 'events', masterTemplateId: 'challenge-red-deco-v1', archived: false, designPreset: createEmptyPreset({ hazardBadge: 'raster.challenge.medallion-cracked-wall' }) },
+    { id: 'deck-evt-6', name: '6. Energy Tariffs & Smart Controls', group: 'Landscape Events', sourceCategory: 'Energy Tariffs & Smart Controls', sourceTable: 'events', masterTemplateId: 'opportunity-green-deco-v1', archived: false, designPreset: createEmptyPreset({ categoryBadge: 'raster.opportunity.medallion-coins' }) },
+    { id: 'deck-evt-7', name: '7. Grants, Loans & Household Budget', group: 'Landscape Events', sourceCategory: 'Grants, Loans & Household Budget', sourceTable: 'events', masterTemplateId: 'opportunity-green-deco-v1', archived: false, designPreset: createEmptyPreset({ categoryBadge: 'raster.opportunity.medallion-grant' }) },
+    { id: 'deck-evt-8', name: '8. Community, Neighbours & Co-op Action', group: 'Landscape Events', sourceCategory: 'Community, Neighbours & Co-op Action', sourceTable: 'events', masterTemplateId: 'opportunity-green-deco-v1', archived: false, designPreset: createEmptyPreset({ categoryBadge: 'raster.opportunity.medallion-house' }) },
 
     // 3 Remedy Tier Subdecks (36 cards total — sharing remedy-tier1-deco-v1)
     { id: 'deck-rem-t1', name: 'Tier 1: General Hacks & Habits', group: 'Remedies', remedyTier: 1, sourceTable: 'remedies', masterTemplateId: 'remedy-tier1-deco-v1', archived: false, designPreset: createEmptyPreset() },

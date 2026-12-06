@@ -26,7 +26,7 @@
     </nav>
 
     <div class="header-actions" style="display:flex;align-items:center;gap:10px;">
-      <span class="coord-badge" id="app-build-id">Build v2.0.0</span>
+      <span class="coord-badge" id="app-build-id">Build v2.1.0</span>
       <button id="btn-export-png" class="btn btn-gold">Export PNG</button>
     </div>
   </header>
@@ -331,9 +331,11 @@
                 <button id="btn-cfg-reg-del" class="btn btn-secondary btn-sm">Delete</button>
                 <button id="btn-cfg-reg-reset" class="btn btn-secondary btn-sm">Reset</button>
               </div>
-              <label class="toggle-label" style="margin-bottom:8px;">
-                <input type="checkbox" id="cfg-reg-enabled" checked /> Region Visible
-              </label>
+              <div class="btn-row" style="margin-bottom:8px;">
+                <label class="toggle-label"><input type="checkbox" id="cfg-reg-enabled" checked /> Visible</label>
+                <label class="toggle-label"><input type="checkbox" id="cfg-reg-pills" checked /> Tag Pills</label>
+                <label class="toggle-label"><input type="checkbox" id="cfg-reg-upper" /> Uppercase</label>
+              </div>
               <label class="field">
                 <span>Content Binding</span>
                 <select id="cfg-reg-binding-preset"></select>

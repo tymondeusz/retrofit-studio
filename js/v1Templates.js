@@ -53,6 +53,19 @@ export function initV1ArtworkSystem(onAssetLoaded) {
       loadCachedImage(`${base}/${m.illustration.defaultAsset}`, onAssetLoaded);
     }
   }
+  // Preload category & hazard medallions used by subdeck presets
+  const presetMedallions = [
+    'shared/raster/challenge/medallion-cold.png',
+    'shared/raster/challenge/medallion-wind.png',
+    'shared/raster/challenge/medallion-moisture.png',
+    'shared/raster/challenge/medallion-heat.png',
+    'shared/raster/challenge/medallion-cracked-wall.png',
+    'shared/raster/opportunity/medallion-coins.png',
+    'shared/raster/opportunity/medallion-grant.png',
+    'shared/raster/opportunity/medallion-house.png',
+  ];
+  presetMedallions.forEach((p) => loadCachedImage(`${V1_BASE}/${p}`, onAssetLoaded));
+
   if (onAssetLoaded) onAssetLoaded();
   return { registry, manifests };
 }
@@ -123,7 +136,7 @@ function drawTransformedLayerImage(ctx, img, rect, layer) {
 
 export function normalizeManifestStyle(region, regionKey = '', family = '') {
   if (!region) return { ...DEFAULT_CARD_STYLES.effect };
-  const centerVert = regionKey === 'title' || regionKey === 'cost' || regionKey === 'effectHeading' || regionKey === 'number';
+  const isEffect = regionKey === 'effect';
   const defaultFitMode = (regionKey === 'title' && family !== 'remedy')
     ? 'single-line-autofit'
     : (regionKey === 'number' ? 'single-line-autofit' : 'multiline-autofit');
@@ -136,13 +149,18 @@ export function normalizeManifestStyle(region, regionKey = '', family = '') {
     underline: Boolean(region.underline),
     color: region.color || '#111827',
     align: region.align || 'center',
-    vAlign: region.vAlign || (centerVert ? 'middle' : 'top'),
-    lineHeight: region.lineHeight || 1.2,
+    vAlign: region.vAlign || 'middle',
+    lineHeight: region.lineHeight || (isEffect ? 1.24 : 1.15),
     letterSpacing: region.letterSpacing || 0,
     fitMode: region.fitMode || defaultFitMode,
     minSize: region.minSize || defaultMinSize,
     padding: region.padding || 0,
+    paddingX: region.paddingX ?? (isEffect ? 24 : (region.padding || 0)),
+    paddingY: region.paddingY ?? (isEffect ? 8 : (region.padding || 0)),
     paragraphSpacing: region.paragraphSpacing || 0,
+    richHierarchy: region.richHierarchy ?? isEffect,
+    inlinePills: region.inlinePills ?? isEffect,
+    textTransform: region.textTransform || ((regionKey === 'title' && family !== 'remedy') ? 'uppercase' : 'none'),
   };
 }
 
@@ -189,6 +207,19 @@ export function renderResolvedCardSpec(ctx, spec, targetX, targetY, targetW, tar
   let anyOverflow = false;
   const overflowRegions = [];
 
+  const hasEffectHeadingText = Boolean(
+    regions?.effectHeading &&
+    regions.effectHeading.enabled !== false &&
+    resolveRegionBoundText('effectHeading', regions.effectHeading.binding, card, resolvedDisplay)
+  );
+
+  const getEffectiveRegionBox = (key, reg) => {
+    if (family === 'opportunity' && key === 'effect' && !hasEffectHeadingText && reg.inheritance === 'template') {
+      return { x: reg.x, y: 786, w: reg.width, h: 198 };
+    }
+    return { x: reg.x, y: reg.y, w: reg.width, h: reg.height };
+  };
+
   const drawEditableRegions = () => {
     Object.entries(regions || {}).forEach(([key, reg]) => {
       if (reg.enabled === false) return;
@@ -198,14 +229,20 @@ export function renderResolvedCardSpec(ctx, spec, targetX, targetY, targetW, tar
       if (!textVal) return;
 
       const baseStyle = normalizeManifestStyle(reg.baseDef, key, family);
+      const hasExplicitWeight = Boolean(reg.deckStyle?.weight !== undefined || reg.cardStyle?.weight !== undefined);
       const resolvedStyle = {
         ...baseStyle,
         ...(reg.deckStyle || {}),
         ...(reg.cardStyle || {}),
+        _explicitWeight: hasExplicitWeight,
         padding: reg.padding ?? baseStyle.padding ?? 0,
         paragraphSpacing: reg.paragraphSpacing ?? baseStyle.paragraphSpacing ?? 0,
       };
-      const box = { x: reg.x, y: reg.y, w: reg.width, h: reg.height };
+      if (reg.padding !== undefined && reg.padding > 0) {
+        resolvedStyle.paddingX = reg.padding;
+        resolvedStyle.paddingY = reg.padding;
+      }
+      const box = getEffectiveRegionBox(key, reg);
       const res = key === 'number' && (reg.binding === 'auto' || !reg.binding)
         ? drawBadgeText(ctx, textVal, box, resolvedStyle)
         : drawFormattedText(ctx, textVal, box, resolvedStyle, {

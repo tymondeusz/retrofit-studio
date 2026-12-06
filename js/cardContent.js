@@ -169,7 +169,7 @@ export function resolveRegionBoundText(regionKey, binding, card, resolvedDisplay
   }
 
   // Default 'auto' binding by region role/id
-  if (regionKey === 'title') return (disp.title || '').toUpperCase();
+  if (regionKey === 'title') return disp.title || '';
   if (regionKey === 'cost') return disp.cost || '';
   if (regionKey === 'number') return disp.number || '';
   if (regionKey === 'effectHeading') return disp.effectHeading || '';

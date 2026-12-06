@@ -521,6 +521,8 @@ export function initCardStudio() {
   const cfgRegSelectEl = document.getElementById('cfg-region-select');
   const cfgRegInheritBadge = document.getElementById('cfg-reg-inherit-badge');
   const cfgRegEnabled = document.getElementById('cfg-reg-enabled');
+  const cfgRegPills = document.getElementById('cfg-reg-pills');
+  const cfgRegUpper = document.getElementById('cfg-reg-upper');
   const cfgRegBindingPreset = document.getElementById('cfg-reg-binding-preset');
   const cfgRegBinding = document.getElementById('cfg-reg-binding');
   const cfgRegX = document.getElementById('cfg-reg-x');
@@ -789,6 +791,8 @@ export function initCardStudio() {
 
     const baseStyle = normalizeManifestStyle(reg.baseDef, cfgSelectedRegionId, spec.master.family);
     const effStyle = { ...baseStyle, ...(reg.deckStyle || {}) };
+    if (cfgRegPills) cfgRegPills.checked = effStyle.inlinePills !== false;
+    if (cfgRegUpper) cfgRegUpper.checked = effStyle.textTransform === 'uppercase';
     cfgRegFitMode.value = effStyle.fitMode || 'multiline-autofit';
     cfgRegMinSize.value = effStyle.minSize || 20;
     cfgTypoFont.value = effStyle.font;
@@ -1098,6 +1102,8 @@ export function initCardStudio() {
   }
 
   cfgRegEnabled?.addEventListener('change', () => updateSelectedDeckRegion({ enabled: cfgRegEnabled.checked }));
+  cfgRegPills?.addEventListener('change', () => updateSelectedDeckRegion({}, { inlinePills: cfgRegPills.checked }));
+  cfgRegUpper?.addEventListener('change', () => updateSelectedDeckRegion({}, { textTransform: cfgRegUpper.checked ? 'uppercase' : 'none' }));
   cfgRegBindingPreset?.addEventListener('change', () => {
     if (cfgRegBindingPreset.value !== '__custom__') {
       cfgRegBinding.value = cfgRegBindingPreset.value;
