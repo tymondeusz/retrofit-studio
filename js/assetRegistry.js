@@ -520,6 +520,7 @@ export class UniversalAssetRegistry {
     this.aliasToSemanticId = new Map();
     this.representations = new Map();
     this.projectDefaults = new Map(); // semanticId -> repId
+    this.repMetadataOverrides = new Map(); // repId -> { label, drawingStyle, provenance, licence, generationMeta }
     this.releaseProfiles = ['private-prototype'];
     this.diagnostics = [];
     this.listeners = new Set();
@@ -545,6 +546,7 @@ export class UniversalAssetRegistry {
     this.aliasToSemanticId.clear();
     this.representations.clear();
     this.projectDefaults.clear();
+    this.repMetadataOverrides.clear();
     this.releaseProfiles = ['private-prototype'];
     this.diagnostics = [];
     this._seedBuiltins();
@@ -1017,6 +1019,19 @@ export class UniversalAssetRegistry {
         this.projectDefaults.set(semId, repId);
       });
     }
+    if (saved.repMetadataOverrides && typeof saved.repMetadataOverrides === 'object') {
+      Object.entries(saved.repMetadataOverrides).forEach(([repId, patch]) => {
+        this.repMetadataOverrides.set(repId, patch);
+        const rep = this.representations.get(repId);
+        if (rep && patch) {
+          if (patch.label) rep.label = patch.label;
+          if (patch.drawingStyle) rep.drawingStyle = patch.drawingStyle;
+          if (patch.provenance) rep.provenance = { ...rep.provenance, ...patch.provenance };
+          if (patch.licence) rep.licence = { ...rep.licence, ...patch.licence };
+          if (patch.generationMeta !== undefined) rep.generationMeta = patch.generationMeta;
+        }
+      });
+    }
   }
 
   persistUserState() {
@@ -1058,6 +1073,7 @@ export class UniversalAssetRegistry {
       releaseProfiles: this.releaseProfiles,
       packStates,
       projectDefaults: Object.fromEntries(this.projectDefaults.entries()),
+      repMetadataOverrides: Object.fromEntries(this.repMetadataOverrides.entries()),
       customPacks,
       customSemantics,
       customRepresentations,
@@ -1108,6 +1124,45 @@ export class UniversalAssetRegistry {
 
   getRepresentationById(repId) {
     return this.representations.get(repId) || null;
+  }
+
+  getAllRepresentations({ includeDisabledPacks = true } = {}) {
+    return Array.from(this.representations.values()).filter((r) => {
+      if (!includeDisabledPacks) {
+        const pack = this.packs.get(r.packId);
+        if (pack && !pack.enabled) return false;
+      }
+      return true;
+    });
+  }
+
+  updateRepresentationMetadata(repId, patch = {}) {
+    const rep = this.representations.get(repId);
+    if (!rep) throw new Error(`Representation "${repId}" not found.`);
+    assertNoCredentialsInObject(patch);
+    if (patch.label) rep.label = String(patch.label);
+    if (patch.drawingStyle) rep.drawingStyle = String(patch.drawingStyle);
+    if (patch.provenance && typeof patch.provenance === 'object') {
+      rep.provenance = createUnverifiedProvenance({ ...rep.provenance, ...patch.provenance });
+    }
+    if (patch.licence && typeof patch.licence === 'object') {
+      rep.licence = createUnverifiedLicence({ ...rep.licence, ...patch.licence });
+    }
+    if (patch.generationMeta !== undefined) {
+      rep.generationMeta = patch.generationMeta;
+    }
+    const pack = this.packs.get(rep.packId);
+    if (pack?.isBuiltin) {
+      this.repMetadataOverrides.set(repId, {
+        label: rep.label,
+        drawingStyle: rep.drawingStyle,
+        provenance: rep.provenance,
+        licence: rep.licence,
+        generationMeta: rep.generationMeta,
+      });
+    }
+    this.persistUserState();
+    return rep;
   }
 
   getRepresentationUrl(rep) {

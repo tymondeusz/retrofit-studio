@@ -1,9 +1,23 @@
 import { initMapBuilder } from './mapBuilder.js';
 import { initCardStudio } from './cardStudio.js';
+import { initAssetManagerUI } from './assetManagerUI.js';
+import { initStyleStudioUI } from './styleStudioUI.js';
 import { runPhase2DiagnosticMode } from './phase2Diagnostics.js';
 import { runPhase3DiagnosticMode } from './phase3Diagnostics.js';
 
 let activeTab = 'map-builder';
+
+const mapApi = initMapBuilder();
+const cardApi = initCardStudio();
+let styleStudioApi = null;
+const assetManagerApi = initAssetManagerUI({
+  mapApi,
+  cardApi,
+  onRegistryChanged: () => {
+    styleStudioApi?.refreshUI?.();
+  },
+});
+styleStudioApi = initStyleStudioUI({ mapApi, cardApi });
 
 document.querySelectorAll('.tab-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -16,32 +30,49 @@ document.querySelectorAll('.tab-btn').forEach((btn) => {
     btn.classList.add('active');
     btn.setAttribute('aria-selected', 'true');
     activeTab = btn.dataset.tab;
-    document.getElementById(`tab-${activeTab}`).classList.add('active');
+    document.getElementById(`tab-${activeTab}`)?.classList.add('active');
+
+    if (activeTab === 'asset-manager') assetManagerApi?.refreshUI?.();
+    else if (activeTab === 'style-studio') styleStudioApi?.refreshUI?.();
+    else if (activeTab === 'map-builder') mapApi?.refreshUI?.();
+    else if (activeTab === 'card-studio') cardApi?.refreshUI?.();
   });
 });
 
-const urlTab = new URLSearchParams(window.location.search).get('tab');
+const params = new URLSearchParams(window.location.search);
+const urlTab = params.get('tab');
 if (urlTab) {
   document.querySelector(`.tab-btn[data-tab="${urlTab}"]`)?.click();
 }
 
-const mapApi = initMapBuilder();
-const cardApi = initCardStudio();
-
-const diagMode = new URLSearchParams(window.location.search).get('diag');
+const diagMode = params.get('diag');
 if (diagMode) {
   runPhase2DiagnosticMode(diagMode, cardApi);
 }
 
-const mapDiagMode = new URLSearchParams(window.location.search).get('mapdiag');
+const mapDiagMode = params.get('mapdiag');
 if (mapDiagMode) {
   runPhase3DiagnosticMode(mapDiagMode, mapApi, cardApi);
+}
+
+const p33DiagMode = params.get('p33diag');
+if (p33DiagMode) {
+  import('./phase33Diagnostics.js').then((mod) => {
+    mod.runPhase33DiagnosticMode(p33DiagMode, {
+      mapApi,
+      cardApi,
+      assetManagerApi,
+      styleStudioApi,
+    });
+  });
 }
 
 document.getElementById('btn-export-png').addEventListener('click', () => {
   if (activeTab === 'map-builder') {
     mapApi.exportPNG();
-  } else {
+  } else if (activeTab === 'card-studio') {
     cardApi.exportPNG();
+  } else {
+    mapApi.exportPNG();
   }
 });
