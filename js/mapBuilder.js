@@ -1,15 +1,15 @@
 import {
-  SCENE_ASSETS,
   SURFACE_MATERIALS,
   WALL_MATERIALS,
   GAMEPLAY_ELEMENTS,
   preloadAssets,
-  getSceneAssetById,
   getWallMaterial,
 } from './assets.js';
 import {
   MIN_WALL_LENGTH,
   nextMapEntityId,
+  roundCoord,
+  pointsEqual,
   getWallMetrics,
   createCanonicalWall,
   resolveArchitecturalVertex,
@@ -35,14 +35,16 @@ import {
   hitTestWall,
   hitTestSceneObject,
   hitTestObjectResizeHandle,
+  createSurfaceRegion,
+  buildRectangularSurfacePoints,
+  computeEnclosedRoomPolygon,
+  hitTestSurfaceVertex,
+  hitTestSurfaceRegion,
   snapScalar,
 } from './mapGeometry.js';
 import { getMigrationDiagnosticsReport, formatCoordString } from './mapMigration.js';
 import { mapStore, MapHistory } from './mapStore.js';
 import {
-  BOARD_W,
-  BOARD_H,
-  ROW_LABELS,
   getRowLabel,
   getBoardMetrics,
   worldToBoardPx,
@@ -51,6 +53,8 @@ import {
   renderMapToCanvas,
   renderMapThumbnail,
 } from './mapRenderer.js';
+import { assetRegistry } from './assetRegistry.js';
+import { themeRegistry } from './themeRegistry.js';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -61,26 +65,26 @@ function escapeHtml(str) {
 }
 
 export const KEYBOARD_SHORTCUTS_REFERENCE = [
-  { keys: 'Click / Drag', action: 'Select and move walls, openings, bay prefabs, or furniture directly' },
+  { keys: 'Click / Drag', action: 'Select and move furniture, surface regions, walls, openings, or bay prefabs directly' },
   { keys: 'R / Shift+R', action: 'Rotate active placement or selected object (+step / +15° fine)' },
   { keys: 'Ctrl (tap)', action: 'Cycle spatial snapping (1 → ½ → ¼ → ⅛ → Free)' },
   { keys: 'Alt (hold)', action: 'Temporarily bypass spatial, angular, and wall snapping (or detach wall corner)' },
   { keys: 'F', action: 'Flip door hinge/swing, window sill, bay projection, or flip object 180°' },
-  { keys: 'Enter', action: 'Finish active Connected Wall Pencil chain' },
-  { keys: 'Escape / Right-Click', action: 'Cancel unfinished chain segment, cancel active placement tool, or deselect' },
-  { keys: 'Delete / Backspace', action: 'Targeted deletion of selected element only (preserves terrain & gameplay grid)' },
+  { keys: 'Enter', action: 'Finish active Connected Wall chain or Polygon Surface region' },
+  { keys: 'Escape / Right-Click', action: 'Cancel unfinished chain/polygon, cancel active placement tool, or deselect' },
+  { keys: 'Delete / Backspace', action: 'Targeted deletion of selected element only (preserves gameplay grid)' },
   { keys: 'Space + Drag / Middle-Drag', action: 'Pan map canvas' },
   { keys: 'Mouse Wheel', action: 'Smooth object rotation during placement (or Alt+Wheel on selected object); otherwise cursor-centred canvas zoom' },
   { keys: 'Ctrl+Z / Ctrl+Y (Ctrl+Shift+Z)', action: 'Undo / Redo completed editing gesture' },
 ];
 
-const ARCHITECTURE_CATALOGUE_TOOLS = [
+// Separated Wall Construction Methods vs Wall Materials (Phase 3.3 Section 27)
+const ARCHITECTURE_CONSTRUCTION_METHODS = [
   {
     toolKind: 'wall_pencil',
     id: 'tool_wall_pencil',
     name: 'Wall Pencil',
     sub: 'Drag single wall',
-    wallType: 'wall',
     svg: `<svg viewBox="0 0 64 40" width="56" height="36"><line x1="8" y1="32" x2="54" y2="10" stroke="#1b3650" stroke-width="7" stroke-linecap="round"/><line x1="8" y1="32" x2="54" y2="10" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="8" cy="32" r="4" fill="#f0d77a"/><circle cx="54" cy="10" r="4" fill="#68d391"/></svg>`,
   },
   {
@@ -88,7 +92,6 @@ const ARCHITECTURE_CATALOGUE_TOOLS = [
     id: 'tool_wall_chain',
     name: 'Connected Wall Pencil',
     sub: 'Click vertices (45°/poly)',
-    wallType: 'wall',
     svg: `<svg viewBox="0 0 64 40" width="56" height="36"><polyline points="8,32 24,12 44,12 56,28" fill="none" stroke="#1b3650" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><polyline points="8,32 24,12 44,12 56,28" fill="none" stroke="#f0d77a" stroke-width="1.4"/><circle cx="8" cy="32" r="3.5" fill="#f0d77a"/><circle cx="24" cy="12" r="3.5" fill="#f0d77a"/><circle cx="44" cy="12" r="3.5" fill="#f0d77a"/><circle cx="56" cy="28" r="3.5" fill="#68d391"/></svg>`,
   },
   {
@@ -96,24 +99,7 @@ const ARCHITECTURE_CATALOGUE_TOOLS = [
     id: 'tool_rect_room',
     name: 'Rectangular Room',
     sub: 'Drag 4-wall room',
-    wallType: 'wall',
     svg: `<svg viewBox="0 0 64 40" width="56" height="36"><rect x="10" y="7" width="44" height="26" fill="rgba(244,235,217,0.22)" stroke="#1b3650" stroke-width="5"/><rect x="10" y="7" width="44" height="26" fill="none" stroke="#f0d77a" stroke-width="1.3" stroke-dasharray="3 2"/></svg>`,
-  },
-  {
-    toolKind: 'wall_pencil',
-    id: 'tool_party_wall',
-    name: 'Party Wall Pencil',
-    sub: 'Double-leaf structural',
-    wallType: 'wall_party',
-    svg: `<svg viewBox="0 0 64 40" width="56" height="36"><line x1="8" y1="20" x2="56" y2="20" stroke="#0f2336" stroke-width="10" stroke-linecap="round"/><line x1="8" y1="20" x2="56" y2="20" stroke="#d4af37" stroke-width="2.2"/></svg>`,
-  },
-  {
-    toolKind: 'wall_pencil',
-    id: 'tool_yard_wall',
-    name: 'Boundary / Yard Wall',
-    sub: 'Exterior brick wall',
-    wallType: 'wall_yard',
-    svg: `<svg viewBox="0 0 64 40" width="56" height="36"><line x1="8" y1="20" x2="56" y2="20" stroke="#4a5568" stroke-width="7" stroke-linecap="round"/></svg>`,
   },
   {
     toolKind: 'opening',
@@ -142,6 +128,31 @@ const ARCHITECTURE_CATALOGUE_TOOLS = [
     depth: 0.375,
     shoulderAngle: 45,
     svg: `<svg viewBox="0 0 64 40" width="56" height="36"><polyline points="4,30 14,30 22,12 42,12 50,30 60,30" fill="rgba(244,235,217,0.25)" stroke="#1b3650" stroke-width="4.5" stroke-linejoin="round"/><line x1="16" y1="26" x2="21" y2="15" stroke="#90cdf4" stroke-width="3"/><line x1="25" y1="12" x2="39" y2="12" stroke="#90cdf4" stroke-width="3.2"/><line x1="43" y1="15" x2="48" y2="26" stroke="#90cdf4" stroke-width="3"/></svg>`,
+  },
+];
+
+// Surface Region Construction Methods (Phase 3.3 Section 25)
+const SURFACE_CONSTRUCTION_METHODS = [
+  {
+    toolKind: 'surface_poly',
+    id: 'tool_surface_poly',
+    name: 'Polygon Surface Pencil',
+    sub: 'Click diagonal/irregular poly',
+    svg: `<svg viewBox="0 0 64 40" width="56" height="36"><polygon points="10,32 22,8 50,10 56,28 32,34" fill="rgba(230,216,181,0.55)" stroke="#00e5ff" stroke-width="2"/><circle cx="10" cy="32" r="3" fill="#68d391"/><circle cx="22" cy="8" r="3" fill="#00e5ff"/><circle cx="50" cy="10" r="3" fill="#00e5ff"/><circle cx="56" cy="28" r="3" fill="#00e5ff"/></svg>`,
+  },
+  {
+    toolKind: 'surface_rect',
+    id: 'tool_surface_rect',
+    name: 'Rectangular Surface',
+    sub: 'Drag fractional surface box',
+    svg: `<svg viewBox="0 0 64 40" width="56" height="36"><rect x="10" y="7" width="44" height="26" fill="rgba(221,234,228,0.6)" stroke="#00e5ff" stroke-width="2" stroke-dasharray="4 2"/></svg>`,
+  },
+  {
+    toolKind: 'surface_room_fill',
+    id: 'tool_surface_room_fill',
+    name: 'Room-Fill Surface',
+    sub: 'Auto-fill enclosed walls/bay',
+    svg: `<svg viewBox="0 0 64 40" width="56" height="36"><polygon points="12,8 42,8 52,18 52,32 12,32" fill="rgba(244,235,217,0.75)" stroke="#1b3650" stroke-width="3"/><circle cx="30" cy="21" r="5" fill="#00e5ff"/></svg>`,
   },
 ];
 
@@ -176,6 +187,7 @@ export function initMapBuilder() {
   const canvas = document.getElementById('map-canvas');
   const titleInput = document.getElementById('map-title');
   const saveStatusEl = document.getElementById('me-save-status');
+  const mapThemeSelect = document.getElementById('me-map-theme-select');
   const btnUndo = document.getElementById('btn-me-undo');
   const btnRedo = document.getElementById('btn-me-redo');
   const btnZoomOut = document.getElementById('btn-zoom-out');
@@ -197,7 +209,7 @@ export function initMapBuilder() {
   const btnToggleDock = document.getElementById('btn-toggle-dock');
   const btnContextualSnap = document.getElementById('btn-contextual-snap');
 
-  // Editor State (declared before all helpers — zero TDZ)
+  // Editor State (declared prior to helper invocations — zero TDZ)
   const history = new MapHistory(80);
   let activeView = 'manager';
   let currentMap = mapStore.getFactoryMaps()[0];
@@ -206,7 +218,9 @@ export function initMapBuilder() {
   let angleSnap = 45;
   let contextualSnap = true;
   let activeCat = 'furniture';
-  let activeTool = null; // No preselected placement tool on editor open!
+  let activeTool = null; // Default: Furniture catalogue visible, NO active placement tool!
+  let activeWallMaterial = 'wall';       // Independent wall material choice (Section 27)!
+  let activeSurfaceMaterial = 'floor_wood'; // Independent surface material choice (Section 25)!
   let toolRotation = 0;
   let effectivePreviewRotation = null;
   let doorHingeSide = 'start';
@@ -215,7 +229,7 @@ export function initMapBuilder() {
   let bayToolConfig = { width: 1.5, depth: 0.375, shoulderAngle: 45, glazing: 'all' };
   let roomLabelStampText = 'Living Room';
 
-  let selection = null; // { kind: 'wall'|'opening'|'assembly'|'object', id }
+  let selection = null; // { kind: 'wall'|'opening'|'assembly'|'object'|'surface_region', id }
   let selectedCell = { r: 0, c: 0 };
   let hoverWorld = null;
   let statusBannerMsg = '';
@@ -227,18 +241,49 @@ export function initMapBuilder() {
   let lastWheelDir = 0;
   let lastWheelTime = 0;
 
-  let panDrag = null;          // { startClientX, startClientY, origPanX, origPanY }
-  let wallPencilDrag = null;   // { start, current, wallType }
-  let wallChainState = null;   // { vertices, current, wallType, segmentsAdded }
-  let rectRoomDrag = null;     // { start, current, wallType }
-  let archEditDrag = null;     // { kind: 'wall_endpoint'|'wall_move'|'opening_slide', ... }
+  let panDrag = null;
+  let wallPencilDrag = null;
+  let wallChainState = null;
+  let rectRoomDrag = null;
+  let surfacePolyState = null; // { points: [{x,y}], current: {x,y}, materialId }
+  let surfaceRectDrag = null;  // { start: {x,y}, current: {x,y}, materialId }
+  let archEditDrag = null;     // { kind: 'wall_endpoint'|'wall_move'|'opening_slide'|'surface_vertex', ... }
   let objectDrag = null;       // { kind: 'move'|'resize', objId, offsetX, offsetY }
-  let cellBrushDrag = null;    // { toolKind: 'surface'|'hazard', ... }
+  let cellBrushDrag = null;
 
   preloadAssets(() => {
     if (activeView === 'manager') refreshManagerThumbnails();
     else drawEditor();
   });
+
+  assetRegistry.subscribe(() => {
+    if (activeView === 'editor') {
+      renderCatalogue();
+      updateContextInspector();
+      drawEditor();
+    } else {
+      refreshManagerThumbnails();
+    }
+  });
+
+  themeRegistry.subscribe(() => {
+    populateMapThemeSelector();
+    if (activeView === 'editor') {
+      renderCatalogue();
+      drawEditor();
+    } else {
+      refreshManagerThumbnails();
+    }
+  });
+
+  function populateMapThemeSelector() {
+    if (!mapThemeSelect) return;
+    const themes = themeRegistry.getThemesByFamily('map');
+    const curId = currentMap?.themeId || themeRegistry.activeProjectMapThemeId || 'theme.map.studio-deco';
+    mapThemeSelect.innerHTML = themes
+      .map((t) => `<option value="${escapeHtml(t.id)}" ${t.id === curId ? 'selected' : ''}>${escapeHtml(t.name)}</option>`)
+      .join('');
+  }
 
   function isMapEditorActive() {
     return (
@@ -324,7 +369,7 @@ export function initMapBuilder() {
 
   mapStore.subscribe(() => updateSaveStatusUI());
 
-  // ==================== CAMERA NAVIGATION (ZOOM, PAN, FIT, FOCUS) ====================
+  // ==================== CAMERA NAVIGATION ====================
 
   function zoomAroundCanvasPoint(newZoom, canvasX = null, canvasY = null) {
     const m = getBoardMetrics(currentMap);
@@ -352,6 +397,7 @@ export function initMapBuilder() {
       resetCameraView();
       return;
     }
+    const metrics = getBoardMetrics(currentMap);
     let targetWorld = null;
     if (selection.kind === 'object') {
       const o = currentMap.sceneObjects.find((it) => it.id === selection.id);
@@ -369,13 +415,20 @@ export function initMapBuilder() {
     } else if (selection.kind === 'assembly') {
       const asm = (currentMap.assemblies || []).find((it) => it.id === selection.id);
       if (asm) targetWorld = { x: asm.cx, y: asm.cy };
+    } else if (selection.kind === 'surface_region') {
+      const sr = (currentMap.surfaceRegions || []).find((it) => it.id === selection.id);
+      if (sr?.points?.length) {
+        const sx = sr.points.reduce((acc, p) => acc + p.x, 0) / sr.points.length;
+        const sy = sr.points.reduce((acc, p) => acc + p.y, 0) / sr.points.length;
+        targetWorld = { x: sx, y: sy };
+      }
     }
     if (!targetWorld) return;
-    const bp = worldToBoardPx(targetWorld.x, targetWorld.y);
+    const bp = worldToBoardPx(targetWorld.x, targetWorld.y, metrics);
     const z = Math.max(camera.zoom || 1, 1.85);
     camera.zoom = z;
-    camera.panX = -(bp.x - BOARD_W / 2) * z;
-    camera.panY = -(bp.y - BOARD_H / 2) * z;
+    camera.panX = -(bp.x - metrics.boardW / 2) * z;
+    camera.panY = -(bp.y - metrics.boardH / 2) * z;
     updateZoomReadout();
     drawEditor();
   }
@@ -417,14 +470,15 @@ export function initMapBuilder() {
 
     const period = mapDoc.metadata?.period || 'Custom Era';
     const bType = mapDoc.metadata?.buildingType || 'Floorplan';
+    const themeObj = themeRegistry.getThemeById(mapDoc.themeId || 'theme.map.studio-deco');
     const derivedProjects = mapDoc.isFactoryPreset
       ? mapStore.findUserProjectsForPreset(mapDoc.sourcePresetId).length
       : 0;
     const statusLabel = mapDoc.archived
       ? 'Archived'
       : (mapDoc.isFactoryPreset
-        ? (derivedProjects > 0 ? `Factory Preset (${derivedProjects} project${derivedProjects > 1 ? 's' : ''})` : 'Factory Starting Point')
-        : 'Editable Project · Saved');
+        ? (derivedProjects > 0 ? `Factory (${derivedProjects} proj.)` : 'Factory Preset')
+        : (themeObj?.collection || 'Saved Project'));
 
     const metaRow1 = document.createElement('div');
     metaRow1.className = 'map-tile-meta-row';
@@ -617,9 +671,39 @@ export function initMapBuilder() {
       .join('');
   }
 
+  function finishOrCancelSurfacePolygon(commitIfValid = true) {
+    if (!surfacePolyState) return false;
+    const pts = surfacePolyState.points || [];
+    const matId = surfacePolyState.materialId || activeSurfaceMaterial;
+    surfacePolyState = null;
+    if (commitIfValid && pts.length >= 3 && currentMap) {
+      let createdId = null;
+      history.pushSnapshotBeforeChange(currentMap, 'Create polygonal surface region', (doc) => {
+        if (!Array.isArray(doc.surfaceRegions)) doc.surfaceRegions = [];
+        const maxZ = doc.surfaceRegions.reduce((m, r) => Math.max(m, r.zIndex || 0), 0);
+        const reg = createSurfaceRegion({
+          points: pts,
+          materialId: matId,
+          zIndex: maxZ + 1,
+        });
+        doc.surfaceRegions.push(reg);
+        createdId = reg.id;
+      });
+      if (createdId) {
+        persistCurrentMap('Created polygonal surface region');
+      }
+    }
+    return true;
+  }
+
   function cancelActiveConstructionOnly() {
     wallPencilDrag = null;
     rectRoomDrag = null;
+    surfaceRectDrag = null;
+    if (surfacePolyState) {
+      surfacePolyState = null;
+      return true;
+    }
     if (wallChainState) {
       const added = wallChainState.segmentsAdded || 0;
       wallChainState = null;
@@ -648,8 +732,8 @@ export function initMapBuilder() {
     currentMap = doc;
     history.clear();
     camera = { zoom: 1, panX: 0, panY: 0 };
-    activeCat = 'furniture'; // Furniture catalogue visible by default!
-    activeTool = null;       // CRITICAL: No preselected placement tool on editor open!
+    activeCat = 'furniture';
+    activeTool = null; // Default: Furniture catalogue visible, NO active placement tool!
     effectivePreviewRotation = null;
     selection = null;
     selectedCell = { r: 0, c: 0 };
@@ -657,6 +741,8 @@ export function initMapBuilder() {
     wallPencilDrag = null;
     wallChainState = null;
     rectRoomDrag = null;
+    surfacePolyState = null;
+    surfaceRectDrag = null;
     archEditDrag = null;
     objectDrag = null;
     cellBrushDrag = null;
@@ -664,6 +750,7 @@ export function initMapBuilder() {
     if (titleInput) titleInput.value = currentMap.name;
     if (toggleHazardEl) toggleHazardEl.checked = currentMap.presentation?.showHazardOverlay ?? true;
     if (toggleGridEl) toggleGridEl.checked = currentMap.presentation?.showGridLines ?? true;
+    populateMapThemeSelector();
 
     activeView = 'editor';
     if (viewManager) viewManager.style.display = 'none';
@@ -708,7 +795,7 @@ export function initMapBuilder() {
     reader.readAsText(file);
   }
 
-  // ==================== GRAPHICAL ASSET CATALOGUE & TRANSFORMATIONS ====================
+  // ==================== UNIVERSAL ASSET CATALOGUE & TRANSFORMATIONS ====================
 
   function syncCatalogueCategoryTabs() {
     document.querySelectorAll('.me-cat-tab').forEach((btn) => {
@@ -741,50 +828,95 @@ export function initMapBuilder() {
     paletteEl.style.setProperty('--cat-thumb-h', `${Math.round(size * 0.54)}px`);
     paletteEl.innerHTML = '';
 
+    const activeTheme = themeRegistry.getEffectiveMapTheme(currentMap);
     const q = (catSearchInput?.value || '').trim().toLowerCase();
     let items = [];
 
+    // Dynamically pull placeable semantic assets from Universal Asset Registry (including imported packs!)
     if (['furniture', 'hvac', 'appliances', 'kitchen_bath', 'exterior'].includes(activeCat)) {
-      items = SCENE_ASSETS.filter((a) => a.catalogueCategory === activeCat).map((a) => ({
-        toolKind: 'scene_asset',
-        id: a.id,
-        name: a.name,
-        sub: `${a.w}×${a.h}t${a.attachment === 'wall-align' ? ' · Wall-align' : ''}`,
-        asset: a,
-        thumbHtml: `<img src="${a.src}" alt="${escapeHtml(a.name)}" />`,
-      }));
+      const semList = assetRegistry.getMapPlaceableSemanticAssets(activeCat);
+      items = semList.map((sem) => {
+        const res = assetRegistry.resolveAssetRepresentation(sem.id, {
+          documentOverrides: currentMap?.assetOverrides || {},
+          theme: activeTheme,
+        });
+        const w = sem.defaultDimensions?.w || 1;
+        const h = sem.defaultDimensions?.h || 1;
+        const legacyId = sem.legacyAliases?.[0] || sem.id;
+        return {
+          toolKind: 'scene_asset',
+          id: legacyId,
+          semanticId: sem.id,
+          name: sem.name,
+          sub: `${w}×${h}t${sem.attachment === 'wall-align' ? ' · Wall-align' : ''}`,
+          semAsset: sem,
+          thumbHtml: `<img src="${escapeHtml(res.url)}" alt="${escapeHtml(sem.name)}" />`,
+        };
+      });
     } else if (activeCat === 'architecture') {
-      items = ARCHITECTURE_CATALOGUE_TOOLS.map((t) => ({
+      // 1. Construction methods & openings/prefabs
+      items = ARCHITECTURE_CONSTRUCTION_METHODS.map((t) => ({
         ...t,
         thumbHtml: t.svg,
       }));
-      const stairAsset = SCENE_ASSETS.find((a) => a.id === 'stairs');
-      if (stairAsset) {
+      // 2. Interchangeable Wall Materials (selecting one updates activeWallMaterial without losing active wall construction method!)
+      WALL_MATERIALS.forEach((wm) => {
+        items.push({
+          toolKind: 'wall_material_choice',
+          id: `mat_${wm.id}`,
+          wallMaterialId: wm.id,
+          name: wm.name,
+          sub: activeWallMaterial === wm.id ? '✓ Active Material' : `Material (${wm.thickness}t)`,
+          isMaterialActive: activeWallMaterial === wm.id,
+          thumbHtml: `<svg viewBox="0 0 64 36" width="56" height="32"><line x1="6" y1="18" x2="58" y2="18" stroke="${wm.color}" stroke-width="${wm.dashed ? 4 : Math.round(wm.thickness * 75)}" ${wm.dashed ? 'stroke-dasharray="7 4"' : ''} stroke-linecap="round"/>${wm.accent ? `<line x1="6" y1="18" x2="58" y2="18" stroke="${wm.accent}" stroke-width="2"/>` : ''}</svg>`,
+        });
+      });
+      // 3. Placeable architectural scene assets (e.g. stairs + any imported architectural objects)
+      assetRegistry.getMapPlaceableSemanticAssets('architecture').forEach((sem) => {
+        const res = assetRegistry.resolveAssetRepresentation(sem.id, {
+          documentOverrides: currentMap?.assetOverrides || {},
+          theme: activeTheme,
+        });
+        const w = sem.defaultDimensions?.w || 1;
+        const h = sem.defaultDimensions?.h || 1;
+        const legacyId = sem.legacyAliases?.[0] || sem.id;
         items.push({
           toolKind: 'scene_asset',
-          id: stairAsset.id,
-          name: stairAsset.name,
-          sub: `${stairAsset.w}×${stairAsset.h} tiles`,
-          asset: stairAsset,
-          thumbHtml: `<img src="${stairAsset.src}" alt="${escapeHtml(stairAsset.name)}" />`,
+          id: legacyId,
+          semanticId: sem.id,
+          name: sem.name,
+          sub: `${w}×${h} tiles`,
+          semAsset: sem,
+          thumbHtml: `<img src="${escapeHtml(res.url)}" alt="${escapeHtml(sem.name)}" />`,
         });
-      }
+      });
     } else if (activeCat === 'surfaces') {
-      items = SURFACE_MATERIALS.map((mat) => ({
-        toolKind: 'surface',
-        id: mat.id,
-        name: mat.name,
-        sub: 'Drag to paint',
-        surfaceId: mat.id,
-        color: mat.color,
-        thumbHtml: createSurfaceSwatchSvg(mat),
-      }));
+      // 1. Visual Surface Region Construction Tools (Polygon, Rectangular, Room-Fill)
+      SURFACE_CONSTRUCTION_METHODS.forEach((st) => {
+        items.push({
+          ...st,
+          thumbHtml: st.svg,
+        });
+      });
+      // 2. Surface Materials (selecting a material sets activeSurfaceMaterial; if no polygon/room tool is active, offers cell terrain brush or sets active material for active surface tool!)
+      SURFACE_MATERIALS.forEach((mat) => {
+        items.push({
+          toolKind: 'surface_material_choice',
+          id: `surfmat_${mat.id}`,
+          surfaceId: mat.id,
+          name: mat.name,
+          sub: activeSurfaceMaterial === mat.id ? '✓ Active Surface' : 'Surface material',
+          color: mat.color,
+          isMaterialActive: activeSurfaceMaterial === mat.id,
+          thumbHtml: createSurfaceSwatchSvg(mat),
+        });
+      });
     } else if (activeCat === 'gameplay') {
       items = GAMEPLAY_ELEMENTS.map((g) => ({
         toolKind: 'gameplay',
         id: g.id,
         name: g.name,
-        sub: g.kind === 'start_pawn' ? 'Board origin' : '6×12 Grid cell',
+        sub: g.kind === 'start_pawn' ? 'Board origin' : 'Gameplay grid cell',
         gameplay: g,
         thumbHtml: `<div style="width:36px;height:36px;border-radius:50%;background:${g.color};border:2px solid #f5f0e1;display:grid;place-items:center;color:#081019;font-weight:800;font-size:0.65rem;">${escapeHtml(g.badge || '◆')}</div>`,
       }));
@@ -797,8 +929,9 @@ export function initMapBuilder() {
     items.forEach((item) => {
       const card = document.createElement('button');
       card.type = 'button';
-      const isActive = activeTool && activeTool.id === item.id;
-      card.className = `cat-asset-card ${isActive ? 'active' : ''}`;
+      const isToolActive = activeTool && activeTool.id === item.id;
+      const isMatHighlight = Boolean(item.isMaterialActive);
+      card.className = `cat-asset-card ${isToolActive || isMatHighlight ? 'active' : ''}`;
       card.dataset.toolId = item.id;
       card.innerHTML = `
         <div class="cat-asset-thumb">${item.thumbHtml}</div>
@@ -806,7 +939,38 @@ export function initMapBuilder() {
         <div class="cat-asset-sub">${escapeHtml(item.sub || '')}</div>
       `;
       card.addEventListener('click', () => {
-        if (isActive) setActiveTool(null);
+        if (item.toolKind === 'wall_material_choice') {
+          activeWallMaterial = item.wallMaterialId;
+          // If no wall construction tool is active yet, default to Wall Pencil so user can draw immediately; otherwise keep current method (Connected Wall or Room Builder)!
+          if (!activeTool || !['wall_pencil', 'wall_chain', 'rect_room'].includes(activeTool.toolKind)) {
+            setActiveTool(ARCHITECTURE_CONSTRUCTION_METHODS[0]);
+          } else {
+            renderCatalogue();
+            updateContextInspector();
+            drawEditor();
+          }
+          return;
+        }
+        if (item.toolKind === 'surface_material_choice') {
+          activeSurfaceMaterial = item.surfaceId;
+          if (surfacePolyState) surfacePolyState.materialId = item.surfaceId;
+          // If already using Polygon / Rect / Room-Fill surface tool, keep that tool with the newly chosen material!
+          if (activeTool && ['surface_poly', 'surface_rect', 'surface_room_fill'].includes(activeTool.toolKind)) {
+            renderCatalogue();
+            updateContextInspector();
+            drawEditor();
+          } else {
+            setActiveTool({
+              toolKind: 'surface',
+              id: item.id,
+              name: `${item.name} (Cell Brush)`,
+              surfaceId: item.surfaceId,
+              color: item.color,
+            });
+          }
+          return;
+        }
+        if (isToolActive) setActiveTool(null);
         else setActiveTool(item);
       });
       paletteEl.appendChild(card);
@@ -833,6 +997,16 @@ export function initMapBuilder() {
 
   function deleteSelectedElement() {
     if (!selection || !currentMap) return false;
+    if (selection.kind === 'surface_region') {
+      history.pushSnapshotBeforeChange(currentMap, 'Delete visual surface region', (doc) => {
+        doc.surfaceRegions = (doc.surfaceRegions || []).filter((sr) => sr.id !== selection.id);
+      });
+      selection = null;
+      persistCurrentMap('Deleted surface region');
+      updateContextInspector();
+      drawEditor();
+      return true;
+    }
     if (selection.kind === 'wall') {
       history.pushSnapshotBeforeChange(currentMap, 'Delete wall segment', (doc) => {
         deleteWallSegment(doc, selection.id);
@@ -937,6 +1111,18 @@ export function initMapBuilder() {
     }
   }
 
+  function buildWallMaterialOptionsHtml(selectedId) {
+    return WALL_MATERIALS.map(
+      (wm) => `<option value="${wm.id}" ${wm.id === selectedId ? 'selected' : ''}>${escapeHtml(wm.name)}</option>`
+    ).join('');
+  }
+
+  function buildSurfaceMaterialOptionsHtml(selectedId) {
+    return SURFACE_MATERIALS.map(
+      (sm) => `<option value="${sm.id}" ${sm.id === selectedId ? 'selected' : ''}>${escapeHtml(sm.name)}</option>`
+    ).join('');
+  }
+
   function updateContextInspector() {
     if (!contextInspectorEl || !currentMap) return;
     const warnHtml = statusBannerMsg
@@ -945,23 +1131,56 @@ export function initMapBuilder() {
 
     // 1. Active Tool Inspector
     if (activeTool) {
-      if (activeTool.toolKind === 'wall_pencil') {
-        contextInspectorEl.innerHTML = `<span><b>${escapeHtml(activeTool.name)}:</b> Click &amp; drag between vertices · Hold <b>Alt</b> to bypass snapping · <b>Esc</b> cancels.</span>${warnHtml}`;
-        return;
-      }
-      if (activeTool.toolKind === 'wall_chain') {
+      if (['wall_pencil', 'wall_chain', 'rect_room'].includes(activeTool.toolKind)) {
         const count = wallChainState?.vertices?.length || 0;
-        contextInspectorEl.innerHTML = `<span><b>Connected Wall Pencil:</b> Click vertices (${count} active) · Snap to start or press <b>Enter</b> to finish · <b>Esc</b> cancels unfinished segment only.</span>${warnHtml}`;
+        const hint =
+          activeTool.toolKind === 'wall_pencil'
+            ? 'Click &amp; drag between vertices'
+            : activeTool.toolKind === 'wall_chain'
+              ? `Click vertices (${count} active) · Snap to start or <b>Enter</b> finishes`
+              : 'Click &amp; drag opposite corners (4 walls)';
+        contextInspectorEl.innerHTML = `
+          <span><b>${escapeHtml(activeTool.name)}:</b> ${hint}</span>
+          <label style="display:inline-flex;align-items:center;gap:4px;">Material
+            <select id="ctx-active-wall-mat" style="padding:2px 6px;">${buildWallMaterialOptionsHtml(activeWallMaterial)}</select>
+          </label>
+          ${warnHtml}
+        `;
+        document.getElementById('ctx-active-wall-mat')?.addEventListener('change', (e) => {
+          activeWallMaterial = e.target.value;
+          if (wallChainState) wallChainState.wallType = activeWallMaterial;
+          renderCatalogue();
+          drawEditor();
+        });
         return;
       }
-      if (activeTool.toolKind === 'rect_room') {
-        contextInspectorEl.innerHTML = `<span><b>Rectangular Room Builder:</b> Click &amp; drag opposite corners to preview and construct 4 connected walls.</span>${warnHtml}`;
+      if (['surface_poly', 'surface_rect', 'surface_room_fill'].includes(activeTool.toolKind)) {
+        const vCount = surfacePolyState?.points?.length || 0;
+        const hint =
+          activeTool.toolKind === 'surface_poly'
+            ? `Click polygon vertices (${vCount} placed) · Click start vertex or press <b>Enter</b> to close`
+            : activeTool.toolKind === 'surface_rect'
+              ? 'Click &amp; drag fractional surface region (independent of gameplay cells)'
+              : 'Click inside any enclosed room or bay window to fill architectural boundary';
+        contextInspectorEl.innerHTML = `
+          <span><b>${escapeHtml(activeTool.name)}:</b> ${hint}</span>
+          <label style="display:inline-flex;align-items:center;gap:4px;">Surface
+            <select id="ctx-active-surf-mat" style="padding:2px 6px;">${buildSurfaceMaterialOptionsHtml(activeSurfaceMaterial)}</select>
+          </label>
+          ${warnHtml}
+        `;
+        document.getElementById('ctx-active-surf-mat')?.addEventListener('change', (e) => {
+          activeSurfaceMaterial = e.target.value;
+          if (surfacePolyState) surfacePolyState.materialId = activeSurfaceMaterial;
+          renderCatalogue();
+          drawEditor();
+        });
         return;
       }
       if (activeTool.toolKind === 'opening') {
         const isDoor = activeTool.openingType === 'door';
         contextInspectorEl.innerHTML = `
-          <span><b>${escapeHtml(activeTool.name)}:</b> Hover any horizontal, vertical, or diagonal wall to attach &amp; interrupt wall.</span>
+          <span><b>${escapeHtml(activeTool.name)}:</b> Hover any horizontal, vertical, or diagonal wall to attach.</span>
           ${isDoor ? `
             <button type="button" id="ctx-door-hinge" class="btn btn-secondary btn-sm">Hinge: ${doorHingeSide === 'start' ? 'Left' : 'Right'}</button>
             <button type="button" id="ctx-door-swing" class="btn btn-secondary btn-sm">Swing: ${doorOpenDir > 0 ? 'Inward (+)' : 'Outward (−)'}</button>
@@ -1015,12 +1234,12 @@ export function initMapBuilder() {
         return;
       }
       if (activeTool.toolKind === 'scene_asset') {
-        contextInspectorEl.innerHTML = `<span><b>Placing ${escapeHtml(activeTool.name)}:</b> Click map to place · Mouse wheel or <b>R</b> rotates · Auto-aligns to diagonal &amp; straight walls when Wall Snap is ON · <b>Esc</b> cancels.</span>${warnHtml}`;
+        contextInspectorEl.innerHTML = `<span><b>Placing ${escapeHtml(activeTool.name)}:</b> Click map to place · Mouse wheel or <b>R</b> rotates · Auto-aligns to diagonal &amp; straight walls · <b>Esc</b> cancels.</span>${warnHtml}`;
         return;
       }
       if (activeTool.toolKind === 'gameplay' && activeTool.gameplay?.kind === 'room_label') {
         contextInspectorEl.innerHTML = `
-          <span><b>Room Label Stamp:</b> Click any cell to apply label (leave blank to clear cell label)</span>
+          <span><b>Room Label Stamp:</b> Click any cell to apply label (blank clears)</span>
           <input type="text" id="ctx-label-stamp-input" value="${escapeHtml(roomLabelStampText)}" placeholder="e.g. Living Room" style="width:160px;padding:2px 7px;" />
           ${warnHtml}
         `;
@@ -1031,12 +1250,12 @@ export function initMapBuilder() {
       }
       if (activeTool.toolKind === 'gameplay') {
         contextInspectorEl.innerHTML = `
-          <span><b>Gameplay Grid Tool (${escapeHtml(activeTool.name)}):</b> Click or drag across 6×12 cells.</span>
+          <span><b>Gameplay Grid Tool (${escapeHtml(activeTool.name)}):</b> Click or drag across cells.</span>
           <button type="button" id="ctx-clear-all-gameplay" class="btn btn-secondary btn-sm" style="color:#fc8181;">Clear All Hazards &amp; Labels</button>
           ${warnHtml}
         `;
         document.getElementById('ctx-clear-all-gameplay')?.addEventListener('click', () => {
-          if (!window.confirm('Clear all hazard overlays and room labels from the 6×12 gameplay grid? Architecture and furniture will remain untouched.')) return;
+          if (!window.confirm('Clear all hazard overlays and room labels from the gameplay grid? Architecture and furniture remain untouched.')) return;
           history.pushSnapshotBeforeChange(currentMap, 'Clear gameplay hazards and labels', (doc) => {
             doc.grid.forEach((row) => row.forEach((cell) => {
               cell.hazard = null;
@@ -1052,21 +1271,109 @@ export function initMapBuilder() {
       return;
     }
 
-    // 2. Selected Furniture / Scene Object Inspector
+    // 2. Selected Visual Surface Region Inspector (Stage G Sections 24–26)
+    if (selection?.kind === 'surface_region') {
+      const sr = (currentMap.surfaceRegions || []).find((r) => r.id === selection.id);
+      if (sr) {
+        const cleanMat = String(sr.materialId || 'floor_wood').replace(/^surface\./, '');
+        contextInspectorEl.innerHTML = `
+          <span><b>Surface Polygon (${sr.points.length} vertices):</b></span>
+          <label style="display:inline-flex;align-items:center;gap:3px;">Material
+            <select id="ctx-sr-mat" style="padding:2px 5px;">${buildSurfaceMaterialOptionsHtml(cleanMat)}</select>
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:3px;">Scale
+            <input type="number" id="ctx-sr-scale" min="0.25" max="3" step="0.25" value="${Number(sr.textureScale || 1).toFixed(2)}" style="width:56px;padding:2px 4px;" />
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:3px;">Tex Rot°
+            <input type="number" id="ctx-sr-rot" min="0" max="345" step="15" value="${Math.round(sr.textureRotation || 0)}" style="width:54px;padding:2px 4px;" />
+          </label>
+          <button type="button" id="ctx-sr-up" class="btn btn-secondary btn-sm">Layer +</button>
+          <button type="button" id="ctx-sr-down" class="btn btn-secondary btn-sm">Layer −</button>
+          <button type="button" id="ctx-sr-del" class="btn btn-secondary btn-sm" style="color:#fc8181;">Delete Region</button>
+          <span style="font-size:0.69rem;">Drag cyan vertex handles to reshape; gameplay cells remain unchanged.</span>
+          ${warnHtml}
+        `;
+        document.getElementById('ctx-sr-mat')?.addEventListener('change', (e) => {
+          history.pushSnapshotBeforeChange(currentMap, 'Change surface region material', (doc) => {
+            const target = (doc.surfaceRegions || []).find((r) => r.id === sr.id);
+            if (target) target.materialId = e.target.value;
+          });
+          persistCurrentMap('Updated surface region material');
+          drawEditor();
+        });
+        document.getElementById('ctx-sr-scale')?.addEventListener('change', (e) => {
+          const val = Math.max(0.25, Math.min(4.0, Number(e.target.value) || 1));
+          history.pushSnapshotBeforeChange(currentMap, 'Scale surface texture', (doc) => {
+            const target = (doc.surfaceRegions || []).find((r) => r.id === sr.id);
+            if (target) target.textureScale = val;
+          });
+          persistCurrentMap('Updated surface texture scale');
+          drawEditor();
+        });
+        document.getElementById('ctx-sr-rot')?.addEventListener('change', (e) => {
+          const val = Number(e.target.value) || 0;
+          history.pushSnapshotBeforeChange(currentMap, 'Rotate surface texture', (doc) => {
+            const target = (doc.surfaceRegions || []).find((r) => r.id === sr.id);
+            if (target) target.textureRotation = val;
+          });
+          persistCurrentMap('Updated surface texture rotation');
+          drawEditor();
+        });
+        document.getElementById('ctx-sr-up')?.addEventListener('click', () => {
+          history.pushSnapshotBeforeChange(currentMap, 'Raise surface region', (doc) => {
+            const target = (doc.surfaceRegions || []).find((r) => r.id === sr.id);
+            if (target) target.zIndex = (target.zIndex || 0) + 1;
+          });
+          persistCurrentMap('Raised surface layer');
+          drawEditor();
+        });
+        document.getElementById('ctx-sr-down')?.addEventListener('click', () => {
+          history.pushSnapshotBeforeChange(currentMap, 'Lower surface region', (doc) => {
+            const target = (doc.surfaceRegions || []).find((r) => r.id === sr.id);
+            if (target) target.zIndex = (target.zIndex || 0) - 1;
+          });
+          persistCurrentMap('Lowered surface layer');
+          drawEditor();
+        });
+        document.getElementById('ctx-sr-del')?.addEventListener('click', () => deleteSelectedElement());
+        return;
+      }
+    }
+
+    // 3. Selected Furniture / Scene Object Inspector (with Universal Asset Representation Switcher!)
     if (selection?.kind === 'object') {
       const obj = currentMap.sceneObjects.find((o) => o.id === selection.id);
       if (obj) {
-        const asset = getSceneAssetById(obj.assetId);
+        const sem = assetRegistry.getSemanticAsset(obj.assetId);
+        const reps = assetRegistry.getRepresentationsForSemantic(obj.assetId);
+        const repOpts = [
+          `<option value="" ${!obj.representationId ? 'selected' : ''}>Inherit Active Style</option>`,
+          ...reps.map(
+            (r) => `<option value="${escapeHtml(r.id)}" ${obj.representationId === r.id ? 'selected' : ''}>${escapeHtml(r.label)}</option>`
+          ),
+        ].join('');
+
         contextInspectorEl.innerHTML = `
-          <span><b>${escapeHtml(asset?.name || obj.assetId)}:</b> ${obj.w.toFixed(2)}×${obj.h.toFixed(2)}t · ${Math.round(obj.rotation || 0)}°</span>
+          <span><b>${escapeHtml(sem?.name || obj.assetId)}:</b> ${obj.w.toFixed(2)}×${obj.h.toFixed(2)}t · ${Math.round(obj.rotation || 0)}°</span>
+          <label style="display:inline-flex;align-items:center;gap:3px;" title="Override graphical representation without changing position, dimensions, or semantic identity">Graphic
+            <select id="ctx-obj-rep" style="max-width:170px;padding:2px 5px;">${repOpts}</select>
+          </label>
           <button type="button" id="ctx-obj-forward" class="btn btn-secondary btn-sm">Forward</button>
           <button type="button" id="ctx-obj-backward" class="btn btn-secondary btn-sm">Backward</button>
           <button type="button" id="ctx-obj-dup" class="btn btn-secondary btn-sm">Duplicate</button>
           <button type="button" id="ctx-obj-reset-size" class="btn btn-secondary btn-sm">Reset Size</button>
-          <button type="button" id="ctx-obj-del" class="btn btn-secondary btn-sm" style="color:#fc8181;">Delete Object</button>
-          <span style="font-size:0.7rem;">Tip: Drag corner handle to resize in local rotated axes; <b>Alt+Wheel</b> rotates smoothly.</span>
+          <button type="button" id="ctx-obj-del" class="btn btn-secondary btn-sm" style="color:#fc8181;">Delete</button>
           ${warnHtml}
         `;
+        document.getElementById('ctx-obj-rep')?.addEventListener('change', (e) => {
+          const chosenRep = e.target.value || null;
+          history.pushSnapshotBeforeChange(currentMap, 'Override object representation', (doc) => {
+            const target = doc.sceneObjects.find((o) => o.id === obj.id);
+            if (target) target.representationId = chosenRep;
+          });
+          persistCurrentMap('Updated object graphic variant');
+          drawEditor();
+        });
         document.getElementById('ctx-obj-forward')?.addEventListener('click', () => {
           const idx = currentMap.sceneObjects.findIndex((o) => o.id === obj.id);
           if (idx >= 0 && idx < currentMap.sceneObjects.length - 1) {
@@ -1106,12 +1413,12 @@ export function initMapBuilder() {
           }
         });
         document.getElementById('ctx-obj-reset-size')?.addEventListener('click', () => {
-          if (!asset) return;
+          if (!sem?.defaultDimensions) return;
           history.pushSnapshotBeforeChange(currentMap, 'Reset object footprint', (doc) => {
             const target = doc.sceneObjects.find((o) => o.id === obj.id);
             if (target) {
-              target.w = asset.w;
-              target.h = asset.h;
+              target.w = sem.defaultDimensions.w;
+              target.h = sem.defaultDimensions.h;
             }
           });
           persistCurrentMap('Reset object size');
@@ -1123,23 +1430,19 @@ export function initMapBuilder() {
       }
     }
 
-    // 3. Selected Wall Inspector
+    // 4. Selected Wall Inspector
     if (selection?.kind === 'wall') {
       const wall = currentMap.walls.find((w) => w.id === selection.id);
       if (wall) {
         const m = getWallMetrics(wall);
-        const matOpts = WALL_MATERIALS.map(
-          (wm) => `<option value="${wm.id}" ${wm.id === wall.type ? 'selected' : ''}>${escapeHtml(wm.name)}</option>`
-        ).join('');
         contextInspectorEl.innerHTML = `
           <span><b>Selected Wall:</b> ${m.length.toFixed(2)} tiles · ${Math.round(m.angleDeg)}° (${wall.openingIds?.length || 0} openings)</span>
-          <select id="ctx-wall-type" style="padding:2px 6px;">${matOpts}</select>
+          <select id="ctx-wall-type" style="padding:2px 6px;">${buildWallMaterialOptionsHtml(wall.type)}</select>
           <label style="display:inline-flex;align-items:center;gap:4px;">Thick
             <input type="number" id="ctx-wall-thick" min="0.05" max="0.25" step="0.01" value="${Number(wall.thickness || 0.1).toFixed(2)}" style="width:58px;padding:2px 5px;" />
           </label>
           <button type="button" id="ctx-wall-split" class="btn btn-secondary btn-sm">Split Midpoint</button>
           <button type="button" id="ctx-wall-del" class="btn btn-secondary btn-sm" style="color:#fc8181;">Delete Wall</button>
-          <span style="font-size:0.7rem;">Tip: Drag endpoints or wall body (hold <b>Alt</b> to detach corner).</span>
           ${warnHtml}
         `;
         document.getElementById('ctx-wall-type')?.addEventListener('change', (e) => {
@@ -1185,7 +1488,7 @@ export function initMapBuilder() {
       }
     }
 
-    // 4. Selected Opening Inspector
+    // 5. Selected Opening Inspector
     if (selection?.kind === 'opening') {
       const op = currentMap.openings.find((o) => o.id === selection.id);
       if (op) {
@@ -1246,36 +1549,40 @@ export function initMapBuilder() {
       }
     }
 
-    // 5. Selected Bay Window Prefab Inspector
+    // 6. Selected Bay Window Prefab Inspector (with Interior Bay Floor Surface Selector!)
     if (selection?.kind === 'assembly') {
       const asm = (currentMap.assemblies || []).find((a) => a.id === selection.id);
       if (asm) {
+        const bayFloorMat = asm.floorMaterialId || 'floor_wood';
         contextInspectorEl.innerHTML = `
           <span><b>Victorian Bay Prefab:</b></span>
           <label style="display:inline-flex;align-items:center;gap:3px;">W
-            <input type="number" id="ctx-asm-w" min="0.6" max="3.5" step="0.25" value="${asm.width}" style="width:56px;padding:2px 5px;" />
+            <input type="number" id="ctx-asm-w" min="0.6" max="3.5" step="0.25" value="${asm.width}" style="width:54px;padding:2px 4px;" />
           </label>
           <label style="display:inline-flex;align-items:center;gap:3px;">Depth
-            <input type="number" id="ctx-asm-d" min="0.15" max="1.25" step="0.125" value="${asm.depth}" style="width:60px;padding:2px 5px;" />
+            <input type="number" id="ctx-asm-d" min="0.15" max="1.25" step="0.125" value="${asm.depth}" style="width:58px;padding:2px 4px;" />
           </label>
           <label style="display:inline-flex;align-items:center;gap:3px;">Angle
-            <select id="ctx-asm-ang" style="padding:2px 5px;">
+            <select id="ctx-asm-ang" style="padding:2px 4px;">
               <option value="45" ${Math.round(asm.shoulderAngle) === 45 ? 'selected' : ''}>45°</option>
               <option value="60" ${Math.round(asm.shoulderAngle) === 60 ? 'selected' : ''}>60°</option>
               <option value="90" ${Math.round(asm.shoulderAngle) === 90 ? 'selected' : ''}>90°</option>
             </select>
           </label>
           <label style="display:inline-flex;align-items:center;gap:3px;">Glazing
-            <select id="ctx-asm-glaze" style="padding:2px 5px;">
+            <select id="ctx-asm-glaze" style="padding:2px 4px;">
               <option value="all" ${asm.glazing === 'all' ? 'selected' : ''}>All 3 Facets</option>
               <option value="front_only" ${asm.glazing === 'front_only' ? 'selected' : ''}>Front Only</option>
-              <option value="shoulders_only" ${asm.glazing === 'shoulders_only' ? 'selected' : ''}>Shoulders Only</option>
-              <option value="none" ${asm.glazing === 'none' ? 'selected' : ''}>Solid Masonry</option>
+              <option value="shoulders_only" ${asm.glazing === 'shoulders_only' ? 'selected' : ''}>Shoulders</option>
+              <option value="none" ${asm.glazing === 'none' ? 'selected' : ''}>Solid</option>
             </select>
           </label>
+          <label style="display:inline-flex;align-items:center;gap:3px;">Bay Floor
+            <select id="ctx-asm-floor" style="padding:2px 4px;">${buildSurfaceMaterialOptionsHtml(bayFloorMat)}</select>
+          </label>
           <button type="button" id="ctx-asm-flip" class="btn btn-secondary btn-sm">Flip (F)</button>
-          <button type="button" id="ctx-asm-ungroup" class="btn btn-secondary btn-sm">Ungroup Prefab</button>
-          <button type="button" id="ctx-asm-del" class="btn btn-secondary btn-sm" style="color:#fc8181;">Delete Bay</button>
+          <button type="button" id="ctx-asm-ungroup" class="btn btn-secondary btn-sm">Ungroup</button>
+          <button type="button" id="ctx-asm-del" class="btn btn-secondary btn-sm" style="color:#fc8181;">Delete</button>
           ${warnHtml}
         `;
         const applyBayPatch = (label, patch) => {
@@ -1296,6 +1603,7 @@ export function initMapBuilder() {
         document.getElementById('ctx-asm-d')?.addEventListener('change', (e) => applyBayPatch('Resize bay depth', { depth: Number(e.target.value) }));
         document.getElementById('ctx-asm-ang')?.addEventListener('change', (e) => applyBayPatch('Change bay shoulder angle', { shoulderAngle: Number(e.target.value) }));
         document.getElementById('ctx-asm-glaze')?.addEventListener('change', (e) => applyBayPatch('Update bay glazing', { glazing: e.target.value }));
+        document.getElementById('ctx-asm-floor')?.addEventListener('change', (e) => applyBayPatch('Update bay interior floor', { floorMaterialId: e.target.value }));
         document.getElementById('ctx-asm-flip')?.addEventListener('click', () => flipActiveOrSelected());
         document.getElementById('ctx-asm-ungroup')?.addEventListener('click', () => {
           let res = null;
@@ -1314,14 +1622,14 @@ export function initMapBuilder() {
       }
     }
 
-    // 6. Idle Direct Manipulation Mode + Quick Cell Label Editor
+    // 7. Idle Direct Manipulation Mode
     const cell = currentMap.grid?.[selectedCell.r]?.[selectedCell.c];
-    const cellCoord = `${ROW_LABELS[selectedCell.r] || 'A'}${selectedCell.c + 1}`;
+    const cellCoord = `${getRowLabel(selectedCell.r)}${selectedCell.c + 1}`;
     contextInspectorEl.innerHTML = `
-      <span><b>Direct Select &amp; Move:</b> Click any furniture, wall, door, window, or bay to edit · Wheel zooms · <b>Space+Drag</b> pans.</span>
+      <span><b>Direct Select &amp; Move:</b> Click furniture, surface polygons, walls, openings, or bays · Wheel zooms · <b>Space+Drag</b> pans.</span>
       <span style="margin-left:auto;display:inline-flex;align-items:center;gap:5px;">
         Cell <b>${cellCoord}</b> Label:
-        <input type="text" id="cell-label-input" value="${escapeHtml(cell?.label || '')}" placeholder="Room label..." style="width:128px;padding:2px 6px;" />
+        <input type="text" id="cell-label-input" value="${escapeHtml(cell?.label || '')}" placeholder="Room label..." style="width:124px;padding:2px 6px;" />
         <button type="button" id="btn-apply-label" class="btn btn-secondary btn-sm">Set</button>
       </span>
       ${warnHtml}
@@ -1379,14 +1687,41 @@ export function initMapBuilder() {
         readoutPos: { x: (preview.minX + preview.maxX) / 2, y: preview.minY },
       };
       snapIndicator = rectRoomDrag.current;
+    } else if (surfacePolyState && surfacePolyState.points.length > 0) {
+      const previewPts = surfacePolyState.current
+        ? [...surfacePolyState.points, surfacePolyState.current]
+        : surfacePolyState.points;
+      ghost = {
+        kind: 'surface_poly',
+        points: previewPts,
+        materialId: surfacePolyState.materialId || activeSurfaceMaterial,
+      };
+      snapIndicator = surfacePolyState.current;
+    } else if (surfaceRectDrag) {
+      const pts = buildRectangularSurfacePoints(surfaceRectDrag.start, surfaceRectDrag.current);
+      ghost = {
+        kind: 'surface_poly',
+        points: pts,
+        materialId: surfaceRectDrag.materialId || activeSurfaceMaterial,
+      };
+      snapIndicator = surfaceRectDrag.current;
     } else if (hoverWorld && activeTool) {
-      if (['wall_pencil', 'wall_chain', 'rect_room'].includes(activeTool.toolKind)) {
+      if (['wall_pencil', 'wall_chain', 'rect_room', 'surface_poly', 'surface_rect'].includes(activeTool.toolKind)) {
         snapIndicator = resolveArchitecturalVertex(currentMap, hoverWorld.tx, hoverWorld.ty, {
           spatialSnap,
           angleSnap: 0,
           contextualSnap,
           altBypass: Boolean(hoverWorld.altKey),
         });
+      } else if (activeTool.toolKind === 'surface_room_fill') {
+        const enc = computeEnclosedRoomPolygon(currentMap, hoverWorld.tx, hoverWorld.ty);
+        if (enc?.points?.length >= 3) {
+          ghost = {
+            kind: 'surface_poly',
+            points: enc.points,
+            materialId: activeSurfaceMaterial,
+          };
+        }
       } else if (activeTool.toolKind === 'opening') {
         const res = resolveOpeningPlacement(currentMap, hoverWorld.tx, hoverWorld.ty, {
           type: activeTool.openingType,
@@ -1412,10 +1747,17 @@ export function initMapBuilder() {
           effectivePreviewRotation = res.angleDeg;
           ghost = { kind: 'bay_window', geom: res.geom, invalid: !res.valid };
         }
-      } else if (activeTool.toolKind === 'scene_asset' && activeTool.asset) {
+      } else if (activeTool.toolKind === 'scene_asset' && activeTool.semAsset) {
+        const sem = activeTool.semAsset;
+        const objSpec = {
+          w: sem.defaultDimensions?.w || 1,
+          h: sem.defaultDimensions?.h || 1,
+          attachment: sem.attachment,
+          anchor: sem.anchor,
+        };
         const resolved = resolveFurniturePlacement(
           currentMap,
-          activeTool.asset,
+          objSpec,
           hoverWorld.tx,
           hoverWorld.ty,
           toolRotation,
@@ -1428,11 +1770,11 @@ export function initMapBuilder() {
         effectivePreviewRotation = resolved.rotation;
         ghost = {
           kind: 'object',
-          asset: activeTool.asset,
+          assetId: activeTool.id,
           x: resolved.x,
           y: resolved.y,
-          w: activeTool.asset.w,
-          h: activeTool.asset.h,
+          w: objSpec.w,
+          h: objSpec.h,
           rotation: resolved.rotation,
           wallSnapped: resolved.wallSnapped,
         };
@@ -1473,6 +1815,7 @@ export function initMapBuilder() {
       showHazardOverlay: toggleHazardEl ? toggleHazardEl.checked : true,
       showGridLines: toggleGridEl ? toggleGridEl.checked : true,
       overlay: buildCurrentOverlay(),
+      onAssetLoad: () => drawEditor(),
     });
   }
 
@@ -1528,7 +1871,6 @@ export function initMapBuilder() {
       return;
     }
 
-    // Contextual Map Navigation: smooth cursor-centred canvas zoom!
     const pt = eventToWorld(e, canvas, camera, getBoardMetrics(currentMap));
     const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
     zoomAroundCanvasPoint((camera.zoom || 1) * factor, pt.canvasX, pt.canvasY);
@@ -1539,7 +1881,6 @@ export function initMapBuilder() {
     const pt = eventToWorld(e, canvas, camera, getBoardMetrics(currentMap));
     hoverWorld = { ...pt, altKey: e.altKey };
 
-    // Middle-mouse button OR Space + Left-click starts smooth canvas panning
     if (e.button === 1 || (e.button === 0 && spacePanningHeld)) {
       e.preventDefault();
       const rect = canvas.getBoundingClientRect();
@@ -1555,7 +1896,6 @@ export function initMapBuilder() {
       return;
     }
 
-    // Right-click cancels active construction or placement tool without deleting any data!
     if (e.button === 2) {
       if (!cancelActiveConstructionOnly() && activeTool) {
         setActiveTool(null);
@@ -1565,7 +1905,7 @@ export function initMapBuilder() {
     }
     if (e.button !== 0) return;
 
-    // 1. Wall Pencil
+    // 1. Wall Pencil (uses activeWallMaterial!)
     if (activeTool?.toolKind === 'wall_pencil') {
       const start = resolveArchitecturalVertex(currentMap, pt.tx, pt.ty, {
         spatialSnap,
@@ -1573,12 +1913,12 @@ export function initMapBuilder() {
         contextualSnap,
         altBypass: e.altKey,
       });
-      wallPencilDrag = { start, current: start, wallType: activeTool.wallType || 'wall' };
+      wallPencilDrag = { start, current: start, wallType: activeWallMaterial };
       drawEditor();
       return;
     }
 
-    // 2. Connected Wall Pencil
+    // 2. Connected Wall Pencil (uses activeWallMaterial!)
     if (activeTool?.toolKind === 'wall_chain') {
       if (!wallChainState) {
         const start = resolveArchitecturalVertex(currentMap, pt.tx, pt.ty, {
@@ -1591,7 +1931,7 @@ export function initMapBuilder() {
         wallChainState = {
           vertices: [start],
           current: start,
-          wallType: activeTool.wallType || 'wall',
+          wallType: activeWallMaterial,
           segmentsAdded: 0,
         };
         updateContextInspector();
@@ -1613,7 +1953,7 @@ export function initMapBuilder() {
         y1: last.y,
         x2: nextPt.x,
         y2: nextPt.y,
-        type: wallChainState.wallType,
+        type: activeWallMaterial,
       });
       if (res.ok) {
         wallChainState.segmentsAdded += 1;
@@ -1633,7 +1973,7 @@ export function initMapBuilder() {
       return;
     }
 
-    // 3. Rectangular Room Builder
+    // 3. Rectangular Room Builder (uses activeWallMaterial!)
     if (activeTool?.toolKind === 'rect_room') {
       const start = resolveArchitecturalVertex(currentMap, pt.tx, pt.ty, {
         spatialSnap,
@@ -1641,12 +1981,90 @@ export function initMapBuilder() {
         contextualSnap,
         altBypass: e.altKey,
       });
-      rectRoomDrag = { start, current: start, wallType: activeTool.wallType || 'wall' };
+      rectRoomDrag = { start, current: start, wallType: activeWallMaterial };
       drawEditor();
       return;
     }
 
-    // 4. Wall-Attached Openings
+    // 4. Visual Surface Tools (Polygon Surface Pencil, Rectangular Surface, Room-Fill)
+    if (activeTool?.toolKind === 'surface_poly') {
+      if (!surfacePolyState) {
+        const start = resolveArchitecturalVertex(currentMap, pt.tx, pt.ty, {
+          spatialSnap,
+          angleSnap: 0,
+          contextualSnap,
+          altBypass: e.altKey,
+        });
+        surfacePolyState = {
+          points: [{ x: start.x, y: start.y }],
+          current: { x: start.x, y: start.y },
+          materialId: activeSurfaceMaterial,
+        };
+        updateContextInspector();
+        drawEditor();
+        return;
+      }
+      const pts = surfacePolyState.points;
+      const last = pts[pts.length - 1];
+      const chainStart = pts.length >= 3 ? pts[0] : null;
+      const nextPt = resolveArchitecturalVertex(currentMap, pt.tx, pt.ty, {
+        anchor: last,
+        chainStart,
+        spatialSnap,
+        angleSnap,
+        contextualSnap,
+        altBypass: e.altKey,
+      });
+      if (nextPt.closedChain || (chainStart && pointsEqual(nextPt.x, nextPt.y, chainStart.x, chainStart.y, 0.18))) {
+        finishOrCancelSurfacePolygon(true);
+      } else if (!pointsEqual(nextPt.x, nextPt.y, last.x, last.y, 0.05)) {
+        surfacePolyState.points.push({ x: nextPt.x, y: nextPt.y });
+        surfacePolyState.current = { x: nextPt.x, y: nextPt.y };
+      }
+      updateContextInspector();
+      drawEditor();
+      return;
+    }
+
+    if (activeTool?.toolKind === 'surface_rect') {
+      const start = resolveArchitecturalVertex(currentMap, pt.tx, pt.ty, {
+        spatialSnap,
+        angleSnap: 0,
+        contextualSnap,
+        altBypass: e.altKey,
+      });
+      surfaceRectDrag = { start, current: start, materialId: activeSurfaceMaterial };
+      drawEditor();
+      return;
+    }
+
+    if (activeTool?.toolKind === 'surface_room_fill') {
+      const enc = computeEnclosedRoomPolygon(currentMap, pt.tx, pt.ty);
+      if (enc?.points?.length >= 3) {
+        let createdId = null;
+        history.pushSnapshotBeforeChange(currentMap, 'Room-fill surface region', (doc) => {
+          if (!Array.isArray(doc.surfaceRegions)) doc.surfaceRegions = [];
+          const maxZ = doc.surfaceRegions.reduce((m, r) => Math.max(m, r.zIndex || 0), 0);
+          const reg = createSurfaceRegion({
+            points: enc.points,
+            materialId: activeSurfaceMaterial,
+            zIndex: maxZ + 1,
+            associatedWallIds: enc.associatedWallIds || [],
+          });
+          doc.surfaceRegions.push(reg);
+          createdId = reg.id;
+        });
+        statusBannerMsg = enc.enclosed
+          ? ''
+          : 'Open boundary: filled target cell area (use Polygon Surface Pencil for open custom shapes).';
+        if (createdId) persistCurrentMap('Filled room surface');
+        updateContextInspector();
+        drawEditor();
+      }
+      return;
+    }
+
+    // 5. Wall-Attached Openings
     if (activeTool?.toolKind === 'opening') {
       const res = resolveOpeningPlacement(currentMap, pt.tx, pt.ty, {
         type: activeTool.openingType,
@@ -1676,7 +2094,7 @@ export function initMapBuilder() {
       return;
     }
 
-    // 5. Parametric Victorian Bay Window Prefab
+    // 6. Parametric Victorian Bay Window Prefab
     if (activeTool?.toolKind === 'bay_window') {
       const res = resolveBayWindowPlacement(currentMap, pt.tx, pt.ty, {
         ...bayToolConfig,
@@ -1713,26 +2131,32 @@ export function initMapBuilder() {
       return;
     }
 
-    // 6. Furniture / Scene Object Placement
-    if (activeTool?.toolKind === 'scene_asset' && activeTool.asset) {
-      const asset = activeTool.asset;
-      const resolved = resolveFurniturePlacement(currentMap, asset, pt.tx, pt.ty, toolRotation, {
+    // 7. Furniture / Scene Object Placement (via Universal Asset Registry semantic definition!)
+    if (activeTool?.toolKind === 'scene_asset' && activeTool.semAsset) {
+      const sem = activeTool.semAsset;
+      const objSpec = {
+        w: sem.defaultDimensions?.w || 1,
+        h: sem.defaultDimensions?.h || 1,
+        attachment: sem.attachment,
+        anchor: sem.anchor,
+      };
+      const resolved = resolveFurniturePlacement(currentMap, objSpec, pt.tx, pt.ty, toolRotation, {
         spatialSnap,
         contextualSnap,
         altBypass: e.altKey,
       });
       let createdId = null;
-      history.pushSnapshotBeforeChange(currentMap, `Place ${asset.name}`, (doc) => {
+      history.pushSnapshotBeforeChange(currentMap, `Place ${sem.name}`, (doc) => {
         const obj = {
           id: nextMapEntityId('obj'),
-          assetId: asset.id,
+          assetId: activeTool.id,
           x: resolved.x,
           y: resolved.y,
-          w: asset.w,
-          h: asset.h,
+          w: objSpec.w,
+          h: objSpec.h,
           rotation: resolved.rotation,
         };
-        if (asset.defaultLayerRole === 'underlay') {
+        if (sem.defaultLayerRole === 'underlay') {
           doc.sceneObjects.unshift(obj);
         } else {
           doc.sceneObjects.push(obj);
@@ -1741,13 +2165,13 @@ export function initMapBuilder() {
       });
       if (createdId) {
         statusBannerMsg = '';
-        persistCurrentMap(`Placed ${asset.name}`);
+        persistCurrentMap(`Placed ${sem.name}`);
       }
       drawEditor();
       return;
     }
 
-    // 7. Surface Materials & Gameplay Grid Brush Tools
+    // 8. Cell Terrain & Gameplay Brushes
     if (activeTool?.toolKind === 'surface' || activeTool?.toolKind === 'gameplay') {
       const r = Math.floor(pt.ty);
       const c = Math.floor(pt.tx);
@@ -1761,8 +2185,7 @@ export function initMapBuilder() {
       return;
     }
 
-    // 8. DIRECT MANIPULATION MODE (`activeTool === null`) — Available regardless of visible catalogue tab!
-    // 8a. Check active selection transform handles first (object local resize handle or wall endpoint handle)
+    // 9. DIRECT MANIPULATION MODE (`activeTool === null`)
     if (selection?.kind === 'object') {
       const selObj = currentMap.sceneObjects.find((o) => o.id === selection.id);
       if (selObj && hitTestObjectResizeHandle(selObj, pt.tx, pt.ty)) {
@@ -1785,8 +2208,16 @@ export function initMapBuilder() {
         return;
       }
     }
+    if (selection?.kind === 'surface_region') {
+      const selReg = (currentMap.surfaceRegions || []).find((sr) => sr.id === selection.id);
+      const vIdx = hitTestSurfaceVertex(selReg, pt.tx, pt.ty, 0.24);
+      if (selReg && vIdx >= 0) {
+        history.beginGesture(currentMap, 'Move surface polygon vertex');
+        archEditDrag = { kind: 'surface_vertex', regionId: selReg.id, vertexIndex: vIdx };
+        return;
+      }
+    }
 
-    // 8b. Hit-test wall-attached openings
     const hitOp = hitTestOpening(currentMap, pt.tx, pt.ty);
     if (hitOp) {
       if (hitOp.assemblyId) {
@@ -1803,7 +2234,6 @@ export function initMapBuilder() {
       return;
     }
 
-    // 8c. Hit-test furniture & scene objects (top-most first)
     const hitObj = hitTestSceneObject(currentMap, pt.tx, pt.ty);
     if (hitObj) {
       selection = { kind: 'object', id: hitObj.id };
@@ -1821,7 +2251,6 @@ export function initMapBuilder() {
       return;
     }
 
-    // 8d. Hit-test vector walls & bay window assemblies
     const hitW = hitTestWall(currentMap, pt.tx, pt.ty);
     if (hitW) {
       if (hitW.wall.assemblyId) {
@@ -1845,7 +2274,16 @@ export function initMapBuilder() {
       return;
     }
 
-    // 8e. Clicking empty floor deselects current element and focuses that cell for optional Room Label editing
+    // Hit-test Polygonal Visual Surface Regions!
+    const hitSurf = hitTestSurfaceRegion(currentMap, pt.tx, pt.ty);
+    if (hitSurf) {
+      selection = { kind: 'surface_region', id: hitSurf.id };
+      statusBannerMsg = '';
+      updateContextInspector();
+      drawEditor();
+      return;
+    }
+
     selection = null;
     statusBannerMsg = '';
     const r = Math.floor(pt.ty);
@@ -1892,17 +2330,21 @@ export function initMapBuilder() {
     if (objectDrag) {
       const obj = currentMap.sceneObjects.find((o) => o.id === objectDrag.objId);
       if (obj) {
-        const asset = getSceneAssetById(obj.assetId) || {};
+        const sem = assetRegistry.getSemanticAsset(obj.assetId) || {};
         if (objectDrag.kind === 'resize') {
-          const resized = computeRotatedLocalResize(obj, pt.tx, pt.ty, asset.placementConstraints || {});
+          const resized = computeRotatedLocalResize(obj, pt.tx, pt.ty, sem.placementConstraints || {});
           obj.w = resized.w;
           obj.h = resized.h;
           drawEditor();
           return;
         }
         if (objectDrag.kind === 'move') {
-          // CRITICAL: Use actual current `(obj.w, obj.h)` rather than default asset footprint!
-          const actualSpec = { ...asset, w: obj.w, h: obj.h };
+          const actualSpec = {
+            w: obj.w,
+            h: obj.h,
+            attachment: sem.attachment,
+            anchor: sem.anchor,
+          };
           const resolved = resolveFurniturePlacement(
             currentMap,
             actualSpec,
@@ -1917,9 +2359,7 @@ export function initMapBuilder() {
           );
           obj.x = resolved.x;
           obj.y = resolved.y;
-          if (resolved.wallSnapped) {
-            obj.rotation = resolved.rotation;
-          }
+          if (resolved.wallSnapped) obj.rotation = resolved.rotation;
           updateRotationReadout();
           drawEditor();
           return;
@@ -1965,7 +2405,48 @@ export function initMapBuilder() {
       return;
     }
 
+    if (surfacePolyState && surfacePolyState.points.length > 0) {
+      const pts = surfacePolyState.points;
+      const last = pts[pts.length - 1];
+      const chainStart = pts.length >= 3 ? pts[0] : null;
+      surfacePolyState.current = resolveArchitecturalVertex(currentMap, pt.tx, pt.ty, {
+        anchor: last,
+        chainStart,
+        spatialSnap,
+        angleSnap,
+        contextualSnap,
+        altBypass: e.altKey,
+      });
+      drawEditor();
+      return;
+    }
+
+    if (surfaceRectDrag) {
+      surfaceRectDrag.current = resolveArchitecturalVertex(currentMap, pt.tx, pt.ty, {
+        spatialSnap,
+        angleSnap: 0,
+        contextualSnap,
+        altBypass: e.altKey,
+      });
+      drawEditor();
+      return;
+    }
+
     if (archEditDrag) {
+      if (archEditDrag.kind === 'surface_vertex') {
+        const reg = (currentMap.surfaceRegions || []).find((sr) => sr.id === archEditDrag.regionId);
+        if (reg && reg.points[archEditDrag.vertexIndex]) {
+          const snapped = resolveArchitecturalVertex(currentMap, pt.tx, pt.ty, {
+            spatialSnap,
+            angleSnap: 0,
+            contextualSnap,
+            altBypass: e.altKey,
+          });
+          reg.points[archEditDrag.vertexIndex] = { x: roundCoord(snapped.x), y: roundCoord(snapped.y) };
+          drawEditor();
+        }
+        return;
+      }
       if (archEditDrag.kind === 'wall_endpoint') {
         const resolved = resolveArchitecturalVertex(currentMap, pt.tx, pt.ty, {
           anchor: archEditDrag.anchor,
@@ -2083,10 +2564,31 @@ export function initMapBuilder() {
       drawEditor();
     }
 
+    if (surfaceRectDrag) {
+      const { start, current, materialId } = surfaceRectDrag;
+      surfaceRectDrag = null;
+      const pts = buildRectangularSurfacePoints(start, current);
+      if (pts.length === 4) {
+        history.pushSnapshotBeforeChange(currentMap, 'Create rectangular surface region', (doc) => {
+          if (!Array.isArray(doc.surfaceRegions)) doc.surfaceRegions = [];
+          const maxZ = doc.surfaceRegions.reduce((m, r) => Math.max(m, r.zIndex || 0), 0);
+          doc.surfaceRegions.push(
+            createSurfaceRegion({
+              points: pts,
+              materialId,
+              zIndex: maxZ + 1,
+            })
+          );
+        });
+        persistCurrentMap('Created rectangular surface region');
+      }
+      drawEditor();
+    }
+
     if (archEditDrag) {
       archEditDrag = null;
       if (history.commitGesture(currentMap)) {
-        persistCurrentMap('Updated architecture');
+        persistCurrentMap('Updated architecture / surface');
         updateContextInspector();
       }
       drawEditor();
@@ -2125,7 +2627,6 @@ export function initMapBuilder() {
       return;
     }
 
-    // Undo / Redo shortcuts (never intercept other Ctrl+Key browser shortcuts like Ctrl+R, Ctrl+C, Ctrl+L!)
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
       e.preventDefault();
       if (e.shiftKey) btnRedo?.click();
@@ -2143,21 +2644,22 @@ export function initMapBuilder() {
     if (e.key.toLowerCase() === 'r') {
       const defaultStep =
         activeTool?.toolKind === 'scene_asset'
-          ? (activeTool.asset?.rotStep || 45)
+          ? (activeTool.semAsset?.rotationBehaviour?.step || 45)
           : (angleSnap > 0 ? angleSnap : 45);
       const step = e.shiftKey ? 15 : defaultStep;
       rotateSelectedOrActiveTool(step);
     } else if (e.key.toLowerCase() === 'f') {
       flipActiveOrSelected();
-    } else if (e.key === 'Enter' && wallChainState) {
+    } else if (e.key === 'Enter' && (wallChainState || surfacePolyState)) {
       e.preventDefault();
-      cancelActiveConstructionOnly();
+      if (surfacePolyState) finishOrCancelSurfacePolygon(true);
+      else cancelActiveConstructionOnly();
       updateContextInspector();
       drawEditor();
     } else if (e.key === 'Escape') {
       if (!cancelActiveConstructionOnly()) {
         if (activeTool) {
-          setActiveTool(null); // Leaves catalogue visible!
+          setActiveTool(null);
         } else if (selection) {
           selection = null;
           updateRotationReadout();
@@ -2197,7 +2699,18 @@ export function initMapBuilder() {
     }
   });
 
-  // ==================== TOOLBAR BUTTON LISTENERS ====================
+  // ==================== TOOLBAR LISTENERS ====================
+
+  mapThemeSelect?.addEventListener('change', () => {
+    if (!currentMap) return;
+    const chosenId = mapThemeSelect.value;
+    history.pushSnapshotBeforeChange(currentMap, 'Switch map drawing style', (doc) => {
+      doc.themeId = chosenId;
+    });
+    persistCurrentMap('Applied map drawing style');
+    renderCatalogue();
+    drawEditor();
+  });
 
   document.querySelectorAll('#spatial-snap-group .snap-icon-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -2301,6 +2814,7 @@ export function initMapBuilder() {
     const undone = history.undo(currentMap);
     if (undone) {
       if (titleInput) titleInput.value = currentMap.name;
+      populateMapThemeSelector();
       selection = null;
       persistCurrentMap(`Undid: ${undone}`);
       updateRotationReadout();
@@ -2314,6 +2828,7 @@ export function initMapBuilder() {
     const redone = history.redo(currentMap);
     if (redone) {
       if (titleInput) titleInput.value = currentMap.name;
+      populateMapThemeSelector();
       selection = null;
       persistCurrentMap(`Redid: ${redone}`);
       updateRotationReadout();
@@ -2367,7 +2882,7 @@ export function initMapBuilder() {
     drawEditor();
   });
 
-  // Initialize landing page: Graphical Map Manager
+  populateMapThemeSelector();
   showMapManager();
 
   return {
@@ -2399,7 +2914,23 @@ export function initMapBuilder() {
     },
     showMapManager,
     openMapInEditor,
+    renderMapManager,
     getActiveMap: () => currentMap,
+    applyThemeToMap: (mapId, themeId) => {
+      const doc = mapStore.getMapById(mapId);
+      if (!doc) return null;
+      doc.themeId = themeId;
+      const saved = mapStore.saveWorkingMap(doc, 'Applied map theme');
+      if (currentMap && (currentMap.id === mapId || currentMap.id === saved.id)) {
+        currentMap = saved;
+        populateMapThemeSelector();
+        renderCatalogue();
+        drawEditor();
+      } else if (activeView === 'manager') {
+        renderMapManager();
+      }
+      return saved;
+    },
     getStore: () => mapStore,
     getHistory: () => history,
     getActiveView: () => activeView,
@@ -2411,7 +2942,7 @@ export function initMapBuilder() {
       updateZoomReadout();
       drawEditor();
     },
-    canvasPxToWorld: (cx, cy) => canvasPxToWorld(cx, cy, camera),
+    canvasPxToWorld: (cx, cy) => canvasPxToWorld(cx, cy, camera, getBoardMetrics(currentMap)),
     setConstraints: ({ spatial, angle, contextual } = {}) => {
       if (spatial !== undefined) spatialSnap = Number(spatial);
       if (angle !== undefined) angleSnap = Number(angle);
@@ -2423,6 +2954,18 @@ export function initMapBuilder() {
       activeCat = cat;
       syncCatalogueCategoryTabs();
       renderCatalogue();
+    },
+    setActiveWallMaterial: (matId) => {
+      activeWallMaterial = matId;
+      renderCatalogue();
+      updateContextInspector();
+      drawEditor();
+    },
+    setActiveSurfaceMaterial: (matId) => {
+      activeSurfaceMaterial = matId;
+      renderCatalogue();
+      updateContextInspector();
+      drawEditor();
     },
     setActiveTool,
     setSelection: (sel) => {
@@ -2441,5 +2984,15 @@ export function initMapBuilder() {
     },
     deleteSelectedElement,
     drawEditor,
+    refreshUI: () => {
+      populateMapThemeSelector();
+      if (activeView === 'editor') {
+        renderCatalogue();
+        updateContextInspector();
+        drawEditor();
+      } else {
+        renderMapManager();
+      }
+    },
   };
 }

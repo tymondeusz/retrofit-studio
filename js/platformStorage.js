@@ -391,3 +391,72 @@ class BrowserPlatformStorageService {
 }
 
 export const platformStorage = new BrowserPlatformStorageService();
+
+
+/**
+ * Validates and sanitises an SVG string.
+ * Rejects executable scripts, event handlers, foreignObject, and unsafe external URLs.
+ */
+export function sanitizeSvgMarkup(svgText, fallbackWidth = 1440, fallbackHeight = 1080) {
+  if (typeof svgText !== 'string' || !svgText.includes('<svg')) {
+    throw new Error('Invalid SVG: missing <svg> root element.');
+  }
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(svgText, 'image/svg+xml');
+  if (doc.querySelector('parsererror')) {
+    throw new Error('Invalid SVG: XML parser error.');
+  }
+  const root = doc.documentElement;
+  if (!root || root.tagName.toLowerCase() !== 'svg') {
+    throw new Error('Invalid SVG: root element is not <svg>.');
+  }
+
+  const forbiddenTags = ['script', 'foreignobject', 'iframe', 'object', 'embed'];
+  for (const tag of forbiddenTags) {
+    if (root.querySelector(tag)) {
+      throw new Error(`Unsafe SVG rejected: <${tag}> elements are not permitted.`);
+    }
+  }
+
+  const allElements = [root, ...Array.from(root.querySelectorAll('*'))];
+  for (const el of allElements) {
+    for (const attr of Array.from(el.attributes)) {
+      const name = attr.name.toLowerCase();
+      const val = attr.value.trim();
+      if (name.startsWith('on')) {
+        throw new Error(`Unsafe SVG rejected: event attribute "${attr.name}" is not permitted.`);
+      }
+      if (name === 'href' || name === 'xlink:href' || name === 'src') {
+        if (/^javascript:/i.test(val) || /^https?:/i.test(val) || /^\/\//.test(val)) {
+          throw new Error(`Unsafe SVG rejected: external or executable reference "${val}".`);
+        }
+      }
+      if (name === 'style' && (/javascript:/i.test(val) || /url\(\s*['"]?https?:/i.test(val))) {
+        throw new Error('Unsafe SVG rejected: external URL or script in style attribute.');
+      }
+    }
+  }
+
+  if (!root.getAttribute('xmlns')) {
+    root.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  }
+  const vb = root.getAttribute('viewBox');
+  if (!root.getAttribute('width') || !root.getAttribute('height')) {
+    if (vb) {
+      const parts = vb.trim().split(/[\s,]+/).map(Number);
+      if (parts.length === 4 && parts[2] > 0 && parts[3] > 0) {
+        if (!root.getAttribute('width')) root.setAttribute('width', String(parts[2]));
+        if (!root.getAttribute('height')) root.setAttribute('height', String(parts[3]));
+      }
+    }
+    if (!root.getAttribute('width')) root.setAttribute('width', String(fallbackWidth));
+    if (!root.getAttribute('height')) root.setAttribute('height', String(fallbackHeight));
+  }
+
+  const serializer = new XMLSerializer();
+  return {
+    sanitizedSvg: serializer.serializeToString(root),
+    width: parseFloat(root.getAttribute('width')) || fallbackWidth,
+    height: parseFloat(root.getAttribute('height')) || fallbackHeight,
+  };
+}

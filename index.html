@@ -92,6 +92,11 @@
             </div>
 
             <div class="me-toolbar-cluster">
+              <span class="me-cluster-label">Style</span>
+              <select id="me-map-theme-select" title="Map Drawing Style / Visual Theme" style="max-width:190px;padding:4px 6px;font-size:0.76rem;"></select>
+            </div>
+
+            <div class="me-toolbar-cluster">
               <button id="btn-me-undo" class="btn btn-secondary btn-sm" title="Undo (Ctrl+Z)" disabled>↶ Undo</button>
               <button id="btn-me-redo" class="btn btn-secondary btn-sm" title="Redo (Ctrl+Y / Ctrl+Shift+Z)" disabled>↷ Redo</button>
             </div>
@@ -312,6 +317,10 @@
               <label class="field">
                 <span>Master Template</span>
                 <select id="cfg-master-template"></select>
+              </label>
+              <label class="field">
+                <span>Card Visual Theme (Interchangeable Style)</span>
+                <select id="cfg-card-theme"></select>
               </label>
               <div class="btn-row" style="margin-bottom:10px;">
                 <button id="btn-cfg-dup-template" class="btn btn-secondary btn-sm">Duplicate as Custom Template</button>

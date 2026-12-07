@@ -34,7 +34,7 @@ function getPillLabel(sym) {
 
 function measureAtomWidth(ctx, atom, fontSize, s, bodyWeight, resolveAssetPath, onAssetLoad) {
   if (atom.type === 'symbol') {
-    const img = getResolvedSymbolImage(atom.symbol, resolveAssetPath, onAssetLoad);
+    const img = getResolvedSymbolImage(atom.symbol, resolveAssetPath, onAssetLoad, s.symbolVariant);
     if (img) {
       const aspect = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1;
       const iconH = fontSize * 1.08;
@@ -215,7 +215,7 @@ export function drawFormattedText(ctx, rawText, box, style, options = {}) {
       const dSize = Math.max(2.5, fontSize * 0.11);
 
       ctx.save();
-      ctx.strokeStyle = 'rgba(132, 96, 46, 0.48)';
+      ctx.strokeStyle = s.dividerColor || 'rgba(132, 96, 46, 0.48)';
       ctx.lineWidth = Math.max(1, fontSize * 0.045);
       ctx.beginPath();
       ctx.moveTo(rx1, ruleY);
@@ -224,7 +224,7 @@ export function drawFormattedText(ctx, rawText, box, style, options = {}) {
       ctx.lineTo(rx2, ruleY);
       ctx.stroke();
 
-      ctx.fillStyle = 'rgba(132, 96, 46, 0.68)';
+      ctx.fillStyle = s.dividerColor || 'rgba(132, 96, 46, 0.68)';
       ctx.beginPath();
       ctx.moveTo(midX, ruleY - dSize);
       ctx.lineTo(midX + dSize, ruleY);
@@ -245,7 +245,7 @@ export function drawFormattedText(ctx, rawText, box, style, options = {}) {
     ln.units.forEach((u) => {
       u.atoms.forEach((atom) => {
         if (atom.type === 'symbol') {
-          const img = getResolvedSymbolImage(atom.symbol, resolveAssetPath, onAssetLoad);
+          const img = getResolvedSymbolImage(atom.symbol, resolveAssetPath, onAssetLoad, s.symbolVariant);
           if (img) {
             const aspect = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1;
             const iconH = fontSize * 1.08;

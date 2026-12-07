@@ -121,17 +121,38 @@ export function preloadSymbolImage(src, onLoad) {
     return img.complete && img.naturalWidth > 0 ? img : null;
   }
   const img = new Image();
+  img.decoding = 'sync';
   img.onload = () => {
     if (onLoad) onLoad();
   };
   img.src = src;
+  if (typeof document !== 'undefined' && document.readyState !== 'complete') {
+    let pool = document.getElementById('v1-preload-pool');
+    if (!pool && document.body) {
+      pool = document.createElement('div');
+      pool.id = 'v1-preload-pool';
+      pool.style.cssText = 'position:fixed;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;left:-9999px;top:-9999px;';
+      document.body.appendChild(pool);
+    }
+    if (pool) pool.appendChild(img);
+  }
   symbolImageCache.set(src, img);
-  return null;
+  return img.complete && img.naturalWidth > 0 ? img : null;
 }
 
-export function getResolvedSymbolImage(sym, resolveAssetPath, onLoad) {
+export function getResolvedSymbolImage(sym, resolveAssetPath, onLoad, symbolVariant = 'tile') {
   if (!sym) return null;
-  const src = sym.customSrc || (sym.assetId && resolveAssetPath ? resolveAssetPath(sym.assetId) : null);
+  if (sym.customSrc) {
+    return preloadSymbolImage(sym.customSrc, onLoad);
+  }
+  if (symbolVariant === 'pill') return null;
+  const chosenAssetId =
+    symbolVariant === 'ink' && sym.factoryInkAssetId
+      ? sym.factoryInkAssetId
+      : sym.assetId;
+  const src = chosenAssetId
+    ? (resolveAssetPath ? resolveAssetPath(chosenAssetId) : chosenAssetId)
+    : null;
   if (!src) return null;
   return preloadSymbolImage(src, onLoad);
 }

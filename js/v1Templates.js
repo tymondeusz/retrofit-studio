@@ -180,10 +180,11 @@ export function renderResolvedCardSpec(ctx, spec, targetX, targetY, targetW, tar
     selectedRegionId = null,
   } = options;
 
-  const { card, master, designUnits, palette, aperture, slotReplacements, layers, regions, illustrationSrc } = spec;
+  const { card, master, theme, designUnits, palette, aperture, slotReplacements, layers, regions, illustrationSrc } = spec;
   const dw = designUnits.width;
   const dh = designUnits.height;
   const family = master.family || 'custom';
+  const treatment = theme?.cardTreatment || {};
 
   ctx.save();
   ctx.translate(targetX, targetY);
@@ -229,12 +230,19 @@ export function renderResolvedCardSpec(ctx, spec, targetX, targetY, targetW, tar
       if (!textVal) return;
 
       const baseStyle = normalizeManifestStyle(reg.baseDef, key, family);
-      const hasExplicitWeight = Boolean(reg.deckStyle?.weight !== undefined || reg.cardStyle?.weight !== undefined);
+      const hasExplicitWeight = Boolean(
+        reg.themeStyle?.weight !== undefined ||
+        reg.deckStyle?.weight !== undefined ||
+        reg.cardStyle?.weight !== undefined
+      );
       const resolvedStyle = {
         ...baseStyle,
+        ...(reg.themeStyle || {}),
         ...(reg.deckStyle || {}),
         ...(reg.cardStyle || {}),
         _explicitWeight: hasExplicitWeight,
+        symbolVariant: theme?.symbolVariant || 'tile',
+        dividerColor: treatment.dividerColor || null,
         padding: reg.padding ?? baseStyle.padding ?? 0,
         paragraphSpacing: reg.paragraphSpacing ?? baseStyle.paragraphSpacing ?? 0,
       };
@@ -243,6 +251,12 @@ export function renderResolvedCardSpec(ctx, spec, targetX, targetY, targetW, tar
         resolvedStyle.paddingY = reg.padding;
       }
       const box = getEffectiveRegionBox(key, reg);
+      if (key === 'effect' && treatment.infoPanelTint) {
+        ctx.save();
+        ctx.fillStyle = treatment.infoPanelTint;
+        ctx.fillRect(box.x, box.y, box.w, box.h);
+        ctx.restore();
+      }
       const res = key === 'number' && (reg.binding === 'auto' || !reg.binding)
         ? drawBadgeText(ctx, textVal, box, resolvedStyle)
         : drawFormattedText(ctx, textVal, box, resolvedStyle, {
@@ -302,14 +316,58 @@ export function renderResolvedCardSpec(ctx, spec, targetX, targetY, targetW, tar
         ctx.fillText('AWAITING ILLUSTRATION', aperture.x + aperture.width / 2, aperture.y + aperture.height / 2);
       }
       ctx.restore();
+      if (treatment.illustrationBorder) {
+        ctx.save();
+        ctx.strokeStyle = treatment.illustrationBorder.color || '#d4af37';
+        ctx.lineWidth = treatment.illustrationBorder.width || 4;
+        ctx.strokeRect(aperture.x, aperture.y, aperture.width, aperture.height);
+        ctx.restore();
+      }
     } else if (layer.kind === 'editableText') {
+      if (treatment.tintOverlay) {
+        ctx.save();
+        ctx.fillStyle = treatment.tintOverlay;
+        ctx.fillRect(0, 0, dw, dh);
+        ctx.restore();
+      }
       drawEditableRegions();
       textLayerRendered = true;
     }
   }
 
   if (!textLayerRendered) {
+    if (treatment.tintOverlay) {
+      ctx.save();
+      ctx.fillStyle = treatment.tintOverlay;
+      ctx.fillRect(0, 0, dw, dh);
+      ctx.restore();
+    }
     drawEditableRegions();
+  }
+
+  if (treatment.borderAccent) {
+    const ba = treatment.borderAccent;
+    const ins = ba.inset || 22;
+    ctx.save();
+    ctx.strokeStyle = ba.color || '#d4af37';
+    ctx.lineWidth = ba.width || 3;
+    ctx.strokeRect(ins, ins, dw - ins * 2, dh - ins * 2);
+    if (ba.doubleRule) {
+      ctx.lineWidth = Math.max(1.5, (ba.width || 3) * 0.45);
+      ctx.strokeRect(ins + 10, ins + 10, dw - (ins + 10) * 2, dh - (ins + 10) * 2);
+    }
+    if (ba.technicalTicks) {
+      const tick = 26;
+      ctx.lineWidth = (ba.width || 3) * 1.4;
+      [[ins, ins, 1, 1], [dw - ins, ins, -1, 1], [dw - ins, dh - ins, -1, -1], [ins, dh - ins, 1, -1]].forEach(([cx, cy, sx, sy]) => {
+        ctx.beginPath();
+        ctx.moveTo(cx, cy + sy * tick);
+        ctx.lineTo(cx, cy);
+        ctx.lineTo(cx + sx * tick, cy);
+        ctx.stroke();
+      });
+    }
+    ctx.restore();
   }
 
   // Optional editor-only Visual Region Handles (NEVER active on thumbnails, sheets, or exports)

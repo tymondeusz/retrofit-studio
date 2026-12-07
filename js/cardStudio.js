@@ -12,6 +12,7 @@ import {
 import { FIELD_SCHEMAS, getSchemaForCard, getEffectiveCardFields, resolveCardDisplayContent } from './cardContent.js';
 import { createDeckStore } from './deckStore.js';
 import { getAllSymbols, updateSymbolDefinition } from './symbols.js';
+import { themeRegistry } from './themeRegistry.js';
 
 export function initCardStudio() {
   const store = createDeckStore();
@@ -487,6 +488,7 @@ export function initCardStudio() {
   const cfgNameEl = document.getElementById('cfg-deck-name');
   const cfgGroupEl = document.getElementById('cfg-deck-group');
   const cfgMasterTplEl = document.getElementById('cfg-master-template');
+  const cfgCardThemeEl = document.getElementById('cfg-card-theme');
   const cfgSampleCardEl = document.getElementById('cfg-sample-card');
   const cfgShowHandlesEl = document.getElementById('cfg-show-handles');
   const cfgRegCoordEl = document.getElementById('cfg-region-coord');
@@ -611,6 +613,18 @@ export function initCardStudio() {
       cfgMasterTplEl.appendChild(opt);
     });
     cfgMasterTplEl.value = deck.masterTemplateId;
+
+    // Populate card visual themes
+    if (cfgCardThemeEl) {
+      cfgCardThemeEl.innerHTML = '';
+      themeRegistry.getThemes({ componentType: 'card' }).forEach((th) => {
+        const opt = document.createElement('option');
+        opt.value = th.themeId;
+        opt.textContent = `${th.name}${th.provisional ? ' (Provisional)' : ''}`;
+        cfgCardThemeEl.appendChild(opt);
+      });
+      cfgCardThemeEl.value = deck.themeId || 'theme.card.studio-deco';
+    }
 
     // Sample card selector
     const dCards = store.getCardsByDeck(cfgDeckId);
@@ -842,6 +856,11 @@ export function initCardStudio() {
   });
   cfgMasterTplEl?.addEventListener('change', () => {
     store.updateDeck(cfgDeckId, { masterTemplateId: cfgMasterTplEl.value });
+    syncDeckConfigUI();
+    renderDeckConfigCanvas();
+  });
+  cfgCardThemeEl?.addEventListener('change', () => {
+    store.updateDeck(cfgDeckId, { themeId: cfgCardThemeEl.value });
     syncDeckConfigUI();
     renderDeckConfigCanvas();
   });
@@ -2034,6 +2053,13 @@ export function initCardStudio() {
     openDeckCollection,
     openDeckConfigurator,
     openCardInEditor,
+    renderAnyCardToCanvas,
+    getCardDesignUnits,
+    resolveAssetUrl: resolveAssetUrlBound,
+    refreshUI: () => {
+      if (currentView === 'deck-config') syncDeckConfigUI();
+      refreshActiveView();
+    },
     exportPNG: () => {
       const activeCanvas = currentView === 'deck-config' ? cfgCanvas : cardCanvas;
       if (currentView === 'deck-config') {

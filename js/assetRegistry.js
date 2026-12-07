@@ -6,13 +6,13 @@ import {
 } from './assets.js';
 import { V1_ASSET_REGISTRY } from './v1ManifestData.js';
 import { SYMBOL_REGISTRY_DATA } from './symbolRegistryData.js';
-import { sanitizeSvgMarkup } from './deckStore.js';
 import {
   platformStorage,
   computeSha256Hex,
   dataUrlToBytes,
   bytesToDataUrl,
   assertNoCredentialsInObject,
+  sanitizeSvgMarkup,
 } from './platformStorage.js';
 
 export const ASSET_REGISTRY_SCHEMA_VERSION = 1;

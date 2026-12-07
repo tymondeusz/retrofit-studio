@@ -1213,6 +1213,9 @@ export function attachBayWindowToWall(mapDoc, {
     hostRightWallId,
   };
   mapDoc.assemblies.push(assembly);
+  if (mapDoc.grid) {
+    syncBayAssemblyInteriorSurface(mapDoc, assembly);
+  }
 
   syncWallOpeningRefs(mapDoc);
   return { ok: true, assembly };
@@ -1306,6 +1309,8 @@ export function updateBayWindowAssembly(mapDoc, assemblyId, patch = {}) {
   asm.wallType = mat.id;
   asm.wallThickness = nextThick;
   asm.openingIds = newOpIds;
+  if (patch.floorMaterialId) asm.floorMaterialId = patch.floorMaterialId;
+  syncBayAssemblyInteriorSurface(mapDoc, asm, patch.floorMaterialId || null);
 
   syncWallOpeningRefs(mapDoc);
   return { ok: true, assembly: asm };
@@ -1320,6 +1325,9 @@ export function ungroupBayWindowAssembly(mapDoc, assemblyId) {
   });
   (mapDoc.openings || []).forEach((op) => {
     if (op.assemblyId === asm.id) op.assemblyId = null;
+  });
+  (mapDoc.surfaceRegions || []).forEach((sr) => {
+    if (sr.associatedAssemblyId === asm.id) sr.associatedAssemblyId = null;
   });
   mapDoc.assemblies.splice(idx, 1);
   syncWallOpeningRefs(mapDoc);
@@ -1336,6 +1344,9 @@ export function deleteBayWindowAssembly(mapDoc, assemblyId) {
     (op) => op.assemblyId !== asm.id && !bayWallSet.has(op.wallId)
   );
   mapDoc.walls = (mapDoc.walls || []).filter((w) => !bayWallSet.has(w.id));
+  if (Array.isArray(mapDoc.surfaceRegions)) {
+    mapDoc.surfaceRegions = mapDoc.surfaceRegions.filter((sr) => sr.associatedAssemblyId !== asm.id);
+  }
 
   // Heal/reconnect hostLeftWall and hostRightWall across the removed bay span if both remain
   const leftHost = asm.hostLeftWallId ? mapDoc.walls.find((w) => w.id === asm.hostLeftWallId) : null;
@@ -1535,4 +1546,363 @@ export function hitTestObjectResizeHandle(obj, tx, ty, tol = 0.24) {
   const hx = obj.x + (obj.w / 2) * Math.cos(rad) - (obj.h / 2) * Math.sin(rad);
   const hy = obj.y + (obj.w / 2) * Math.sin(rad) + (obj.h / 2) * Math.cos(rad);
   return Math.hypot(tx - hx, ty - hy) <= tol;
+}
+
+
+// ==================== STAGE G: VISUAL SURFACE REGIONS & PLANAR ROOM-FILL ====================
+
+export function createSurfaceRegion({
+  id,
+  points = [],
+  materialId = 'floor_wood',
+  representationId = null,
+  textureScale = 1.0,
+  textureRotation = 0,
+  zIndex = 0,
+  associatedWallIds = [],
+  associatedAssemblyId = null,
+} = {}) {
+  return {
+    id: id || nextMapEntityId('surf'),
+    points: points.map((p) => ({ x: roundCoord(p.x), y: roundCoord(p.y) })),
+    materialId,
+    representationId,
+    textureScale: Math.max(0.25, Math.min(4.0, Number(textureScale) || 1.0)),
+    textureRotation: Number(textureRotation) || 0,
+    zIndex: Number(zIndex) || 0,
+    associatedWallIds: Array.isArray(associatedWallIds) ? [...associatedWallIds] : [],
+    associatedAssemblyId: associatedAssemblyId || null,
+  };
+}
+
+export function buildRectangularSurfacePoints(p1, p2) {
+  const minX = roundCoord(Math.min(p1.x, p2.x));
+  const maxX = roundCoord(Math.max(p1.x, p2.x));
+  const minY = roundCoord(Math.min(p1.y, p2.y));
+  const maxY = roundCoord(Math.max(p1.y, p2.y));
+  if (maxX - minX < 0.1 || maxY - minY < 0.1) return [];
+  return [
+    { x: minX, y: minY },
+    { x: maxX, y: minY },
+    { x: maxX, y: maxY },
+    { x: minX, y: maxY },
+  ];
+}
+
+export function computePolygonSignedArea(points) {
+  if (!Array.isArray(points) || points.length < 3) return 0;
+  let area2 = 0;
+  for (let i = 0; i < points.length; i++) {
+    const a = points[i];
+    const b = points[(i + 1) % points.length];
+    area2 += a.x * b.y - b.x * a.y;
+  }
+  return area2 / 2;
+}
+
+export function pointInPolygon(px, py, points) {
+  if (!Array.isArray(points) || points.length < 3) return false;
+  let inside = false;
+  for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
+    const xi = points[i].x, yi = points[i].y;
+    const xj = points[j].x, yj = points[j].y;
+    const intersect =
+      yi > py !== yj > py &&
+      px < ((xj - xi) * (py - yi)) / (yj - yi + 1e-12) + xi;
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+export function hitTestSurfaceVertex(region, tx, ty, tol = 0.22) {
+  if (!region || !Array.isArray(region.points)) return -1;
+  for (let i = 0; i < region.points.length; i++) {
+    if (Math.hypot(tx - region.points[i].x, ty - region.points[i].y) <= tol) {
+      return i;
+    }
+  }
+  return -1;
+}
+
+export function hitTestSurfaceRegion(mapDoc, tx, ty) {
+  const list = Array.isArray(mapDoc?.surfaceRegions) ? [...mapDoc.surfaceRegions] : [];
+  list.sort((a, b) => (a.zIndex || 0) - (b.zIndex || 0));
+  for (let i = list.length - 1; i >= 0; i--) {
+    if (pointInPolygon(tx, ty, list[i].points)) {
+      return list[i];
+    }
+  }
+  return null;
+}
+
+function segmentIntersectionParams(ax1, ay1, ax2, ay2, bx1, by1, bx2, by2) {
+  const rX = ax2 - ax1, rY = ay2 - ay1;
+  const sX = bx2 - bx1, sY = by2 - by1;
+  const denom = rX * sY - rY * sX;
+  if (Math.abs(denom) < 1e-8) return null;
+  const qpX = bx1 - ax1, qpY = by1 - ay1;
+  const t = (qpX * sY - qpY * sX) / denom;
+  const u = (qpX * rY - qpY * rX) / denom;
+  if (t >= -1e-4 && t <= 1 + 1e-4 && u >= -1e-4 && u <= 1 + 1e-4) {
+    return { t: Math.max(0, Math.min(1, t)), u: Math.max(0, Math.min(1, u)) };
+  }
+  return null;
+}
+
+/**
+ * Planar Half-Edge Architectural Room-Fill Solver (Section 25):
+ * Subdivides `mapDoc.walls` at T-junctions and X-intersections (treating attached doors and
+ * windows as continuous room boundaries and following projecting bay window walls), prunes
+ * dangling spurs, traces minimal closed planar faces, and returns the minimal enclosing room
+ * polygon around `(seedX, seedY)`. Falls back to the clicked gameplay cell if unenclosed.
+ */
+export function computeEnclosedRoomPolygon(mapDoc, seedX, seedY) {
+  const walls = (mapDoc?.walls || []).filter((w) => Math.hypot(w.x2 - w.x1, w.y2 - w.y1) >= MIN_WALL_LENGTH);
+  const splitParams = walls.map(() => [0, 1]);
+
+  // 1. Collect T-junctions and proper intersections across all wall pairs
+  for (let i = 0; i < walls.length; i++) {
+    const a = walls[i];
+    for (let j = i + 1; j < walls.length; j++) {
+      const b = walls[j];
+      const hit = segmentIntersectionParams(a.x1, a.y1, a.x2, a.y2, b.x1, b.y1, b.x2, b.y2);
+      if (hit) {
+        splitParams[i].push(hit.t);
+        splitParams[j].push(hit.u);
+      }
+      // Also check endpoint projection for near-collinear T-junctions within 0.035 tiles
+      [[b.x1, b.y1], [b.x2, b.y2]].forEach(([px, py]) => {
+        const proj = projectPointToSegment(px, py, a.x1, a.y1, a.x2, a.y2);
+        if (proj.dist <= 0.035 && proj.t > 0.01 && proj.t < 0.99) splitParams[i].push(proj.t);
+      });
+      [[a.x1, a.y1], [a.x2, a.y2]].forEach(([px, py]) => {
+        const proj = projectPointToSegment(px, py, b.x1, b.y1, b.x2, b.y2);
+        if (proj.dist <= 0.035 && proj.t > 0.01 && proj.t < 0.99) splitParams[j].push(proj.t);
+      });
+    }
+  }
+
+  // 2. Build merged planar vertex table & undirected elementary edges
+  const vertices = []; // { id, x, y }
+  const findOrAddVertex = (x, y) => {
+    for (let i = 0; i < vertices.length; i++) {
+      if (Math.hypot(vertices[i].x - x, vertices[i].y - y) <= 0.035) return i;
+    }
+    vertices.push({ id: vertices.length, x: roundCoord(x, 4), y: roundCoord(y, 4) });
+    return vertices.length - 1;
+  };
+
+  const edgeMap = new Map(); // "min-max" -> { u, v, wallIds: Set }
+  walls.forEach((w, idx) => {
+    const ts = splitParams[idx].slice().sort((a, b) => a - b);
+    const uniqueTs = [ts[0]];
+    for (let k = 1; k < ts.length; k++) {
+      if (ts[k] - uniqueTs[uniqueTs.length - 1] > 1e-3) uniqueTs.push(ts[k]);
+    }
+    for (let k = 0; k < uniqueTs.length - 1; k++) {
+      const t0 = uniqueTs[k], t1 = uniqueTs[k + 1];
+      const u = findOrAddVertex(w.x1 + (w.x2 - w.x1) * t0, w.y1 + (w.y2 - w.y1) * t0);
+      const v = findOrAddVertex(w.x1 + (w.x2 - w.x1) * t1, w.y1 + (w.y2 - w.y1) * t1);
+      if (u === v) continue;
+      const key = u < v ? `${u}-${v}` : `${v}-${u}`;
+      if (!edgeMap.has(key)) edgeMap.set(key, { u, v, wallIds: new Set([w.id]) });
+      else edgeMap.get(key).wallIds.add(w.id);
+    }
+  });
+
+  // 3. Iteratively prune degree-1 dangling wall spurs so they don't create degenerate spike loops
+  let pruned = true;
+  while (pruned) {
+    pruned = false;
+    const deg = new Map();
+    edgeMap.forEach(({ u, v }) => {
+      deg.set(u, (deg.get(u) || 0) + 1);
+      deg.set(v, (deg.get(v) || 0) + 1);
+    });
+    for (const [key, e] of Array.from(edgeMap.entries())) {
+      if ((deg.get(e.u) || 0) <= 1 || (deg.get(e.v) || 0) <= 1) {
+        edgeMap.delete(key);
+        pruned = true;
+      }
+    }
+  }
+
+  if (edgeMap.size >= 3) {
+    // 4. Build directed half-edges & angular adjacency lists
+    const halfEdges = []; // { id, from, to, angle, twin, wallIds }
+    const outgoing = new Map(); // vertexId -> halfEdge[]
+
+    edgeMap.forEach(({ u, v, wallIds }) => {
+      const id1 = halfEdges.length;
+      const id2 = id1 + 1;
+      const angUV = Math.atan2(vertices[v].y - vertices[u].y, vertices[v].x - vertices[u].x);
+      const angVU = Math.atan2(vertices[u].y - vertices[v].y, vertices[u].x - vertices[v].x);
+      const he1 = { id: id1, from: u, to: v, angle: angUV, twin: id2, wallIds };
+      const he2 = { id: id2, from: v, to: u, angle: angVU, twin: id1, wallIds };
+      halfEdges.push(he1, he2);
+      if (!outgoing.has(u)) outgoing.set(u, []);
+      if (!outgoing.has(v)) outgoing.set(v, []);
+      outgoing.get(u).push(he1);
+      outgoing.get(v).push(he2);
+    });
+
+    outgoing.forEach((list) => list.sort((a, b) => a.angle - b.angle));
+
+    const visited = new Uint8Array(halfEdges.length);
+    let bestPoly = null;
+    let bestArea = Infinity;
+    let bestWalls = [];
+
+    for (let i = 0; i < halfEdges.length; i++) {
+      if (visited[i]) continue;
+      const cycleVerts = [];
+      const cycleWallIds = new Set();
+      let curr = halfEdges[i];
+      let guard = 0;
+      while (!visited[curr.id] && guard++ < 500) {
+        visited[curr.id] = 1;
+        cycleVerts.push({ x: vertices[curr.from].x, y: vertices[curr.from].y });
+        curr.wallIds.forEach((wid) => cycleWallIds.add(wid));
+        const twin = halfEdges[curr.twin];
+        const list = outgoing.get(curr.to) || [];
+        const twinIdx = list.findIndex((h) => h.id === twin.id);
+        if (twinIdx < 0 || list.length === 0) break;
+        // Next half-edge around interior face in screen coordinates (+y down): previous angle in sorted list
+        const nextIdx = (twinIdx - 1 + list.length) % list.length;
+        curr = list[nextIdx];
+      }
+
+      if (cycleVerts.length >= 3) {
+        const signedArea = computePolygonSignedArea(cycleVerts);
+        // In screen coords (+x right, +y down), interior clockwise/CCW orientation with positive signedArea corresponds to interior bounded faces
+        if (signedArea > 0.15 && signedArea < bestArea && pointInPolygon(seedX, seedY, cycleVerts)) {
+          bestArea = signedArea;
+          bestPoly = cycleVerts;
+          bestWalls = Array.from(cycleWallIds);
+        }
+      }
+    }
+
+    // Check negative-signed cycles as fallback if graph orientation differed
+    if (!bestPoly) {
+      visited.fill(0);
+      for (let i = 0; i < halfEdges.length; i++) {
+        if (visited[i]) continue;
+        const cycleVerts = [];
+        const cycleWallIds = new Set();
+        let curr = halfEdges[i];
+        let guard = 0;
+        while (!visited[curr.id] && guard++ < 500) {
+          visited[curr.id] = 1;
+          cycleVerts.push({ x: vertices[curr.from].x, y: vertices[curr.from].y });
+          curr.wallIds.forEach((wid) => cycleWallIds.add(wid));
+          const twin = halfEdges[curr.twin];
+          const list = outgoing.get(curr.to) || [];
+          const twinIdx = list.findIndex((h) => h.id === twin.id);
+          if (twinIdx < 0 || list.length === 0) break;
+          const nextIdx = (twinIdx + 1) % list.length;
+          curr = list[nextIdx];
+        }
+        if (cycleVerts.length >= 3) {
+          const absArea = Math.abs(computePolygonSignedArea(cycleVerts));
+          if (absArea > 0.15 && absArea < bestArea && pointInPolygon(seedX, seedY, cycleVerts)) {
+            bestArea = absArea;
+            bestPoly = cycleVerts;
+            bestWalls = Array.from(cycleWallIds);
+          }
+        }
+      }
+    }
+
+    if (bestPoly) {
+      return {
+        ok: true,
+        enclosed: true,
+        points: bestPoly,
+        area: roundCoord(bestArea, 3),
+        associatedWallIds: bestWalls,
+      };
+    }
+  }
+
+  // Fallback: single cell rectangle around (seedX, seedY)
+  const c = Math.floor(seedX);
+  const r = Math.floor(seedY);
+  return {
+    ok: true,
+    enclosed: false,
+    fallback: 'cell',
+    points: [
+      { x: c, y: r },
+      { x: c + 1, y: r },
+      { x: c + 1, y: r + 1 },
+      { x: c, y: r + 1 },
+    ],
+    area: 1,
+    associatedWallIds: [],
+  };
+}
+
+/**
+ * Ensures a projecting Victorian Bay Window assembly has an associated interior floor
+ * surface region extending the room's interior material cleanly into the bay alcove
+ * without modifying underlying gameplay cell terrain or hazard coordinates (Section 26).
+ */
+export function syncBayAssemblyInteriorSurface(mapDoc, assembly, overrideMaterialId = null) {
+  if (!mapDoc || !assembly || assembly.kind !== 'bay_window') return null;
+  if (!Array.isArray(mapDoc.surfaceRegions)) mapDoc.surfaceRegions = [];
+
+  const [w0, w1, w2] = (assembly.wallIds || []).map((id) => mapDoc.walls.find((w) => w.id === id));
+  if (!w0 || !w1 || !w2) return null;
+
+  const nx = -(assembly.uy || 0) * (assembly.outwardDir || 1);
+  const ny = (assembly.ux || 1) * (assembly.outwardDir || 1);
+
+  // Sample interior floor material slightly inward from the bay base (checking existing surfaceRegions first, then base grid)
+  let matId = overrideMaterialId || assembly.floorMaterialId || null;
+  if (!matId) {
+    const sampleX = (assembly.cx || 0) - nx * 0.35;
+    const sampleY = (assembly.cy || 0) - ny * 0.35;
+    const hitReg = (mapDoc.surfaceRegions || [])
+      .filter((sr) => sr.associatedAssemblyId !== assembly.id)
+      .find((sr) => pointInPolygon(sampleX, sampleY, sr.points));
+    if (hitReg) {
+      matId = hitReg.materialId;
+    } else {
+      const sc = Math.max(0, Math.min((mapDoc.cols || 12) - 1, Math.floor(sampleX)));
+      const sr = Math.max(0, Math.min((mapDoc.rows || 6) - 1, Math.floor(sampleY)));
+      matId = mapDoc.grid?.[sr]?.[sc]?.terrain || 'floor_wood';
+    }
+  }
+  assembly.floorMaterialId = matId;
+
+  // Extend base slightly inward (0.06t) so there is zero hairline seam along the interrupted host wall line
+  const inset = 0.06;
+  const pts = [
+    { x: roundCoord(w0.x1 - nx * inset), y: roundCoord(w0.y1 - ny * inset) },
+    { x: w0.x1, y: w0.y1 },
+    { x: w0.x2, y: w0.y2 },
+    { x: w1.x2, y: w1.y2 },
+    { x: w2.x2, y: w2.y2 },
+    { x: roundCoord(w2.x2 - nx * inset), y: roundCoord(w2.y2 - ny * inset) },
+  ];
+
+  let existing = mapDoc.surfaceRegions.find((sr) => sr.associatedAssemblyId === assembly.id);
+  if (existing) {
+    existing.points = pts;
+    existing.materialId = matId;
+    existing.associatedWallIds = [...assembly.wallIds];
+    return existing;
+  }
+
+  const created = createSurfaceRegion({
+    id: `${assembly.id}-floor-surf`,
+    points: pts,
+    materialId: matId,
+    zIndex: 5,
+    associatedWallIds: [...assembly.wallIds],
+    associatedAssemblyId: assembly.id,
+  });
+  mapDoc.surfaceRegions.push(created);
+  return created;
 }

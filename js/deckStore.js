@@ -1,5 +1,10 @@
 import { BUILTIN_CARDS } from './cardPresets.js';
 import { exportSymbolDefinitions, importSymbolDefinitions, resetSymbolDefinitionsToFactory } from './symbols.js';
+import { sanitizeSvgMarkup } from './platformStorage.js';
+import { assetRegistry } from './assetRegistry.js';
+import { themeRegistry } from './themeRegistry.js';
+
+export { sanitizeSvgMarkup };
 
 const STORAGE_KEY = 'retrofitStudio.phase2.v2';
 const V1_BASE = 'assets/retrofit-artwork/v1';
@@ -19,73 +24,9 @@ function hashString(str) {
 }
 
 /**
- * Validates and sanitises an SVG string.
- * Rejects executable scripts, event handlers, foreignObject, and external URLs.
+ * Note: sanitizeSvgMarkup is now implemented in platformStorage.js and re-exported above.
  */
-export function sanitizeSvgMarkup(svgText, fallbackWidth = 1440, fallbackHeight = 1080) {
-  if (typeof svgText !== 'string' || !svgText.includes('<svg')) {
-    throw new Error('Invalid SVG: missing <svg> root element.');
-  }
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(svgText, 'image/svg+xml');
-  if (doc.querySelector('parsererror')) {
-    throw new Error('Invalid SVG: XML parser error.');
-  }
-  const root = doc.documentElement;
-  if (!root || root.tagName.toLowerCase() !== 'svg') {
-    throw new Error('Invalid SVG: root element is not <svg>.');
-  }
-
-  const forbiddenTags = ['script', 'foreignobject', 'iframe', 'object', 'embed'];
-  for (const tag of forbiddenTags) {
-    if (root.querySelector(tag)) {
-      throw new Error(`Unsafe SVG rejected: <${tag}> elements are not permitted.`);
-    }
-  }
-
-  const allElements = [root, ...Array.from(root.querySelectorAll('*'))];
-  for (const el of allElements) {
-    for (const attr of Array.from(el.attributes)) {
-      const name = attr.name.toLowerCase();
-      const val = attr.value.trim();
-      if (name.startsWith('on')) {
-        throw new Error(`Unsafe SVG rejected: event attribute "${attr.name}" is not permitted.`);
-      }
-      if (name === 'href' || name === 'xlink:href' || name === 'src') {
-        if (/^javascript:/i.test(val) || /^https?:/i.test(val) || /^\/\//.test(val)) {
-          throw new Error(`Unsafe SVG rejected: external or executable reference "${val}".`);
-        }
-      }
-      if (name === 'style' && (/javascript:/i.test(val) || /url\(\s*['"]?https?:/i.test(val))) {
-        throw new Error('Unsafe SVG rejected: external URL or script in style attribute.');
-      }
-    }
-  }
-
-  if (!root.getAttribute('xmlns')) {
-    root.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-  }
-  // Ensure explicit width/height so Firefox/Canvas drawImage always has intrinsic dimensions
-  const vb = root.getAttribute('viewBox');
-  if (!root.getAttribute('width') || !root.getAttribute('height')) {
-    if (vb) {
-      const parts = vb.trim().split(/[\s,]+/).map(Number);
-      if (parts.length === 4 && parts[2] > 0 && parts[3] > 0) {
-        if (!root.getAttribute('width')) root.setAttribute('width', String(parts[2]));
-        if (!root.getAttribute('height')) root.setAttribute('height', String(parts[3]));
-      }
-    }
-    if (!root.getAttribute('width')) root.setAttribute('width', String(fallbackWidth));
-    if (!root.getAttribute('height')) root.setAttribute('height', String(fallbackHeight));
-  }
-
-  const serializer = new XMLSerializer();
-  return {
-    sanitizedSvg: serializer.serializeToString(root),
-    width: parseFloat(root.getAttribute('width')) || fallbackWidth,
-    height: parseFloat(root.getAttribute('height')) || fallbackHeight,
-  };
-}
+function _unusedSanitizeAnchor() {}
 
 function createEmptyPreset(slotReplacements = {}) {
   return {
@@ -371,7 +312,10 @@ export function createDeckStore() {
     if (customAssets.has(assetId)) return customAssets.get(assetId).dataUrl;
     const regAsset = v1Registry?.assets?.find((a) => a.id === assetId);
     if (regAsset) return `${V1_BASE}/${regAsset.path}`;
-    if (assetId.startsWith('assets/') || assetId.startsWith('data:')) return assetId;
+    if (assetId.startsWith('assets/') || assetId.startsWith('data:') || assetId.startsWith('blob:')) return assetId;
+    // Universal Asset Registry fallback resolution
+    const uni = assetRegistry.resolveAssetRepresentation(assetId);
+    if (uni && !uni.isMissingFallback && uni.url) return uni.url;
     return null;
   }
 
@@ -508,16 +452,21 @@ export function createDeckStore() {
   }
 
   /**
-   * Canonical Three-Tier Inheritance Resolver:
-   * Card explicit override -> Deck designPreset -> Master template defaults
+   * Canonical Four-Tier Inheritance Resolver (Phase 3.3 Section 18):
+   * 1. Individual Card Override -> 2. Deck Configuration -> 3. Active Card Visual Theme -> 4. Master Template
+   * Changing themes never alters canonical card content, gameplay fields, or main card illustrations.
    */
-  function resolveEffectiveCardSpec(cardOrId, v1Registry) {
+  function resolveEffectiveCardSpec(cardOrId, v1Registry, options = {}) {
     const card = typeof cardOrId === 'string' ? getCardById(cardOrId) : cardOrId;
     if (!card) return null;
 
     const deck = getDeckById(card.deckId) || null;
     const preset = deck?.designPreset || createEmptyPreset();
     const cardOv = card.overrides || {};
+    const activeTheme = themeRegistry.getEffectiveCardTheme(
+      deck,
+      options.themeOverride || cardOv.themeId || null
+    );
 
     // Support legacy card.template string if card isn't bound to a deck (e.g. Master Demo cards)
     const effectiveTemplateKey = cardOv.templateId || deck?.masterTemplateId || card.template || 'opportunity-green-deco-v1';
@@ -529,6 +478,7 @@ export function createDeckStore() {
 
     const palette = {
       ...(master.palette || {}),
+      ...(activeTheme?.paletteOverrides || {}),
       ...(preset.paletteOverrides || {}),
       ...(cardOv.paletteOverrides || {}),
     };
@@ -546,8 +496,9 @@ export function createDeckStore() {
       ?? master.illustration?.generation?.prePrompt
       ?? '';
 
-    // Merge slot replacements: Deck -> Card (also check legacy card.slotReplacements)
+    // Merge slot replacements: Theme -> Deck -> Card
     const slotReplacements = {
+      ...(activeTheme?.slotReplacements || {}),
       ...(preset.slotReplacements || {}),
       ...(card.slotReplacements || {}),
       ...(cardOv.slotReplacements || {}),
@@ -662,6 +613,8 @@ export function createDeckStore() {
       const cReg = cardOv.regionOverrides?.[rKey] || {};
       const cStyleLegacy = cardOv.styles?.[rKey] || card.styles?.[rKey] || {};
 
+      const tStyle = activeTheme?.typographyOverrides?.[rKey] || {};
+      const hasThemeOverride = Object.keys(tStyle).length > 0;
       const hasCardOverride = Object.keys(cReg).length > 0 || Object.keys(cStyleLegacy).length > 0;
       const hasDeckOverride = Object.keys(dReg).length > 0 || Boolean(preset.customRegions?.[rKey]);
 
@@ -675,11 +628,12 @@ export function createDeckStore() {
         width: cReg.width ?? dReg.width ?? rDef.width ?? 400,
         height: cReg.height ?? dReg.height ?? rDef.height ?? 120,
         baseDef: rDef,
+        themeStyle: tStyle,
         deckStyle: dReg.style || {},
         cardStyle: { ...(cReg.style || {}), ...cStyleLegacy },
         padding: cReg.padding ?? dReg.padding ?? rDef.padding ?? 0,
         paragraphSpacing: cReg.paragraphSpacing ?? dReg.paragraphSpacing ?? rDef.paragraphSpacing ?? 0,
-        inheritance: hasCardOverride ? 'card' : (hasDeckOverride ? 'deck' : 'template'),
+        inheritance: hasCardOverride ? 'card' : (hasDeckOverride ? 'deck' : (hasThemeOverride ? 'theme' : 'template')),
       };
     });
 
@@ -693,6 +647,7 @@ export function createDeckStore() {
       card,
       deck,
       master,
+      theme: activeTheme,
       designUnits: { width: dw, height: dh },
       palette,
       aperture,
