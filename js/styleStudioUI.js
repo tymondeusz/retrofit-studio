@@ -1080,6 +1080,11 @@ export function initStyleStudioUI({ mapApi, cardApi }) {
     experiment.targetThemeId = compareMode === 'map' ? 'theme.map.heritage-engraving' : 'theme.card.heritage-parchment';
   }
 
+  window.addEventListener('load', () => paintAllLiveCanvases());
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(() => paintAllLiveCanvases());
+  }
+
   renderActiveView();
 
   return {

@@ -4,6 +4,7 @@ import { initAssetManagerUI } from './assetManagerUI.js';
 import { initStyleStudioUI } from './styleStudioUI.js';
 import { runPhase2DiagnosticMode } from './phase2Diagnostics.js';
 import { runPhase3DiagnosticMode } from './phase3Diagnostics.js';
+import { runPhase33DiagnosticMode } from './phase33Diagnostics.js';
 
 let activeTab = 'map-builder';
 
@@ -44,6 +45,10 @@ const urlTab = params.get('tab');
 if (urlTab) {
   document.querySelector(`.tab-btn[data-tab="${urlTab}"]`)?.click();
 }
+const cardEditId = params.get('cardedit');
+if (cardEditId) {
+  cardApi.openCardInEditor(cardEditId);
+}
 
 const diagMode = params.get('diag');
 if (diagMode) {
@@ -57,13 +62,11 @@ if (mapDiagMode) {
 
 const p33DiagMode = params.get('p33diag');
 if (p33DiagMode) {
-  import('./phase33Diagnostics.js').then((mod) => {
-    mod.runPhase33DiagnosticMode(p33DiagMode, {
-      mapApi,
-      cardApi,
-      assetManagerApi,
-      styleStudioApi,
-    });
+  runPhase33DiagnosticMode(p33DiagMode, {
+    mapApi,
+    cardApi,
+    assetManagerApi,
+    styleStudioApi,
   });
 }
 

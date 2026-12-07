@@ -5,6 +5,7 @@ import {
   normalizeOrMigrateMapDocument,
 } from './mapMigration.js';
 import { syncWallOpeningRefs } from './mapGeometry.js';
+import { platformStorage } from './platformStorage.js';
 
 const STORAGE_KEY_V2 = 'retrofitStudio.maps.v2';
 const LEGACY_STORAGE_KEYS = ['retrofitStudio.maps.v1', 'retrofit_saved_maps'];
@@ -168,11 +169,9 @@ class MapProjectStore {
   }
 
   _loadFromStorage() {
-    if (typeof localStorage === 'undefined') return;
     try {
-      const rawV2 = localStorage.getItem(STORAGE_KEY_V2);
-      if (rawV2) {
-        const parsed = JSON.parse(rawV2);
+      const parsed = platformStorage.readJson(STORAGE_KEY_V2, null);
+      if (parsed) {
         const list = Array.isArray(parsed?.maps) ? parsed.maps : (Array.isArray(parsed) ? parsed : []);
         this.unparsedBackups = Array.isArray(parsed?.unparsedBackups) ? parsed.unparsedBackups : [];
         this.userMaps = [];
@@ -188,13 +187,15 @@ class MapProjectStore {
         return;
       }
 
+      if (platformStorage.isIsolatedMode() || typeof localStorage === 'undefined') return;
+
       // Check legacy keys without deleting them (non-destructive forward migration)
       for (const legacyKey of LEGACY_STORAGE_KEYS) {
         const rawLegacy = localStorage.getItem(legacyKey);
         if (!rawLegacy) continue;
         try {
-          const parsed = JSON.parse(rawLegacy);
-          const items = Array.isArray(parsed) ? parsed : [parsed];
+          const legacyParsed = JSON.parse(rawLegacy);
+          const items = Array.isArray(legacyParsed) ? legacyParsed : [legacyParsed];
           items.forEach((item, idx) => {
             try {
               const migrated = normalizeOrMigrateMapDocument(item, {
@@ -218,23 +219,28 @@ class MapProjectStore {
     }
   }
 
+  resetForIsolatedTest() {
+    this.userMaps = [];
+    this.unparsedBackups = [];
+    this._loadFromStorage();
+    this._notify();
+  }
+
   _persistToStorage(reason = 'Saved · Auto-draft') {
     const now = new Date().toISOString();
-    if (typeof localStorage !== 'undefined') {
-      try {
-        const payload = {
-          schemaVersion: MAP_SCHEMA_VERSION,
-          savedAt: now,
-          maps: this.userMaps,
-          unparsedBackups: this.unparsedBackups,
-        };
-        localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(payload));
-        this.saveStatus = { state: 'saved', message: reason, timestamp: now };
-      } catch {
-        this.saveStatus = { state: 'error', message: 'Storage quota warning', timestamp: now };
-      }
-    } else {
-      this.saveStatus = { state: 'saved', message: reason, timestamp: now };
+    try {
+      const payload = {
+        schemaVersion: MAP_SCHEMA_VERSION,
+        savedAt: now,
+        maps: this.userMaps,
+        unparsedBackups: this.unparsedBackups,
+      };
+      const ok = platformStorage.writeJson(STORAGE_KEY_V2, payload);
+      this.saveStatus = ok
+        ? { state: 'saved', message: reason, timestamp: now }
+        : { state: 'error', message: 'Storage quota warning', timestamp: now };
+    } catch {
+      this.saveStatus = { state: 'error', message: 'Storage quota warning', timestamp: now };
     }
     this._notify();
   }

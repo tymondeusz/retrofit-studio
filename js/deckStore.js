@@ -1,6 +1,6 @@
 import { BUILTIN_CARDS } from './cardPresets.js';
 import { exportSymbolDefinitions, importSymbolDefinitions, resetSymbolDefinitionsToFactory } from './symbols.js';
-import { sanitizeSvgMarkup } from './platformStorage.js';
+import { platformStorage, sanitizeSvgMarkup } from './platformStorage.js';
 import { assetRegistry } from './assetRegistry.js';
 import { themeRegistry } from './themeRegistry.js';
 
@@ -648,6 +648,7 @@ export function createDeckStore() {
       deck,
       master,
       theme: activeTheme,
+      symbolVariant: activeTheme?.symbolVariant || 'tile',
       designUnits: { width: dw, height: dh },
       palette,
       aperture,
@@ -815,17 +816,15 @@ export function createDeckStore() {
         cards,
         symbols: exportSymbolDefinitions().filter((s) => s.customSrc || (s.assetId !== s.factoryTileAssetId && (s.assetId || s.factoryTileAssetId))),
       };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      platformStorage.writeJson(STORAGE_KEY, payload);
     } catch (err) {
-      console.warn('Retrofit Studio localStorage save warning:', err);
+      console.warn('Retrofit Studio storage save warning:', err);
     }
   }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return false;
-      const parsed = JSON.parse(raw);
+      const parsed = platformStorage.readJson(STORAGE_KEY, null);
       if (!parsed || parsed.schemaVersion !== 2) return false;
 
       (parsed.customAssets || []).forEach((a) => {
@@ -851,7 +850,7 @@ export function createDeckStore() {
   }
 
   function resetAllToFactory() {
-    localStorage.removeItem(STORAGE_KEY);
+    platformStorage.removeJson(STORAGE_KEY);
     resetSymbolDefinitionsToFactory();
     customAssets.clear();
     for (const [k, v] of masterTemplates.entries()) {

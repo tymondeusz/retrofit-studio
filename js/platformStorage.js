@@ -221,6 +221,23 @@ class BrowserPlatformStorageService {
     }
   }
 
+  removeJson(key) {
+    if (isolatedMode) {
+      isolatedMetaMap.delete(key);
+      return true;
+    }
+    if (this.customAdapter?.removeJson) {
+      return this.customAdapter.removeJson(key);
+    }
+    if (typeof localStorage === 'undefined') return false;
+    try {
+      localStorage.removeItem(key);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   /**
    * Stores binary artwork in IndexedDB (never as huge base64 blobs in localStorage!)
    * while caching an immediate ObjectURL / DataURL in memory for synchronous 2D canvas draws.
@@ -411,15 +428,13 @@ export function sanitizeSvgMarkup(svgText, fallbackWidth = 1440, fallbackHeight 
     throw new Error('Invalid SVG: root element is not <svg>.');
   }
 
-  const forbiddenTags = ['script', 'foreignobject', 'iframe', 'object', 'embed'];
-  for (const tag of forbiddenTags) {
-    if (root.querySelector(tag)) {
-      throw new Error(`Unsafe SVG rejected: <${tag}> elements are not permitted.`);
-    }
-  }
-
+  const forbiddenTags = new Set(['script', 'foreignobject', 'iframe', 'object', 'embed']);
   const allElements = [root, ...Array.from(root.querySelectorAll('*'))];
   for (const el of allElements) {
+    const tagLower = (el.localName || el.tagName || '').toLowerCase();
+    if (forbiddenTags.has(tagLower)) {
+      throw new Error(`Unsafe SVG rejected: <${el.localName || el.tagName}> elements are not permitted.`);
+    }
     for (const attr of Array.from(el.attributes)) {
       const name = attr.name.toLowerCase();
       const val = attr.value.trim();

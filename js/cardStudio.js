@@ -617,9 +617,9 @@ export function initCardStudio() {
     // Populate card visual themes
     if (cfgCardThemeEl) {
       cfgCardThemeEl.innerHTML = '';
-      themeRegistry.getThemes({ componentType: 'card' }).forEach((th) => {
+      themeRegistry.getThemesByFamily('card').forEach((th) => {
         const opt = document.createElement('option');
-        opt.value = th.themeId;
+        opt.value = th.id;
         opt.textContent = `${th.name}${th.provisional ? ' (Provisional)' : ''}`;
         cfgCardThemeEl.appendChild(opt);
       });

@@ -5,6 +5,7 @@ import {
   createCanonicalWall,
   createCanonicalOpening,
   attachBayWindowToWall,
+  syncBayAssemblyInteriorSurface,
   projectPointToSegment,
   getWallMetrics,
   syncWallOpeningRefs,
@@ -76,11 +77,11 @@ export function createBlankMapDocument({
   rows: rawRows = DEFAULT_ROWS,
   cols: rawCols = DEFAULT_COLS,
   trulyEmpty = false,
-  baseTerrain = 'floor_wood',
+  baseTerrain = null,
 } = {}) {
   const rows = Math.max(2, Math.min(32, Number(rawRows) || DEFAULT_ROWS));
   const cols = Math.max(2, Math.min(32, Number(rawCols) || DEFAULT_COLS));
-  const initialTerrain = trulyEmpty ? (baseTerrain || 'floor_neutral') : baseTerrain;
+  const initialTerrain = baseTerrain || (trulyEmpty ? 'floor_neutral' : 'floor_wood');
   const grid = createEmptyGameplayGrid(rows, cols, initialTerrain);
   if (!trulyEmpty && cols >= 3) {
     for (let r = 0; r < rows; r++) {
@@ -601,7 +602,7 @@ export function migrateFactoryPresetToV2(preset, options = {}) {
   );
 
   const now = new Date().toISOString();
-  return {
+  const doc = {
     schemaVersion: MAP_SCHEMA_VERSION,
     id: mapId,
     name: options.name || preset.name,
@@ -633,6 +634,10 @@ export function migrateFactoryPresetToV2(preset, options = {}) {
     },
     migrationReport: arch.report,
   };
+  (doc.assemblies || []).forEach((asm) => {
+    if (asm.kind === 'bay_window') syncBayAssemblyInteriorSurface(doc, asm);
+  });
+  return doc;
 }
 
 /**
@@ -674,6 +679,11 @@ export function normalizeOrMigrateMapDocument(rawDoc, options = {}) {
       ...(cloned.presentation || {}),
     };
     syncWallOpeningRefs(cloned);
+    (cloned.assemblies || []).forEach((asm) => {
+      if (asm.kind === 'bay_window' && !cloned.surfaceRegions.some((sr) => sr.associatedAssemblyId === asm.id)) {
+        syncBayAssemblyInteriorSurface(cloned, asm);
+      }
+    });
     return cloned;
   }
 
@@ -707,7 +717,7 @@ export function normalizeOrMigrateMapDocument(rawDoc, options = {}) {
     );
 
     const now = new Date().toISOString();
-    return {
+    const migratedDoc = {
       schemaVersion: MAP_SCHEMA_VERSION,
       id: mapId,
       name: rawDoc.title || rawDoc.name || 'Imported Legacy Floorplan',
@@ -739,6 +749,10 @@ export function normalizeOrMigrateMapDocument(rawDoc, options = {}) {
       },
       migrationReport: arch.report,
     };
+    (migratedDoc.assemblies || []).forEach((asm) => {
+      if (asm.kind === 'bay_window') syncBayAssemblyInteriorSurface(migratedDoc, asm);
+    });
+    return migratedDoc;
   }
 
   throw new Error('Unrecognised map JSON structure.');
