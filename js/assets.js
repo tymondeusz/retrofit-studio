@@ -241,6 +241,7 @@ export const SCENE_ASSETS = [
 ];
 
 export const SURFACE_MATERIALS = [
+  { id: 'floor_neutral', name: 'Neutral Drafting Base', color: '#eee9dd', pattern: 'neutral' },
   { id: 'floor_wood', name: 'Parlour Timber', color: '#f4ebd9', pattern: 'wood' },
   { id: 'floor_hall', name: 'Encaustic Hall Tile', color: '#e6d8b5', pattern: 'hall' },
   { id: 'floor_kitchen', name: 'Kitchen Quarry Tile', color: '#ddeae4', pattern: 'kitchen' },
@@ -252,10 +253,11 @@ export const SURFACE_MATERIALS = [
 ];
 
 export const WALL_MATERIALS = [
-  { id: 'wall', name: 'Masonry / Partition Wall', color: '#1b3650', thickness: 0.10, styleRef: 'masonry_solid' },
-  { id: 'wall_party', name: 'Party Wall (Double Leaf)', color: '#0f2336', accent: '#d4af37', thickness: 0.135, styleRef: 'party_wall_gold' },
-  { id: 'wall_yard', name: 'Boundary / Yard Wall', color: '#4a5568', thickness: 0.08, styleRef: 'yard_brick' },
-  { id: 'wall_dashed', name: 'Extension / Glazed Line', color: '#2d3748', thickness: 0.055, dashed: true, styleRef: 'extension_dashed' },
+  { id: 'wall', name: 'Standard Interior Wall', color: '#1b3650', thickness: 0.10, styleRef: 'masonry_solid' },
+  { id: 'wall_exterior', name: 'Exterior Masonry Wall', color: '#132a40', thickness: 0.125, styleRef: 'exterior_masonry' },
+  { id: 'wall_party', name: 'Party Wall (Double Leaf)', color: '#0f2336', accent: '#d4af37', thickness: 0.14, styleRef: 'party_wall_gold' },
+  { id: 'wall_yard', name: 'Garden Boundary Wall', color: '#4a5568', thickness: 0.08, styleRef: 'yard_brick' },
+  { id: 'wall_dashed', name: 'Glazed Partition / Line', color: '#2d6a8e', thickness: 0.06, dashed: true, styleRef: 'extension_dashed' },
 ];
 
 export const GAMEPLAY_ELEMENTS = [

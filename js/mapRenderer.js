@@ -20,47 +20,81 @@ export const PAD_Y = 78; // 720 - 156 = 564 = 6 * 94 -> exact isotropic 94x94 px
 export const CELL_SIZE = 94;
 export const ROW_LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
-export function worldToBoardPx(tx, ty) {
+export function getRowLabel(r) {
+  if (r < ROW_LABELS.length) return ROW_LABELS[r];
+  const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  if (r < 26) return alpha[r];
+  return `${alpha[Math.floor(r / 26) - 1]}${alpha[r % 26]}`;
+}
+
+export function getBoardMetrics(mapDoc) {
+  const rows = Math.max(2, Number(mapDoc?.rows) || 6);
+  const cols = Math.max(2, Number(mapDoc?.cols) || 12);
+  const padX = Number(mapDoc?.presentation?.padX) || PAD_X;
+  const padY = Number(mapDoc?.presentation?.padY) || PAD_Y;
+  const cellSize = Number(mapDoc?.presentation?.cellSize) || CELL_SIZE;
   return {
-    x: PAD_X + tx * CELL_SIZE,
-    y: PAD_Y + ty * CELL_SIZE,
+    rows,
+    cols,
+    padX,
+    padY,
+    cellSize,
+    boardW: padX * 2 + cols * cellSize,
+    boardH: padY * 2 + rows * cellSize,
   };
 }
 
-export function boardPxToWorld(bx, by) {
+export function worldToBoardPx(tx, ty, metrics = null) {
+  const padX = metrics?.padX ?? PAD_X;
+  const padY = metrics?.padY ?? PAD_Y;
+  const cs = metrics?.cellSize ?? CELL_SIZE;
   return {
-    tx: (bx - PAD_X) / CELL_SIZE,
-    ty: (by - PAD_Y) / CELL_SIZE,
+    x: padX + tx * cs,
+    y: padY + ty * cs,
   };
 }
 
-export function canvasPxToWorld(canvasX, canvasY, camera = { zoom: 1, panX: 0, panY: 0 }) {
+export function boardPxToWorld(bx, by, metrics = null) {
+  const padX = metrics?.padX ?? PAD_X;
+  const padY = metrics?.padY ?? PAD_Y;
+  const cs = metrics?.cellSize ?? CELL_SIZE;
+  return {
+    tx: (bx - padX) / cs,
+    ty: (by - padY) / cs,
+  };
+}
+
+export function canvasPxToWorld(canvasX, canvasY, camera = { zoom: 1, panX: 0, panY: 0 }, metrics = null) {
+  const bw = metrics?.boardW ?? BOARD_W;
+  const bh = metrics?.boardH ?? BOARD_H;
   const z = camera?.zoom || 1;
   const px = camera?.panX || 0;
   const py = camera?.panY || 0;
-  const bx = (canvasX - BOARD_W / 2 - px) / z + BOARD_W / 2;
-  const by = (canvasY - BOARD_H / 2 - py) / z + BOARD_H / 2;
-  return boardPxToWorld(bx, by);
+  const bx = (canvasX - bw / 2 - px) / z + bw / 2;
+  const by = (canvasY - bh / 2 - py) / z + bh / 2;
+  return boardPxToWorld(bx, by, metrics);
 }
 
-export function worldToCanvasPx(tx, ty, camera = { zoom: 1, panX: 0, panY: 0 }) {
-  const { x: bx, y: by } = worldToBoardPx(tx, ty);
+export function worldToCanvasPx(tx, ty, camera = { zoom: 1, panX: 0, panY: 0 }, metrics = null) {
+  const bw = metrics?.boardW ?? BOARD_W;
+  const bh = metrics?.boardH ?? BOARD_H;
+  const { x: bx, y: by } = worldToBoardPx(tx, ty, metrics);
   const z = camera?.zoom || 1;
   const px = camera?.panX || 0;
   const py = camera?.panY || 0;
   return {
-    x: (bx - BOARD_W / 2) * z + BOARD_W / 2 + px,
-    y: (by - BOARD_H / 2) * z + BOARD_H / 2 + py,
+    x: (bx - bw / 2) * z + bw / 2 + px,
+    y: (by - bh / 2) * z + bh / 2 + py,
   };
 }
 
-export function eventToWorld(e, canvas, camera = { zoom: 1, panX: 0, panY: 0 }) {
+export function eventToWorld(e, canvas, camera = { zoom: 1, panX: 0, panY: 0 }, metrics = null) {
   const rect = canvas.getBoundingClientRect();
   const scaleX = canvas.width / Math.max(1, rect.width);
   const scaleY = canvas.height / Math.max(1, rect.height);
   const canvasX = (e.clientX - rect.left) * scaleX;
   const canvasY = (e.clientY - rect.top) * scaleY;
-  const { tx, ty } = canvasPxToWorld(canvasX, canvasY, camera);
+  const { tx, ty } = canvasPxToWorld(canvasX, canvasY, camera, metrics);
   return { tx, ty, canvasX, canvasY };
 }
 
@@ -378,21 +412,23 @@ function drawStartPawn(ctx, r, c) {
   ctx.restore();
 }
 
-function drawArtDecoBoardFrame(ctx, titleText, rows, cols) {
+function drawArtDecoBoardFrame(ctx, titleText, rows, cols, metrics) {
+  const bw = metrics?.boardW ?? BOARD_W;
+  const bh = metrics?.boardH ?? BOARD_H;
   ctx.fillStyle = '#0d1f30';
-  ctx.fillRect(0, 0, BOARD_W, BOARD_H);
+  ctx.fillRect(0, 0, bw, bh);
 
   ctx.strokeStyle = '#d4af37';
   ctx.lineWidth = 4;
-  ctx.strokeRect(10, 10, BOARD_W - 20, BOARD_H - 20);
+  ctx.strokeRect(10, 10, bw - 20, bh - 20);
   ctx.lineWidth = 1.5;
-  ctx.strokeRect(18, 18, BOARD_W - 36, BOARD_H - 36);
+  ctx.strokeRect(18, 18, bw - 36, bh - 36);
 
   const cornerPts = [
     [18, 18, 0, Math.PI / 2],
-    [BOARD_W - 18, 18, Math.PI / 2, Math.PI],
-    [BOARD_W - 18, BOARD_H - 18, Math.PI, Math.PI * 1.5],
-    [18, BOARD_H - 18, Math.PI * 1.5, Math.PI * 2],
+    [bw - 18, 18, Math.PI / 2, Math.PI],
+    [bw - 18, bh - 18, Math.PI, Math.PI * 1.5],
+    [18, bh - 18, Math.PI * 1.5, Math.PI * 2],
   ];
   ctx.strokeStyle = 'rgba(212, 175, 55, 0.35)';
   ctx.lineWidth = 1.2;
@@ -410,7 +446,7 @@ function drawArtDecoBoardFrame(ctx, titleText, rows, cols) {
   ctx.font = '700 18px Cinzel, Georgia, serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText((titleText || 'RETROFIT FLOORPLAN').toUpperCase(), BOARD_W / 2, 31);
+  ctx.fillText((titleText || 'RETROFIT FLOORPLAN').toUpperCase(), bw / 2, 31);
 
   ctx.font = '700 12px Inter, sans-serif';
   for (let c = 0; c < cols; c++) {
@@ -439,7 +475,7 @@ function drawArtDecoBoardFrame(ctx, titleText, rows, cols) {
       ctx.lineWidth = 1.2;
       ctx.stroke();
       ctx.fillStyle = '#0d1f30';
-      ctx.fillText(ROW_LABELS[r] || `${r + 1}`, px, cy + 0.5);
+      ctx.fillText(getRowLabel(r), px, cy + 0.5);
     });
   }
 }
@@ -711,13 +747,16 @@ function drawEditorOverlays(ctx, mapDoc, overlay) {
 export function renderMapToCanvas(canvas, mapDoc, options = {}) {
   if (!canvas || !mapDoc) return;
   const ctx = canvas.getContext('2d');
+  const metrics = getBoardMetrics(mapDoc);
+  const bw = metrics.boardW;
+  const bh = metrics.boardH;
   const isExport = Boolean(options.isExport);
   const camera = isExport ? { zoom: 1, panX: 0, panY: 0 } : (options.camera || { zoom: 1, panX: 0, panY: 0 });
   const showHazards = options.showHazardOverlay ?? mapDoc.presentation?.showHazardOverlay ?? true;
   const showGrid = options.showGridLines ?? mapDoc.presentation?.showGridLines ?? true;
 
-  const scaleX = canvas.width / BOARD_W;
-  const scaleY = canvas.height / BOARD_H;
+  const scaleX = canvas.width / bw;
+  const scaleY = canvas.height / bh;
 
   ctx.save();
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -729,12 +768,12 @@ export function renderMapToCanvas(canvas, mapDoc, options = {}) {
   ctx.scale(scaleX, scaleY);
 
   // Apply camera pan & zoom around board centre
-  ctx.translate(BOARD_W / 2 + (camera.panX || 0), BOARD_H / 2 + (camera.panY || 0));
+  ctx.translate(bw / 2 + (camera.panX || 0), bh / 2 + (camera.panY || 0));
   ctx.scale(camera.zoom || 1, camera.zoom || 1);
-  ctx.translate(-BOARD_W / 2, -BOARD_H / 2);
+  ctx.translate(-bw / 2, -bh / 2);
 
   // Pass 1: Outer Art Deco Board Frame & Coordinate Plaques
-  drawArtDecoBoardFrame(ctx, mapDoc.name, mapDoc.rows, mapDoc.cols);
+  drawArtDecoBoardFrame(ctx, mapDoc.name, mapDoc.rows, mapDoc.cols, metrics);
 
   // Pass 2: Gameplay Grid Terrain, Hazard Overlays & Grid Lines
   const hazardColors = {};
@@ -825,7 +864,9 @@ export function renderMapToCanvas(canvas, mapDoc, options = {}) {
 
 export function renderMapThumbnail(canvas, mapDoc) {
   if (!canvas || !mapDoc) return;
-  canvas.width = 480;
+  const m = getBoardMetrics(mapDoc);
+  const ratio = m.boardW / Math.max(1, m.boardH);
   canvas.height = 270;
+  canvas.width = Math.round(270 * ratio);
   renderMapToCanvas(canvas, mapDoc, { isExport: true });
 }

@@ -18,15 +18,16 @@
 
     <nav class="tab-nav" role="tablist">
       <button class="tab-btn active" data-tab="map-builder" role="tab" aria-selected="true">
-        Map Builder (6×12)
+        Map Builder
       </button>
       <button class="tab-btn" data-tab="card-studio" role="tab" aria-selected="false">
         Card Studio
       </button>
     </nav>
 
-    <div class="header-actions" style="display:flex;align-items:center;gap:10px;">
-      <span class="coord-badge" id="app-build-id">Build v3.0.0</span>
+    <div class="header-actions" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <a href="symbol-review.html" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="text-decoration:none;">Symbol Review ↗</a>
+      <span class="coord-badge" id="app-build-id">Build v3.3.0</span>
       <button id="btn-export-png" class="btn btn-gold">Export PNG</button>
     </div>
   </header>
@@ -52,12 +53,18 @@
             </label>
           </div>
           <div class="btn-row" style="align-items:center;">
-            <button id="btn-mm-migration-report" class="btn btn-secondary btn-sm">Migration Diagnostics</button>
+            <button id="btn-mm-migration-report" class="btn btn-secondary btn-sm" title="Toggle floorplan v1→v2 migration diagnostic drawer">Diagnostics</button>
             <label class="btn btn-secondary btn-sm file-btn">
               Import Map JSON
               <input type="file" id="input-mm-import-json" accept=".json" hidden />
             </label>
-            <button id="btn-mm-new-blank" class="btn btn-gold btn-sm">+ New Blank Map</button>
+            <span class="mm-dim-group" title="Grid dimensions (Rows × Columns) for newly created maps">
+              <input type="number" id="mm-new-rows" min="2" max="24" value="6" aria-label="Grid Rows" />
+              <span>×</span>
+              <input type="number" id="mm-new-cols" min="2" max="24" value="12" aria-label="Grid Columns" />
+            </span>
+            <button id="btn-mm-new-empty" class="btn btn-gold btn-sm" title="Create a genuinely empty map with uniform neutral surface, no exterior terrain, and no start pawn">+ Empty Map</button>
+            <button id="btn-mm-new-blank" class="btn btn-secondary btn-sm" title="Create a blank map pre-configured with Retrofit street/garden margins and start marker">+ Retrofit Blank</button>
           </div>
         </div>
 

@@ -43,6 +43,8 @@ import {
   BOARD_W,
   BOARD_H,
   ROW_LABELS,
+  getRowLabel,
+  getBoardMetrics,
   worldToBoardPx,
   canvasPxToWorld,
   eventToWorld,
@@ -324,14 +326,17 @@ export function initMapBuilder() {
 
   // ==================== CAMERA NAVIGATION (ZOOM, PAN, FIT, FOCUS) ====================
 
-  function zoomAroundCanvasPoint(newZoom, canvasX = BOARD_W / 2, canvasY = BOARD_H / 2) {
+  function zoomAroundCanvasPoint(newZoom, canvasX = null, canvasY = null) {
+    const m = getBoardMetrics(currentMap);
+    const cx = canvasX ?? m.boardW / 2;
+    const cy = canvasY ?? m.boardH / 2;
     const clamped = Math.max(0.45, Math.min(4.0, newZoom));
     const oldZoom = camera.zoom || 1;
-    const bx = (canvasX - BOARD_W / 2 - camera.panX) / oldZoom + BOARD_W / 2;
-    const by = (canvasY - BOARD_H / 2 - camera.panY) / oldZoom + BOARD_H / 2;
+    const bx = (cx - m.boardW / 2 - camera.panX) / oldZoom + m.boardW / 2;
+    const by = (cy - m.boardH / 2 - camera.panY) / oldZoom + m.boardH / 2;
     camera.zoom = clamped;
-    camera.panX = canvasX - BOARD_W / 2 - (bx - BOARD_W / 2) * clamped;
-    camera.panY = canvasY - BOARD_H / 2 - (by - BOARD_H / 2) * clamped;
+    camera.panX = cx - m.boardW / 2 - (bx - m.boardW / 2) * clamped;
+    camera.panY = cy - m.boardH / 2 - (by - m.boardH / 2) * clamped;
     updateZoomReadout();
     drawEditor();
   }
@@ -404,9 +409,9 @@ export function initMapBuilder() {
       : (mapDoc.sourcePresetId ? `Project · ${mapDoc.sourcePresetId}` : 'Custom Project');
 
     const titleEl = document.createElement('div');
-    titleEl.className = 'deck-tile-title';
+    titleEl.className = 'map-tile-title-row';
     titleEl.innerHTML = `
-      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escapeHtml(mapDoc.name)}">${escapeHtml(mapDoc.name)}</span>
+      <span class="map-tile-title-text" title="${escapeHtml(mapDoc.name)}">${escapeHtml(mapDoc.name)}</span>
       <span class="deck-tpl-pill">${escapeHtml(badgeText)}</span>
     `;
 
@@ -432,12 +437,13 @@ export function initMapBuilder() {
     const opsCount = mapDoc.openings?.length || 0;
     const baysCount = mapDoc.assemblies?.length || 0;
     const objsCount = mapDoc.sceneObjects?.length || 0;
-    const startStr = mapDoc.startCoord ? formatCoordString(mapDoc.startCoord.r, mapDoc.startCoord.c) : '--';
+    const startStr = mapDoc.startCoord ? formatCoordString(mapDoc.startCoord.r, mapDoc.startCoord.c) : 'None';
+    const gridDimStr = `${mapDoc.rows || 6}×${mapDoc.cols || 12}`;
 
     const metaRow2 = document.createElement('div');
     metaRow2.className = 'map-tile-meta-row';
     metaRow2.innerHTML = `
-      <span>${wallsCount} Walls · ${opsCount} Openings${baysCount ? ` · ${baysCount} Bay${baysCount > 1 ? 's' : ''}` : ''} · ${objsCount} Objects</span>
+      <span>${gridDimStr} · ${wallsCount} Walls · ${opsCount} Open.${baysCount ? ` · ${baysCount} Bay${baysCount > 1 ? 's' : ''}` : ''} · ${objsCount} Obj.</span>
       <span>Start: <b>${startStr}</b></span>
     `;
 
@@ -1456,6 +1462,11 @@ export function initMapBuilder() {
 
   function drawEditor() {
     if (!canvas || !currentMap) return;
+    const metrics = getBoardMetrics(currentMap);
+    if (canvas.width !== metrics.boardW || canvas.height !== metrics.boardH) {
+      canvas.width = metrics.boardW;
+      canvas.height = metrics.boardH;
+    }
     renderMapToCanvas(canvas, currentMap, {
       isExport: false,
       camera,
@@ -1518,14 +1529,14 @@ export function initMapBuilder() {
     }
 
     // Contextual Map Navigation: smooth cursor-centred canvas zoom!
-    const pt = eventToWorld(e, canvas, camera);
+    const pt = eventToWorld(e, canvas, camera, getBoardMetrics(currentMap));
     const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
     zoomAroundCanvasPoint((camera.zoom || 1) * factor, pt.canvasX, pt.canvasY);
   }, { passive: false });
 
   canvas?.addEventListener('mousedown', (e) => {
     if (!currentMap) return;
-    const pt = eventToWorld(e, canvas, camera);
+    const pt = eventToWorld(e, canvas, camera, getBoardMetrics(currentMap));
     hoverWorld = { ...pt, altKey: e.altKey };
 
     // Middle-mouse button OR Space + Left-click starts smooth canvas panning
@@ -1857,14 +1868,14 @@ export function initMapBuilder() {
       return;
     }
 
-    const pt = eventToWorld(e, canvas, camera);
+    const pt = eventToWorld(e, canvas, camera, getBoardMetrics(currentMap));
     hoverWorld = { ...pt, altKey: e.altKey };
 
     const r = Math.floor(pt.ty);
     const c = Math.floor(pt.tx);
     if (hoverCoordEl) {
       if (r >= 0 && r < currentMap.rows && c >= 0 && c < currentMap.cols) {
-        hoverCoordEl.textContent = `Cell: ${ROW_LABELS[r]}${c + 1} (${pt.tx.toFixed(2)}, ${pt.ty.toFixed(2)})`;
+        hoverCoordEl.textContent = `Cell: ${getRowLabel(r)}${c + 1} (${pt.tx.toFixed(2)}, ${pt.ty.toFixed(2)})`;
       } else {
         hoverCoordEl.textContent = `Pos: (${pt.tx.toFixed(2)}, ${pt.ty.toFixed(2)})`;
       }
@@ -2229,8 +2240,31 @@ export function initMapBuilder() {
   mmFilterSelect?.addEventListener('change', () => renderMapManager());
   mmShowArchived?.addEventListener('change', () => renderMapManager());
 
+  const readNewMapDimensions = () => {
+    const r = Math.max(2, Math.min(24, Number(document.getElementById('mm-new-rows')?.value) || 6));
+    const c = Math.max(2, Math.min(24, Number(document.getElementById('mm-new-cols')?.value) || 12));
+    return { rows: r, cols: c };
+  };
+
+  document.getElementById('btn-mm-new-empty')?.addEventListener('click', () => {
+    const { rows, cols } = readNewMapDimensions();
+    const created = mapStore.createBlankMap({
+      name: `Empty Floorplan (${rows}×${cols})`,
+      rows,
+      cols,
+      trulyEmpty: true,
+      baseTerrain: 'floor_neutral',
+    });
+    openMapInEditor(created.id);
+  });
+
   document.getElementById('btn-mm-new-blank')?.addEventListener('click', () => {
-    const created = mapStore.createBlankMap();
+    const { rows, cols } = readNewMapDimensions();
+    const created = mapStore.createBlankMap({
+      rows,
+      cols,
+      trulyEmpty: false,
+    });
     openMapInEditor(created.id);
   });
 
@@ -2339,9 +2373,10 @@ export function initMapBuilder() {
   return {
     exportPNG: () => {
       if (!currentMap) return;
+      const m = getBoardMetrics(currentMap);
       const off = document.createElement('canvas');
-      off.width = BOARD_W;
-      off.height = BOARD_H;
+      off.width = m.boardW;
+      off.height = m.boardH;
       renderMapToCanvas(off, currentMap, {
         isExport: true,
         showHazardOverlay: toggleHazardEl ? toggleHazardEl.checked : true,
@@ -2355,9 +2390,10 @@ export function initMapBuilder() {
     },
     renderExportDataUrl: () => {
       if (!currentMap) return null;
+      const m = getBoardMetrics(currentMap);
       const off = document.createElement('canvas');
-      off.width = BOARD_W;
-      off.height = BOARD_H;
+      off.width = m.boardW;
+      off.height = m.boardH;
       renderMapToCanvas(off, currentMap, { isExport: true });
       return off.toDataURL('image/png');
     },

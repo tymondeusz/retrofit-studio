@@ -73,13 +73,20 @@ export function createBlankMapDocument({
   buildingType = 'Custom Building',
   sourcePresetId = null,
   isFactoryPreset = false,
+  rows: rawRows = DEFAULT_ROWS,
+  cols: rawCols = DEFAULT_COLS,
+  trulyEmpty = false,
+  baseTerrain = 'floor_wood',
 } = {}) {
-  const rows = DEFAULT_ROWS;
-  const cols = DEFAULT_COLS;
-  const grid = createEmptyGameplayGrid(rows, cols, 'floor_wood');
-  for (let r = 0; r < rows; r++) {
-    grid[r][0].terrain = 'street';
-    grid[r][cols - 1].terrain = 'garden';
+  const rows = Math.max(2, Math.min(32, Number(rawRows) || DEFAULT_ROWS));
+  const cols = Math.max(2, Math.min(32, Number(rawCols) || DEFAULT_COLS));
+  const initialTerrain = trulyEmpty ? (baseTerrain || 'floor_neutral') : baseTerrain;
+  const grid = createEmptyGameplayGrid(rows, cols, initialTerrain);
+  if (!trulyEmpty && cols >= 3) {
+    for (let r = 0; r < rows; r++) {
+      grid[r][0].terrain = 'street';
+      grid[r][cols - 1].terrain = 'garden';
+    }
   }
   const now = new Date().toISOString();
   return {
@@ -91,6 +98,8 @@ export function createBlankMapDocument({
     archived: false,
     createdAt: now,
     updatedAt: now,
+    themeId: 'theme.map.studio-deco',
+    assetOverrides: {},
     metadata: {
       period,
       buildingType,
@@ -98,8 +107,9 @@ export function createBlankMapDocument({
     },
     rows,
     cols,
-    startCoord: { r: 4, c: 1 },
+    startCoord: trulyEmpty ? null : { r: Math.min(rows - 1, 4), c: Math.min(cols - 1, 1) },
     grid,
+    surfaceRegions: [],
     walls: [],
     openings: [],
     assemblies: [],
@@ -107,6 +117,7 @@ export function createBlankMapDocument({
     presentation: {
       showHazardOverlay: true,
       showGridLines: true,
+      hazardOpacity: 0.38,
       boardTheme: 'art-deco-navy',
     },
     migrationReport: null,
@@ -606,8 +617,11 @@ export function migrateFactoryPresetToV2(preset, options = {}) {
     },
     rows,
     cols,
+    themeId: 'theme.map.studio-deco',
+    assetOverrides: {},
     startCoord: arch.startCoord || presetStart || { r: 4, c: 1 },
     grid: cleanGrid,
+    surfaceRegions: [],
     walls: arch.walls,
     openings: arch.openings,
     assemblies: arch.assemblies,
@@ -630,15 +644,19 @@ export function normalizeOrMigrateMapDocument(rawDoc, options = {}) {
     throw new Error('Invalid map document payload.');
   }
 
-  // Case 1: Already Schema v2
-  if (rawDoc.schemaVersion === MAP_SCHEMA_VERSION && Array.isArray(rawDoc.walls) && Array.isArray(rawDoc.grid)) {
+  // Case 1: Already Schema v2+
+  if (rawDoc.schemaVersion >= 2 && Array.isArray(rawDoc.walls) && Array.isArray(rawDoc.grid)) {
     const cloned = JSON.parse(JSON.stringify(rawDoc));
+    cloned.schemaVersion = MAP_SCHEMA_VERSION;
     if (options.forceNewId) {
       cloned.id = `map-${Date.now().toString(36)}-${Math.floor(Math.random() * 1000)}`;
       cloned.isFactoryPreset = false;
     }
-    cloned.rows = cloned.rows || DEFAULT_ROWS;
-    cloned.cols = cloned.cols || DEFAULT_COLS;
+    cloned.rows = cloned.rows || cloned.grid.length || DEFAULT_ROWS;
+    cloned.cols = cloned.cols || cloned.grid[0]?.length || DEFAULT_COLS;
+    cloned.themeId = cloned.themeId || 'theme.map.studio-deco';
+    cloned.assetOverrides = cloned.assetOverrides && typeof cloned.assetOverrides === 'object' ? cloned.assetOverrides : {};
+    cloned.surfaceRegions = Array.isArray(cloned.surfaceRegions) ? cloned.surfaceRegions : [];
     cloned.openings = Array.isArray(cloned.openings) ? cloned.openings : [];
     cloned.assemblies = Array.isArray(cloned.assemblies) ? cloned.assemblies : [];
     cloned.sceneObjects = Array.isArray(cloned.sceneObjects) ? cloned.sceneObjects : [];
@@ -651,6 +669,7 @@ export function normalizeOrMigrateMapDocument(rawDoc, options = {}) {
     cloned.presentation = {
       showHazardOverlay: true,
       showGridLines: true,
+      hazardOpacity: 0.38,
       boardTheme: 'art-deco-navy',
       ...(cloned.presentation || {}),
     };
@@ -704,8 +723,11 @@ export function normalizeOrMigrateMapDocument(rawDoc, options = {}) {
       },
       rows,
       cols,
+      themeId: 'theme.map.studio-deco',
+      assetOverrides: {},
       startCoord: arch.startCoord || null,
       grid: cleanGrid,
+      surfaceRegions: [],
       walls: arch.walls,
       openings: arch.openings,
       assemblies: arch.assemblies,

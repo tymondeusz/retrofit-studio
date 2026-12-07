@@ -16,11 +16,14 @@ function deepClone(obj) {
 function extractHistoryPayload(doc) {
   return deepClone({
     name: doc.name,
+    themeId: doc.themeId || 'theme.map.studio-deco',
+    assetOverrides: doc.assetOverrides || {},
     metadata: doc.metadata,
     rows: doc.rows,
     cols: doc.cols,
     startCoord: doc.startCoord,
     grid: doc.grid,
+    surfaceRegions: doc.surfaceRegions || [],
     walls: doc.walls,
     openings: doc.openings,
     assemblies: doc.assemblies,
@@ -32,11 +35,14 @@ function extractHistoryPayload(doc) {
 function applyHistoryPayload(doc, payload) {
   const cloned = deepClone(payload);
   doc.name = cloned.name;
+  doc.themeId = cloned.themeId || 'theme.map.studio-deco';
+  doc.assetOverrides = cloned.assetOverrides || {};
   doc.metadata = cloned.metadata;
   doc.rows = cloned.rows;
   doc.cols = cloned.cols;
   doc.startCoord = cloned.startCoord;
   doc.grid = cloned.grid;
+  doc.surfaceRegions = cloned.surfaceRegions || [];
   doc.walls = cloned.walls;
   doc.openings = cloned.openings;
   doc.assemblies = cloned.assemblies;
@@ -259,17 +265,29 @@ class MapProjectStore {
     return this.userMaps.filter((m) => m.sourcePresetId === presetId && !m.archived);
   }
 
-  createBlankMap({ name, period, buildingType } = {}) {
+  createBlankMap({
+    name,
+    period,
+    buildingType,
+    rows,
+    cols,
+    trulyEmpty = false,
+    baseTerrain,
+  } = {}) {
     const doc = createBlankMapDocument({
       id: `map-${Date.now().toString(36)}-${Math.floor(Math.random() * 900 + 100)}`,
-      name: name || 'New Architectural Floorplan',
+      name: name || (trulyEmpty ? 'Empty Architectural Board' : 'New Retrofit Floorplan'),
       period: period || 'Custom Era',
-      buildingType: buildingType || 'Custom Floorplan',
+      buildingType: buildingType || (trulyEmpty ? 'Empty Canvas' : 'Custom Floorplan'),
       sourcePresetId: null,
       isFactoryPreset: false,
+      rows,
+      cols,
+      trulyEmpty,
+      baseTerrain,
     });
     this.userMaps.unshift(doc);
-    this._persistToStorage('Created blank map');
+    this._persistToStorage(trulyEmpty ? 'Created empty map' : 'Created blank map');
     return deepClone(doc);
   }
 
