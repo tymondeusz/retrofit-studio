@@ -2,6 +2,7 @@ import {
   MAP_SCHEMA_VERSION,
   createBlankMapDocument,
   getFactoryFloorplanMaps,
+  getSeasonalFactoryMaps,
   normalizeOrMigrateMapDocument,
 } from './mapMigration.js';
 import { syncWallOpeningRefs } from './mapGeometry.js';
@@ -145,7 +146,7 @@ export class MapHistory {
 
 class MapProjectStore {
   constructor() {
-    this.factoryMaps = getFactoryFloorplanMaps();
+    this.factoryMaps = [...getFactoryFloorplanMaps(), ...getSeasonalFactoryMaps()];
     this.userMaps = [];
     this.unparsedBackups = [];
     this.saveStatus = { state: 'saved', message: 'All maps saved', timestamp: null };

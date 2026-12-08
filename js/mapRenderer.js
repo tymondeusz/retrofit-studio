@@ -653,7 +653,7 @@ function drawLabelsAndCoordinatesLayer(ctx, mapDoc, theme, metrics) {
       ctx.lineWidth = 1.2;
       ctx.stroke();
       ctx.fillStyle = pal.plaqueInk || '#0d1f30';
-      ctx.fillText(getRowLabel(r), px, cy + 0.5);
+      ctx.fillText(mapDoc.metadata?.sourceCollection === 'draught-craft-2026-12-08' ? String(r + 1) : getRowLabel(r), px, cy + 0.5);
     });
   }
 
@@ -741,7 +741,13 @@ function drawBoardDecorationsAndFrameLayer(ctx, mapDoc, theme, metrics) {
   ctx.font = `700 18px ${typo.titleFont || 'Cinzel, Georgia, serif'}`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText((mapDoc.name || 'RETROFIT FLOORPLAN').toUpperCase(), bw / 2, 31);
+  ctx.fillText((mapDoc.name || 'RETROFIT FLOORPLAN').toUpperCase(), bw / 2, 31, bw - 100);
+  if (mapDoc.metadata?.sourceCollection === 'draught-craft-2026-12-08') {
+    ctx.font = '700 13px sans-serif';
+    ctx.fillText('N ↑ · Winter top / Spring right / Summer bottom / Autumn left', bw / 2, bh - 32, bw - 72);
+    ctx.font = '11px sans-serif';
+    ctx.fillText('Blue cold · Teal damp · Orange heat · Purple pollution · × excluded', bw / 2, bh - 49, bw - 72);
+  }
 }
 
 function drawEditorOverlaysLayer(ctx, mapDoc, overlay, theme, metrics) {
@@ -1124,10 +1130,27 @@ export function renderMapToCanvas(canvas, mapDoc, options = {}) {
       };
       for (let r = 0; r < mapDoc.rows; r++) {
         for (let c = 0; c < mapDoc.cols; c++) {
-          const hId = mapDoc.grid?.[r]?.[c]?.hazard;
-          if (hId && rawRgb[hId]) {
-            ctx.fillStyle = `rgba(${rawRgb[hId]}, ${hazOpacity})`;
-            ctx.fillRect(metrics.padX + c * cs, metrics.padY + r * cs, cs, cs);
+          const cell = mapDoc.grid?.[r]?.[c];
+          const x = metrics.padX + c * cs, y = metrics.padY + r * cs;
+          if (cell?.excluded) {
+            ctx.fillStyle = 'rgba(120,120,120,0.28)';
+            ctx.fillRect(x,y,cs,cs);
+            ctx.strokeStyle = 'rgba(55,55,55,0.6)';
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+cs,y+cs);
+            ctx.moveTo(x+cs,y); ctx.lineTo(x,y+cs); ctx.stroke();
+          } else if (cell?.seasonalHazards) {
+            const corners = [[x,y],[x+cs,y],[x+cs,y+cs],[x,y+cs]];
+            ['winter','spring','summer','autumn'].forEach((season,i) => {
+              const rgb = rawRgb[cell.seasonalHazards[season]];
+              if (!rgb) return;
+              ctx.fillStyle = `rgba(${rgb}, ${hazOpacity})`;
+              ctx.beginPath(); ctx.moveTo(x+cs/2,y+cs/2);
+              ctx.lineTo(...corners[i]); ctx.lineTo(...corners[(i+1)%4]); ctx.closePath(); ctx.fill();
+            });
+          } else if (cell?.hazard && rawRgb[cell.hazard]) {
+            ctx.fillStyle = `rgba(${rawRgb[cell.hazard]}, ${hazOpacity})`;
+            ctx.fillRect(x,y,cs,cs);
           }
         }
       }

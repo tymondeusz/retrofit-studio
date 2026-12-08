@@ -595,7 +595,7 @@ export function initMapBuilder() {
 
     const matchesSearch = (m) => {
       if (!query) return true;
-      const hay = [m.name, m.sourcePresetId, m.metadata?.period, m.metadata?.buildingType]
+      const hay = [m.name, m.sourcePresetId, m.metadata?.period, m.metadata?.buildingType, m.metadata?.sourceTitle]
         .filter(Boolean)
         .join(' ')
         .toLowerCase();
@@ -625,13 +625,24 @@ export function initMapBuilder() {
       mmGrid.appendChild(sec);
     }
 
-    if (visibleFactory.length > 0) {
+    const groups = [
+      ['Original Factory Floorplans (legacy CSV)', visibleFactory.filter(m => !m.metadata?.sourceCollection)],
+      ['Draught & Craft — Seasonal Matrices (2026-12-08, draft geometry)', visibleFactory.filter(m => m.metadata?.sourceCollection === 'draught-craft-2026-12-08')]
+    ];
+    for (const [heading, maps] of groups) {
+      if (!maps.length) continue;
       const sec = document.createElement('section');
       sec.className = 'deck-group-section';
-      sec.innerHTML = `<h3><span>Chronological Factory Floorplans (CSV Source Starting Points)</span><span class="coord-badge">${visibleFactory.length}</span></h3>`;
+      sec.innerHTML = `<h3><span>${heading}</span><span class="coord-badge">${maps.length}</span></h3>`;
+      if (maps[0].metadata?.sourceCollection) {
+        const notice = document.createElement('p');
+        notice.className = 'hint';
+        notice.textContent = '14 complete source matrices. Four seasonal hazard triangles; no source architecture or start positions. 2020 East Village matrix missing. Triangle orientation provisional.';
+        sec.appendChild(notice);
+      }
       const grid = document.createElement('div');
       grid.className = 'map-tiles-grid';
-      visibleFactory.forEach((m) => grid.appendChild(createMapTileElement(m)));
+      maps.forEach(m => grid.appendChild(createMapTileElement(m)));
       sec.appendChild(grid);
       mmGrid.appendChild(sec);
     }
@@ -922,6 +933,13 @@ export function initMapBuilder() {
       }));
     }
 
+    if (currentMap?.metadata?.sourceCollection === 'draught-craft-2026-12-08' && activeCat === 'gameplay') {
+      items = items.filter(it => it.gameplay?.kind !== 'hazard');
+      const note = document.createElement('p');
+      note.className = 'hint';
+      note.textContent = 'Seasonal source hazards are preserved; legacy single-colour brushes are disabled. Use the Hazards toggle to inspect architecture.';
+      paletteEl.appendChild(note);
+    }
     if (q) {
       items = items.filter((it) => it.name.toLowerCase().includes(q) || it.id.toLowerCase().includes(q));
     }
@@ -1827,9 +1845,9 @@ export function initMapBuilder() {
     } else if (activeTool?.toolKind === 'gameplay') {
       const g = activeTool.gameplay;
       if (g.kind === 'hazard') {
-        cell.hazard = g.hazardId;
+        if (!currentMap.metadata?.sourceCollection) cell.hazard = g.hazardId;
       } else if (g.kind === 'start_pawn') {
-        currentMap.startCoord = { r, c };
+        if (!cell.excluded) currentMap.startCoord = { r, c };
       } else if (g.kind === 'room_label') {
         cell.label = roomLabelStampText.trim();
       }

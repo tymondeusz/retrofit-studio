@@ -327,7 +327,7 @@ export function runPhase33DiagnosticMode(mode, { mapApi, cardApi, assetManagerAp
       isoMapStore.resetForIsolatedTest();
 
       // 1. Existing map and card documents load correctly
-      const factoryMaps = isoMapStore.getFactoryMaps();
+      const factoryMaps = isoMapStore.getFactoryMaps().filter(m => !m.metadata?.sourceCollection);
       const decks = isoDeckStore.getDecks();
       const cards = isoDeckStore.getAllCards();
       check(

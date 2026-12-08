@@ -470,7 +470,7 @@ export function runPhase3DiagnosticMode(mode, mapApi, cardApi) {
       );
 
       // 14. Map persistence, factory protection & JSON export/re-import roundtrip
-      const factoryBeforeCount = store.getFactoryMaps().length;
+      const factoryBeforeCount = store.getFactoryMaps().filter(m => !m.metadata?.sourceCollection).length;
       const fp01Doc = store.getMapById('factory-fp01');
       fp01Doc.name = 'FP01 Forked Test Project';
       const forked = store.saveWorkingMap(fp01Doc);

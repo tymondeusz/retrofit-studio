@@ -1,4 +1,5 @@
 import { FLOORPLAN_PRESETS } from './presets.js';
+import { makeSeasonalFactoryMaps } from './seasonalFloorplans.js';
 import { getSceneAssetById } from './assets.js';
 import {
   EPS,
@@ -770,6 +771,10 @@ export function getFactoryFloorplanMaps() {
     );
   }
   return cachedFactoryMaps.map((m) => JSON.parse(JSON.stringify(m)));
+}
+
+export function getSeasonalFactoryMaps() {
+  return makeSeasonalFactoryMaps(createBlankMapDocument);
 }
 
 export function getMigrationDiagnosticsReport() {
